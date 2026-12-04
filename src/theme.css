@@ -1095,7 +1095,7 @@
 }
 
 @utility snackbar-top-start {
-  @apply top-0 left-1/2 flex-col-reverse -translate-x-1/2 sm:left-auto sm:start-0 sm:flex-col sm:items-start sm:translate-x-0;
+  @apply top-0 left-1/2 flex-col-reverse -translate-x-1/2 sm:start-0 sm:flex-col sm:items-start sm:translate-x-0;
 }
 
 @utility snackbar-top {
@@ -1111,7 +1111,7 @@
 }
 
 @utility snackbar-bottom-start {
-  @apply bottom-0 left-1/2 flex-col -translate-x-1/2 sm:left-auto sm:start-0 sm:items-start sm:translate-x-0;
+  @apply bottom-0 left-1/2 flex-col -translate-x-1/2 sm:start-0 sm:items-start sm:translate-x-0;
 }
 
 @utility snackbar-bottom-end {

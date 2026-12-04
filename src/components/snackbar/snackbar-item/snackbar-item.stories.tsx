@@ -21,10 +21,14 @@ const VARIANTS: SnackbarItemVariant[] = [
 
 // Snackbar is fixed to a corner of the viewport and stacks its items. Pinned
 // in place, each item renders where its story is, so items can be compared
-// side by side and on the docs page.
+// side by side and on the docs page. The padded layout below gives it the
+// full width a fixed Snackbar gets from the viewport, capped by max-w-sm.
 function InPlace({ children }: { children: ReactNode }) {
   return (
-    <Snackbar placement="top" style={{ position: 'static', translate: 'none' }}>
+    <Snackbar
+      placement="top"
+      style={{ position: 'static', translate: 'none', marginInline: 'auto' }}
+    >
       {children}
     </Snackbar>
   );
@@ -45,6 +49,9 @@ const AVATAR = (
 const meta = {
   title: 'Feedback/Snackbar/SnackbarItem',
   component: SnackbarItem,
+  parameters: {
+    layout: 'padded',
+  },
   render: args => (
     <InPlace>
       <SnackbarItem {...args} />

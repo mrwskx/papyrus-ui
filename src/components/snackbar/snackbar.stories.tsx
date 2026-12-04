@@ -12,6 +12,23 @@ const meta = {
   title: 'Feedback/Snackbar',
   component: Snackbar,
   subcomponents: { SnackbarItem },
+  parameters: {
+    layout: 'padded',
+  },
+  // Snackbar is fixed to the viewport. The transform makes this box the
+  // containing block of fixed descendants instead, so the Snackbar keeps its
+  // real width and placement inside the story, on the canvas and inline on
+  // the docs page alike, where a separate frame would lose the theme toggle.
+  decorators: [
+    Story => (
+      <div
+        className="flex h-96 items-center justify-center overflow-hidden"
+        style={{ transform: 'translateZ(0)' }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     placement: 'top-end',
   },
@@ -72,7 +89,7 @@ export const Basic: Story = {
     };
 
     return (
-      <div className="flex h-96 items-center justify-center">
+      <>
         <Button onClick={push}>Push message</Button>
 
         <Snackbar {...args}>
@@ -92,7 +109,7 @@ export const Basic: Story = {
             />
           ))}
         </Snackbar>
-      </div>
+      </>
     );
   },
 };
