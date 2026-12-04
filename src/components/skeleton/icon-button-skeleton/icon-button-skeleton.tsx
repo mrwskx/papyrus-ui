@@ -25,7 +25,7 @@ export function IconButtonSkeleton({
     <Skeleton
       className={cn(
         sizeClasses[size],
-        rounded ? 'rounded-full' : 'rounded-md',
+        rounded ? 'rounded-pill' : 'rounded-control',
         className,
       )}
       {...props}

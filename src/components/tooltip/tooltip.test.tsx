@@ -1,4 +1,10 @@
-import { render, screen, userEvent, waitFor } from '../../utils/test-utils';
+import {
+  act,
+  render,
+  screen,
+  userEvent,
+  waitFor,
+} from '../../utils/test-utils';
 
 import { Tooltip } from './tooltip';
 
@@ -59,6 +65,26 @@ describe('Tooltip', () => {
         );
 
         expect(screen.getByText('This is a tooltip')).toBeVisible();
+      });
+    });
+  });
+
+  describe('Given a tooltip component with a `className`', () => {
+    describe("When it's open", () => {
+      it('Then the class should be on the tooltip element', () => {
+        render(
+          <Tooltip
+            className="[--container-tooltip:24rem]"
+            defaultIsOpen
+            title="This is a tooltip"
+          >
+            <button type="button">Hover me</button>
+          </Tooltip>,
+        );
+
+        expect(screen.getByRole('tooltip')).toHaveClass(
+          '[--container-tooltip:24rem]',
+        );
       });
     });
   });
@@ -153,6 +179,30 @@ describe('Tooltip', () => {
           expect(screen.getByText('This is a tooltip')).toBeVisible();
         });
       });
+
+      it('Then focus should stay on the target element', async () => {
+        render(
+          <Tooltip title="This is a tooltip" trigger="focus">
+            <button type="button">Focus me</button>
+          </Tooltip>,
+        );
+
+        await userEvent.tab();
+
+        await waitFor(() => {
+          expect(screen.getByRole('tooltip')).toBeVisible();
+        });
+
+        // Floating UI moves focus on the next frame, so let one pass.
+        await act(
+          () =>
+            new Promise(resolve => {
+              requestAnimationFrame(resolve);
+            }),
+        );
+
+        expect(screen.getByRole('button', { name: 'Focus me' })).toHaveFocus();
+      });
     });
 
     describe('When the target element loses focus', () => {
@@ -170,49 +220,6 @@ describe('Tooltip', () => {
         });
 
         await userEvent.tab(); // Move focus out of the button (blur)
-
-        await waitFor(() => {
-          expect(
-            screen.queryByText('This is a tooltip'),
-          ).not.toBeInTheDocument();
-        });
-      });
-    });
-  });
-
-  describe('Given a tooltip component with `trigger` set to "click"', () => {
-    describe('When the tooltip trigger is clicked', () => {
-      it('Then the tooltip should be displayed', async () => {
-        render(
-          <Tooltip title="This is a tooltip" trigger="click">
-            <button type="button">Click me</button>
-          </Tooltip>,
-        );
-
-        const button = screen.getByRole('button');
-        await userEvent.click(button);
-
-        await waitFor(() => {
-          expect(screen.getByText('This is a tooltip')).toBeVisible();
-        });
-      });
-    });
-
-    describe('When the tooltip trigger is clicked again', () => {
-      it('Then the tooltip should be hidden', async () => {
-        render(
-          <Tooltip title="This is a tooltip" trigger="click">
-            <button type="button">Click me</button>
-          </Tooltip>,
-        );
-
-        await userEvent.click(screen.getByText('Click me'));
-
-        await waitFor(() => {
-          expect(screen.queryByText('This is a tooltip')).toBeInTheDocument();
-        });
-
-        await userEvent.click(screen.getByText('Click me'));
 
         await waitFor(() => {
           expect(

@@ -25,6 +25,7 @@ import { Heading } from '../../heading';
 import { Icon } from '../../icon';
 import { IconButton } from '../../icon-button';
 import { Text } from '../../text';
+import { Caption } from '../../caption';
 import { SnackbarContext } from '../snackbar.context';
 
 export type SnackbarItemVariant =
@@ -106,12 +107,14 @@ const iconByVariant: Record<
 };
 
 const rootVariantClasses = {
-  primary: 'bg-primary-700',
-  secondary: 'bg-black/80',
-  info: 'bg-info-700',
-  success: 'bg-success-700',
-  warning: 'bg-warning-700',
-  danger: 'bg-danger-700',
+  primary: 'bg-primary',
+  // Not the inverse surface: in dark mode it is light, and the Ghost buttons
+  // inside read on-emphasis tokens, which need a solid fill under them.
+  secondary: 'bg-neutral',
+  info: 'bg-info',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
 };
 
 const rootPlacementClasses = {
@@ -210,25 +213,25 @@ export const SnackbarItem = forwardRef<
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-4">
               {icon ?? (
-                <Icon className="text-3xl" color="white">
+                <Icon className="text-2xl">
                   <IconComponent />
                 </Icon>
               )}
 
-              <div className="flex-1 overflow-hidden">
+              <div className="flex-1 overflow-hidden space-y-1.5">
                 {children ? (
                   <>
-                    <Heading as="div" className="mb-1 truncate" level={5}>
+                    <Heading as="div" className="truncate" level={6}>
                       {message}
                     </Heading>
-                    <Text as="div" className="mt-1 truncate" size="sm">
+                    <Caption as="div" className="truncate">
                       {children}
-                    </Text>
+                    </Caption>
                   </>
                 ) : (
-                  <Text as="div" className="truncate">
+                  <Text as="div" className="truncate" size="sm">
                     {message}
                   </Text>
                 )}

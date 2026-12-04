@@ -17,8 +17,8 @@ export function RangeSkeleton({ className, ...props }: RangeSkeletonProps) {
       )}
       {...props}
     >
-      <Skeleton className="h-1 w-full rounded-full" />
-      <Skeleton className="absolute h-3 w-3 rounded-full" />
+      <Skeleton className="h-1 w-full rounded-pill" />
+      <Skeleton className="absolute h-3 w-3 rounded-pill" />
     </div>
   );
 }

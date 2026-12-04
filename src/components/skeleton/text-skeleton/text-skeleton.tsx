@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'react';
 
 import { Text } from '../../text';
 import type { TextProps } from '../../text';
-import { Skeleton } from '../skeleton';
+import { SkeletonProbe } from '../skeleton-probe';
 
 export interface TextSkeletonProps
   extends
@@ -24,10 +24,7 @@ export function TextSkeleton({
       size={size}
       {...props}
     >
-      <span aria-hidden="true" className="invisible">
-        Aa
-      </span>
-      <Skeleton className="absolute h-[1em] w-full rounded" />
+      <SkeletonProbe />
     </Text>
   );
 }

@@ -1,0 +1,74 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import Alert, {
+  Basic,
+  Variants,
+  WithCloseButton,
+  WithCustomIcon,
+  WithAvatar,
+} from './alert.stories';
+
+<Meta of={Alert} />
+
+# Alert
+
+An inline message that stays in the layout next to the content it is about. It shows an icon, a message and an optional description, tinted with the color of its variant.
+
+## When to Use
+
+Use an Alert for information that belongs to a section of the page and should stay visible until the situation changes or the user dismisses it. For short-lived notifications that should not take up space in the layout, use a Snackbar instead.
+
+### Examples of Use:
+
+- **Form errors:** Summarize what needs fixing above a form.
+- **Status:** Confirm that settings were saved or a sync completed.
+- **Warnings:** Explain a limitation before the user runs into it, such as a quota close to its limit.
+- **Announcements:** Point out a change that affects the current page.
+
+## Examples
+
+### Basic
+
+The `message` is the Alert's title. Pass `children` to add a description below it. Without `children`, the message renders as body text.
+
+<Canvas of={Basic} />
+
+### Variants
+
+Possible values: `primary`, `secondary`, `info`, `success`, `warning`, `danger`. Each variant sets the tint, border and icon; `secondary` uses the neutral tint, for messages that need no emphasis. The default icon follows the variant: an info circle for `primary`, `secondary` and `info`, a check for `success`, a warning sign for `warning`, and an error circle for `danger`.
+
+<Canvas of={Variants} />
+
+### With Close Button
+
+Set `onClose` to show a close button in the top corner. `closeLabel` sets its accessible name, which defaults to `Close`.
+
+<Canvas of={WithCloseButton} />
+
+### With Custom Icon
+
+Set `icon` to replace the default icon of the variant.
+
+<Canvas of={WithCustomIcon} />
+
+### With Avatar
+
+The `icon` can also be an avatar, for example when the message comes from a person.
+
+<Canvas of={WithAvatar} />
+
+## Guidelines
+
+- **Match the variant to the meaning:** The variant tells users how serious the message is. Use `danger` for errors, `warning` for problems the user can still avoid, and `success` for completed actions.
+- **Keep it short:** Use the message for the main point and the description for details or a next step.
+- **Place it near its subject:** Put the Alert next to the content it refers to, such as above a form or at the top of a section.
+- **Don't stack many alerts:** Several alerts in a row compete for attention. Combine related messages into one.
+
+## Accessibility
+
+- **Role attributes:** By default, the Alert is rendered with the `alert` role, which screen readers announce immediately. For non-urgent messages, pass `role="status"` so the announcement waits for the user to be idle.
+- **Not only color:** Each variant pairs its color with a distinct icon, so the meaning does not depend on color alone.
+- **Close button:** Give the close button a label in the user's language with `closeLabel`.
+
+## Component API
+
+<ArgTypes of={Alert} />

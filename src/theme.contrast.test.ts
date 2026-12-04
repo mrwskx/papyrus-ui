@@ -341,6 +341,18 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
         bg: resolveToken(`--pp-bg-${role}-muted`),
         minRatio: 4.5,
       },
+      {
+        label: `${role} icon on ${role} muted background`,
+        fg: resolveToken(`--pp-fg-${role}`),
+        bg: resolveToken(`--pp-bg-${role}-muted`),
+        minRatio: 3,
+      },
+      {
+        label: `text muted on ${role} muted background`,
+        fg: resolveToken('--pp-fg-muted'),
+        bg: resolveToken(`--pp-bg-${role}-muted`),
+        minRatio: 4.5,
+      },
     ]),
   );
 }

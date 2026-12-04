@@ -190,7 +190,7 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
 
         {!disabled && onRemove && (
           <Icon
-            className="text-sm hover:opacity-60 cursor-pointer"
+            className="text-sm hover:opacity-hover cursor-pointer"
             data-testid="clear-icon"
             onMouseDown={e => {
               e.stopPropagation();

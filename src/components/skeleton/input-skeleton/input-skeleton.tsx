@@ -20,7 +20,7 @@ export function InputSkeleton({ size = 'md', className }: InputSkeletonProps) {
 
   return (
     <Skeleton
-      className={cn('w-full rounded-md', sizeClasses[size], className)}
+      className={cn('w-full rounded-control', sizeClasses[size], className)}
     />
   );
 }

@@ -2,7 +2,7 @@ import cn from 'classnames';
 import type { HTMLAttributes } from 'react';
 
 import { Caption } from '../../caption';
-import { Skeleton } from '../skeleton';
+import { SkeletonProbe } from '../skeleton-probe';
 
 export type CaptionSkeletonProps = Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -16,10 +16,7 @@ export function CaptionSkeleton({ className, ...props }: CaptionSkeletonProps) {
       className={cn('relative flex flex-col justify-center', className)}
       {...props}
     >
-      <span aria-hidden="true" className="invisible">
-        Aa
-      </span>
-      <Skeleton className="absolute h-[1em] w-full rounded" />
+      <SkeletonProbe />
     </Caption>
   );
 }

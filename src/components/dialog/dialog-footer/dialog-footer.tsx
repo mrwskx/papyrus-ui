@@ -22,7 +22,7 @@ export function DialogFooter({
     <div
       className={cn(
         'flex items-center gap-4 py-3.5 px-4 z-20',
-        size !== 'sm' && 'border-t border-neutral-200 bg-white',
+        size !== 'sm' && 'border-t border-default bg-surface',
         className?.includes('justify') ? '' : 'justify-between',
         className,
       )}

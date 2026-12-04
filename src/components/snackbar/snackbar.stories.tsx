@@ -1,29 +1,29 @@
-import { faker } from '@faker-js/faker';
-import type { StoryFn } from '@storybook/react-vite';
-import { capitalize } from 'lodash';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef, useState } from 'react';
-import { BiBell } from 'react-icons/bi';
 
-import { Avatar } from '../avatar';
 import { Button } from '../button';
-import { Icon } from '../icon';
 
 import { Snackbar } from './snackbar';
-import type { SnackbarProps } from './snackbar';
 import { SnackbarItem } from './snackbar-item';
 import type { SnackbarItemVariant } from './snackbar-item';
+import * as ItemStories from './snackbar-item/snackbar-item.stories';
 
 const meta = {
   title: 'Feedback/Snackbar',
   component: Snackbar,
-  subcomponents: {
-    SnackbarItem,
+  subcomponents: { SnackbarItem },
+  args: {
+    placement: 'top-end',
   },
-};
+} satisfies Meta<typeof Snackbar>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
 
 const AUTO_HIDE_DURATION = 3000;
 
-const variants: SnackbarItemVariant[] = [
+const VARIANTS: SnackbarItemVariant[] = [
   'primary',
   'secondary',
   'info',
@@ -32,170 +32,92 @@ const variants: SnackbarItemVariant[] = [
   'danger',
 ];
 
-interface SnackbarItemState {
+// Each pushed item takes the next SnackbarItem story's args and the next
+// variant, so pushing steps through every kind of item in a fixed order.
+const ITEM_ARGS = [
+  ItemStories.Basic.args,
+  ItemStories.WithAction.args,
+  ItemStories.MessageOnly.args,
+  ItemStories.WithCustomIcon.args,
+  ItemStories.WithAvatar.args,
+];
+
+interface PushedItem {
   id: number;
-  message: string;
-  description: string;
+  props: (typeof ITEM_ARGS)[number];
   variant: SnackbarItemVariant;
-  onDismiss: () => void;
-  onHide: () => void;
 }
 
-const Template: StoryFn<SnackbarProps> = function Template(args) {
-  const [items, setItems] = useState<readonly SnackbarItemState[]>([]);
+export const Basic: Story = {
+  render: function Render(args) {
+    const [items, setItems] = useState<readonly PushedItem[]>([]);
+    const pushed = useRef(0);
 
-  const createdItems = useRef(0);
-
-  const remove = (id: number) => {
-    setItems(prevState => prevState.filter(item => item.id !== id));
-  };
-
-  const onPush = () => {
-    const id = createdItems.current + 1;
-
-    const item = {
-      id,
-      message: capitalize(faker.lorem.words({ min: 1, max: 3 })),
-      description: capitalize(faker.lorem.words({ min: 1, max: 6 })),
-      variant: faker.helpers.arrayElement(variants),
-      onDismiss: () => {
-        remove(id);
-      },
-      onHide: () => {
-        remove(id);
-      },
+    const remove = (id: number) => {
+      setItems(prev => prev.filter(item => item.id !== id));
     };
 
-    setItems(prevState => [item, ...prevState]);
-    createdItems.current = id;
-  };
+    const push = () => {
+      const index = pushed.current;
+      pushed.current += 1;
 
-  return (
-    <div
-      className="flex flex-col items-center justify-center h-96"
-      style={{ width: '60vw' }}
-    >
-      <Button onClick={onPush}>Push Message</Button>
+      setItems(prev => [
+        {
+          id: index,
+          props: ITEM_ARGS[index % ITEM_ARGS.length],
+          variant: VARIANTS[index % VARIANTS.length],
+        },
+        ...prev,
+      ]);
+    };
 
-      <Snackbar {...args}>
-        {items.map(({ id, description, ...props }) => (
-          <Snackbar.Item
-            {...props}
-            key={id}
-            autoHideDuration={AUTO_HIDE_DURATION}
-          >
-            {description}
-          </Snackbar.Item>
-        ))}
-      </Snackbar>
-    </div>
-  );
+    return (
+      <div className="flex h-96 items-center justify-center">
+        <Button onClick={push}>Push message</Button>
+
+        <Snackbar {...args}>
+          {items.map(({ id, props, variant }) => (
+            <SnackbarItem
+              {...ItemStories.default.args}
+              {...props}
+              key={id}
+              autoHideDuration={AUTO_HIDE_DURATION}
+              variant={variant}
+              onDismiss={() => {
+                remove(id);
+              }}
+              onHide={() => {
+                remove(id);
+              }}
+            />
+          ))}
+        </Snackbar>
+      </div>
+    );
+  },
 };
 
-export const Basic = Template.bind({});
-
-export const Placement = Template.bind({});
-
-Placement.args = {
-  placement: 'bottom-start',
+export const Placement: Story = {
+  ...Basic,
+  args: {
+    placement: 'bottom-start',
+  },
 };
 
-export function Variants(args: SnackbarProps) {
-  return (
-    <div
-      className="flex flex-col items-center justify-center h-96"
-      style={{ width: '60vw' }}
-    >
-      <Snackbar {...args}>
-        {variants.map(variant => (
-          <Snackbar.Item
-            key={variant}
-            message={capitalize(faker.lorem.words({ min: 1, max: 3 }))}
-            variant={variant}
-            onDismiss={() => {
-              // Do nothing
-            }}
-          >
-            {capitalize(faker.lorem.words({ min: 1, max: 3 }))}
-          </Snackbar.Item>
-        ))}
-      </Snackbar>
-    </div>
-  );
-}
-
-export function WithAction(args: SnackbarProps) {
-  return (
-    <div
-      className="flex flex-col items-center justify-center h-96"
-      style={{ width: '60vw' }}
-    >
-      <Snackbar {...args}>
-        <Snackbar.Item
-          actionLabel="View More"
-          message={capitalize(faker.lorem.words({ min: 1, max: 3 }))}
-          onActionClick={() => {
-            // Do nothing
-          }}
-          onDismiss={() => {
-            // Do nothing
-          }}
-        >
-          {capitalize(faker.lorem.words({ min: 1, max: 3 }))}
-        </Snackbar.Item>
-      </Snackbar>
-    </div>
-  );
-}
-
-export function WithCustomIcon(args: SnackbarProps) {
-  return (
-    <div
-      className="flex flex-col items-center justify-center h-96"
-      style={{ width: '60vw' }}
-    >
-      <Snackbar {...args}>
-        <Snackbar.Item
-          icon={
-            <Icon className="text-3xl text-white">
-              <BiBell />
-            </Icon>
-          }
-          message={capitalize(faker.lorem.words({ min: 1, max: 3 }))}
-          onDismiss={() => {
-            // Do nothing
-          }}
-        >
-          {capitalize(faker.lorem.words({ min: 1, max: 3 }))}
-        </Snackbar.Item>
-      </Snackbar>
-    </div>
-  );
-}
-
-export function WithAvatar(args: SnackbarProps) {
-  return (
-    <div
-      className="flex flex-col items-center justify-center h-96"
-      style={{ width: '60vw' }}
-    >
-      <Snackbar {...args}>
-        <Snackbar.Item
-          icon={
-            <Avatar size="md">
-              <img alt="Profile" src="https://i.pravatar.cc/300" />
-            </Avatar>
-          }
-          message={capitalize(faker.lorem.words({ min: 1, max: 3 }))}
-          onDismiss={() => {
-            // Do nothing
-          }}
-        >
-          {capitalize(faker.lorem.words({ min: 1, max: 3 }))}
-        </Snackbar.Item>
-      </Snackbar>
-    </div>
-  );
-}
-
-export default meta;
+export const Stacked: Story = {
+  render: args => (
+    <Snackbar {...args}>
+      <SnackbarItem {...ItemStories.default.args} {...ItemStories.Basic.args} />
+      <SnackbarItem
+        {...ItemStories.default.args}
+        {...ItemStories.WithAction.args}
+        variant="secondary"
+      />
+      <SnackbarItem
+        {...ItemStories.default.args}
+        {...ItemStories.WithCustomIcon.args}
+        variant="success"
+      />
+    </Snackbar>
+  ),
+};

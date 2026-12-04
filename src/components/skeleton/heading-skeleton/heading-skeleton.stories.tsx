@@ -9,8 +9,7 @@ const meta: Meta = {
   args: {
     fontVariant: 'primary',
     level: 1,
-    size: 'md',
-    w: 96,
+    className: 'w-96',
   },
 };
 

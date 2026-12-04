@@ -1,11 +1,21 @@
 import type { OffsetOptions, Placement } from '@floating-ui/react';
+import cn from 'classnames';
 import type { ReactElement, ReactNode } from 'react';
 
 import { Popover } from '../popover';
-import type { PopoverTrigger } from '../popover';
 import { Text } from '../text';
 
+// No 'click': a tooltip opens on hover or focus (WAI-ARIA tooltip pattern).
+// Content shown on click or tap belongs in a Popover.
+export type TooltipTrigger = 'focus' | 'hover';
+
 export interface TooltipProps {
+  /**
+   * Classes for the tooltip element. Set `--container-tooltip` here to change the maximum width of this tooltip only,
+   * for example `className="[--container-tooltip:24rem]"`.
+   */
+  className?: string;
+
   /**
    * If `true`, the tooltip will be open by default when the component is rendered.
    *
@@ -48,12 +58,12 @@ export interface TooltipProps {
   title: ReactNode;
 
   /**
-   * The trigger event for showing the tooltip. This controls how and when the tooltip is shown.
-   * The `PopoverTrigger` type allows options like hover, focus, and click.
+   * What opens the tooltip: `hover`, `focus`, or both. Pass `focus` alone for a tooltip that only keyboard focus opens.
+   * For content shown on click or tap, use a Popover instead.
    *
    * @default ['focus', 'hover']
    */
-  trigger?: PopoverTrigger | PopoverTrigger[];
+  trigger?: TooltipTrigger | TooltipTrigger[];
 
   /**
    * Callback function that is triggered when the tooltip's visibility changes.
@@ -78,9 +88,10 @@ const DEFAULT_OFFSET = {
   alignAxis: 4,
 };
 
-const DEFAULT_TRIGGER: PopoverTrigger[] = ['focus', 'hover'];
+const DEFAULT_TRIGGER: TooltipTrigger[] = ['focus', 'hover'];
 
 export function Tooltip({
+  className,
   offset = DEFAULT_OFFSET,
   padding = 4,
   placement = 'top',
@@ -101,12 +112,17 @@ export function Tooltip({
       trigger={trigger}
     >
       <Popover.Trigger>{children}</Popover.Trigger>
-      <Popover.Content className="min-h-7 max-w-80 rounded-tooltip bg-black/80 px-2 py-1 shadow-popover">
-        <Text as="div" className="text-white" size="sm">
+      <Popover.Content
+        className={cn(
+          'min-h-7 w-max max-w-tooltip rounded-tooltip bg-inverse px-2 py-1 shadow-popover',
+          className,
+        )}
+      >
+        <Text as="div" className="text-inverse" size="sm">
           {title}
         </Text>
         <Popover.Arrow
-          className="fill-black/80"
+          className="fill-inverse"
           height={ARROW_HEIGHT}
           width={ARROW_WIDTH}
         />

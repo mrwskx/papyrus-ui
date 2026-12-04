@@ -32,7 +32,7 @@ export function DialogTitle({
   return (
     <Heading
       as="div"
-      className={cn('flex-1 text-neutral-950 truncate', className)}
+      className={cn('flex-1 text-default truncate', className)}
       id={id}
       level={5}
       {...props}

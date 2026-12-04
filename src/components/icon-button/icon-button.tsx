@@ -125,7 +125,7 @@ const variantStyles = {
 
 const avatarStyles = 'relative bg-surface border-default';
 
-const avatarChildrenStyles = 'hover:opacity-60 transition-opacity';
+const avatarChildrenStyles = 'hover:opacity-hover transition-opacity';
 
 const avatarChildenDisabledStyles = 'opacity-disabled';
 

@@ -22,7 +22,7 @@ import { PopoverTrigger as Trigger } from './popover-trigger';
 import { PopoverContext } from './popover.context';
 import type { PopoverContextType } from './popover.context';
 
-declare type PopoverRole =
+export type PopoverRole =
   'tooltip' | 'dialog' | 'alertdialog' | 'menu' | 'listbox' | 'grid' | 'tree';
 
 export type PopoverTrigger = 'click' | 'focus' | 'hover';
@@ -122,6 +122,7 @@ function PopoverComponent({
       isOpen: currentIsOpen,
       modal,
       refs,
+      role,
     }),
     [
       context,
@@ -131,6 +132,7 @@ function PopoverComponent({
       modal,
       currentIsOpen,
       refs,
+      role,
     ],
   );
 
