@@ -12,6 +12,7 @@ import type { AlertProps, AlertVariant } from './alert';
 
 const meta: Meta = {
   title: 'Feedback/Alert',
+  component: Alert,
   args: {
     variant: 'primary',
     message: 'Alert message',
@@ -31,6 +32,7 @@ export const Basic = Template.bind({});
 
 const VARIANTS: AlertVariant[] = [
   'primary',
+  'secondary',
   'info',
   'success',
   'warning',

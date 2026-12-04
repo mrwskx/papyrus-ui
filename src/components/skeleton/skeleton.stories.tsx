@@ -7,7 +7,7 @@ const meta: Meta = {
   title: 'Feedback/Skeleton',
   component: Skeleton,
   args: {
-    className: 'w-64 h-10 rounded-lg',
+    className: 'w-64 h-10 rounded-skeleton',
   },
 };
 

@@ -23,7 +23,7 @@ export function AvatarSkeleton({
   return (
     <Skeleton
       className={cn(
-        'relative inline-block rounded-full',
+        'relative inline-block rounded-pill',
         sizeClasses[size],
         className,
       )}

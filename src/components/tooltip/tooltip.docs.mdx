@@ -3,14 +3,16 @@ import Tooltip, {
   Basic,
   Placement,
   OpenControlled,
-  TriggerOnClick,
+  TriggerOnFocus,
+  LongTitle,
+  CustomMaxWidth,
 } from './tooltip.stories';
 
 <Meta of={Tooltip} />
 
 # Tooltip
 
-A small pop-up component that provides additional information when users hover over, click, or focus on an element. Tooltips are typically used to offer hints, explanations, or extra details that help the user interact with UI elements.
+A small pop-up component that provides additional information when users hover over or focus on an element. Tooltips are typically used to offer hints, explanations, or extra details that help the user interact with UI elements.
 
 ## When to Use
 
@@ -36,17 +38,46 @@ The visibility of the tooltip can be controlled programmatically with the `isOpe
 
 <Canvas of={OpenControlled} />
 
-### Trigger On Click
+### Trigger On Focus
 
-The tooltip can be triggered by different events: hover, click, or focus. By default, the tooltip will show on hover and focus. However, you can customize the `trigger` prop to use a different event or multiple triggers. For example, this tooltip is triggered by a click event.
+By default, the tooltip shows on hover and on keyboard focus. The `trigger` prop accepts `hover`, `focus` or both: pass `focus` alone for a tooltip that only keyboard focus opens, as in this example.
 
-<Canvas of={TriggerOnClick} />
+Tooltips don't open on click. Clicking a button should run its action, and a panel that toggles on click is a disclosure, not a tooltip. For information users open on click or tap, such as on touch screens, use a Popover.
+
+<Canvas of={TriggerOnFocus} />
+
+### Long Title
+
+The tooltip is as wide as its text, so short titles stay on one line. Longer text wraps at the maximum width, 18rem (288px) by default, the same as `max-w-2xs`. Wrapped text is aligned to the start of the line.
+
+<Canvas of={LongTitle} />
+
+### Custom Max Width
+
+The maximum width comes from the `--container-tooltip` theme variable. Set it on one tooltip through `className` to change only that tooltip:
+
+```tsx
+<Tooltip className="[--container-tooltip:24rem]" title="…">
+  <Button>Hover me</Button>
+</Tooltip>
+```
+
+To change every tooltip in your app, set the variable in your own theme:
+
+```css
+@theme {
+  --container-tooltip: 20rem;
+}
+```
+
+<Canvas of={CustomMaxWidth} />
 
 ## Guidelines
 
 - **Keep it concise:** Tooltips should provide brief, relevant information. Avoid overwhelming users with excessive text in the tooltip.
 - **Positioning considerations:** Choose a position that prevents the tooltip from overlapping or getting clipped by the viewport edges. You can adjust the placement using the `placement` prop.
-- **Accessible triggers:** Use triggers like hover, click, or focus to display the tooltip. Make sure the tooltip is also accessible via keyboard (e.g., focusable elements should show the tooltip when focused).
+- **Accessible triggers:** Keep `focus` among the triggers so keyboard users see the tooltip too. The trigger must be focusable, such as a button or a link.
+- **Not for touch or interactive content:** Touch screens have no hover, and a tooltip can't hold links or buttons. Use a Popover for either case.
 - **Ensure visibility:** Make sure the tooltip is clearly visible and readable against the background, with sufficient contrast for accessibility.
 
 ## Component API

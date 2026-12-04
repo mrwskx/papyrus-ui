@@ -33,12 +33,30 @@ OpenControlled.args = {
   isOpen: true,
 };
 
-export const TriggerOnClick = Template.bind({});
+export const TriggerOnFocus = Template.bind({});
 
-TriggerOnClick.args = {
-  title: 'Tooltip triggered on click',
-  trigger: 'click',
-  children: <Button>Click me</Button>,
+TriggerOnFocus.args = {
+  title: 'Shown when the button has keyboard focus',
+  trigger: 'focus',
+  children: <Button>Tab to me</Button>,
+};
+
+const LONG_TITLE =
+  'Archived projects stay searchable, but nobody can edit them until an owner restores them.';
+
+export const LongTitle = Template.bind({});
+
+LongTitle.args = {
+  title: LONG_TITLE,
+  isOpen: true,
+};
+
+export const CustomMaxWidth = Template.bind({});
+
+CustomMaxWidth.args = {
+  title: LONG_TITLE,
+  className: '[--container-tooltip:24rem]',
+  isOpen: true,
 };
 
 export default meta;

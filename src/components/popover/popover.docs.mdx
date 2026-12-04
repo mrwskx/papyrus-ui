@@ -1,0 +1,68 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import Popover, {
+  Basic,
+  Placement,
+  TriggerOnHover,
+  OpenControlled,
+  WithArrow,
+} from './popover.stories';
+
+<Meta of={Popover} />
+
+# Popover
+
+A floating panel anchored to the element that opens it. It handles positioning, opening and dismissal, and leaves the look of the panel to you. Tooltip is built on it.
+
+## When to Use
+
+Use a Popover for content that relates to one element and does not need the user's full attention, such as extra details, a short form or a set of actions. For a short text hint, use a Tooltip. For content that must interrupt the user, use a Dialog.
+
+## Examples
+
+### Basic
+
+A Popover is made of three parts: `Popover.Trigger` wraps the element that opens it, `Popover.Content` holds the panel, and the optional `Popover.Arrow` points from the panel to the trigger. `Popover.Content` has no styles of its own, so give it a surface with `className`. This example uses the surface, default border and popover shadow tokens. Pair a `max-w-*` with `w-max` so the panel takes the width of its content: otherwise it shrinks to its longest word.
+
+<Canvas of={Basic} />
+
+### Placement
+
+The `placement` prop sets the preferred side: `top`, `bottom`, `left`, `right`, and their `-start` and `-end` alignments. The panel flips to the opposite side and shifts along the edge when it would leave the viewport. `offset` sets the gap between the panel and the trigger, and `overflowPadding` sets how close the panel may get to the edges of the viewport.
+
+<Canvas of={Placement} />
+
+### Trigger On Hover
+
+The `trigger` prop sets what opens the panel: `click` (the default), `hover`, `focus`, or an array of them. Pair `hover` with `focus` so keyboard users can open the panel too.
+
+<Canvas of={TriggerOnHover} />
+
+### Open Controlled
+
+Pass `isOpen` to control the panel yourself. While it is controlled, the triggers no longer open the panel. Pressing Escape or clicking outside still calls `onOpenChange` with `false`, so update your state there.
+
+<Canvas of={OpenControlled} />
+
+### With Arrow
+
+Add `Popover.Arrow` inside `Popover.Content` and give it the same fill as the panel's background. Set `offset` to at least the arrow's height so the arrow has room, and `arrowPadding` to keep it away from rounded corners.
+
+<Canvas of={WithArrow} />
+
+## Guidelines
+
+- **Valid children:** The children of `Popover` are `Popover.Trigger` and `Popover.Content`. `Popover.Trigger` takes a single element that can hold a ref, such as a `Button`.
+- **Style the panel with tokens:** Use the surface and border tokens for panels with content, so the Popover follows the theme. Keep the arrow's fill in step with the panel's background.
+- **Keep the content focused:** A Popover is for content about its trigger. Move longer flows into a Dialog.
+- **Use `modal` to keep focus in the panel:** With `modal`, focus is trapped in the panel until it closes. Without it, Tab can move focus out of the panel, which suits panels that users read and leave.
+
+## Accessibility
+
+- **Set the role:** Pass `role` to describe the panel, such as `dialog` for interactive content or `menu` and `listbox` for lists of options. The trigger gets the matching ARIA attributes, such as `aria-expanded` and `aria-controls`.
+- **Focus:** Opening the panel moves focus into it, except with `role="tooltip"`: a tooltip only describes its trigger, so focus stays on the trigger.
+- **Dismissal:** Users can close the panel by pressing Escape or clicking outside.
+- **Keyboard access:** A `click` trigger also opens with the keyboard when the trigger is a button. A `hover` trigger alone is not reachable by keyboard, so add `focus`.
+
+## Component API
+
+<ArgTypes of={Popover} />

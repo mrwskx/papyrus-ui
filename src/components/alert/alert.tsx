@@ -19,7 +19,7 @@ import { Icon } from '../icon';
 import { Text } from '../text';
 
 export type AlertVariant =
-  'primary' | 'info' | 'danger' | 'warning' | 'success';
+  'primary' | 'secondary' | 'info' | 'danger' | 'warning' | 'success';
 
 export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
   closeLabel?: string;
@@ -32,6 +32,7 @@ export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
 
 const iconByVariant: Record<AlertVariant, ComponentType<IconBaseProps>> = {
   primary: BiInfoCircle,
+  secondary: BiInfoCircle,
   info: BiInfoCircle,
   danger: BiErrorCircle,
   warning: BiError,
@@ -39,19 +40,21 @@ const iconByVariant: Record<AlertVariant, ComponentType<IconBaseProps>> = {
 };
 
 const rootVariantClasses = {
-  primary: 'border-primary-400 bg-primary-500/10 text-primary-700',
-  info: 'border-info-400 bg-info-500/10 text-info-700',
-  success: 'border-success-400 bg-success-500/10 text-success-700',
-  warning: 'border-warning-400 bg-warning-500/10 text-warning-700',
-  danger: 'border-danger-400 bg-danger-500/10 text-danger-700',
+  primary: 'border-primary-muted bg-primary-muted text-primary-muted',
+  secondary: 'border-neutral-muted bg-neutral-muted text-neutral-muted',
+  info: 'border-info-muted bg-info-muted text-info-muted',
+  success: 'border-success-muted bg-success-muted text-success-muted',
+  warning: 'border-warning-muted bg-warning-muted text-warning-muted',
+  danger: 'border-danger-muted bg-danger-muted text-danger-muted',
 };
 
 const iconVariantClasses = {
-  primary: 'text-primary-600',
-  info: 'text-info-600',
-  success: 'text-success-600',
-  warning: 'text-warning-600',
-  danger: 'text-danger-600',
+  primary: 'text-primary',
+  secondary: 'text-neutral',
+  info: 'text-info',
+  success: 'text-success',
+  warning: 'text-warning',
+  danger: 'text-danger',
 };
 
 export function Alert({
@@ -88,7 +91,7 @@ export function Alert({
             <Heading as="div" className="mb-0.5" level={5}>
               {message}
             </Heading>
-            <Text as="div" className="text-neutral-600" size="sm">
+            <Text as="div" className="text-muted" size="sm">
               {children}
             </Text>
           </>
@@ -100,7 +103,7 @@ export function Alert({
       {onClose && (
         <Icon
           aria-label={closeLabel}
-          className="absolute top-2 end-2 text-md text-neutral-800 cursor-pointer hover:opacity-60 transition-opacity"
+          className="absolute top-2 end-2 text-md text-default cursor-pointer hover:opacity-hover transition-opacity"
           role="button"
           tabIndex={0}
           onClick={onClose}

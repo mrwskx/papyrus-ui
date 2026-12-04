@@ -1,0 +1,51 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import Loader, { Basic, Sizes, Colors, WithText } from './loader.stories';
+
+<Meta of={Loader} />
+
+# Loader
+
+A spinning icon that shows that something is in progress. It is sized by the font size and colored by the text color around it, so it fits inline next to text or inside a button.
+
+## When to Use
+
+Use a Loader for an action or process whose result is pending and whose layout is unknown, such as a request after a button click, a file upload or a search in progress. When the shape of the incoming content is known, use a Skeleton instead.
+
+## Examples
+
+### Basic
+
+<Canvas of={Basic} />
+
+### Sizes
+
+The Loader is `1em` wide, so a text size utility on `className` sets its size.
+
+<Canvas of={Sizes} />
+
+### Colors
+
+The Loader uses the current text color. Set it with a text color class, or let it inherit from the element around it.
+
+<Canvas of={Colors} />
+
+### With Text
+
+When a visible label explains what is loading, hide the Loader from assistive technologies and put `role="status"` on the element that contains both.
+
+<Canvas of={WithText} />
+
+## Guidelines
+
+- **Say what is loading when it takes a while:** A spinner alone tells users that something is happening, but not what. Add a short label for waits longer than a moment.
+- **Keep it close to the action:** Show the Loader where the result will appear or on the control that started the action. `Button` shows one for you when `loading` is set.
+- **Don't block the whole page:** Prefer a Loader in the affected area over one covering the screen, so the rest of the interface stays usable.
+
+## Accessibility
+
+- **Give it a name when it stands alone:** The Loader has no text of its own. When it is the only sign of progress, pass `role="status"` and an `aria-label`, as the Basic example does.
+- **Hide it when a label is visible:** When text next to the Loader already says what is loading, pass `aria-hidden="true"` so the state is not announced twice.
+
+## Component API
+
+<ArgTypes of={Loader} />

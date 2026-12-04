@@ -55,7 +55,7 @@ export function DialogContent({
           <FloatingOverlay
             className={cn(
               themeScope,
-              'fixed inset-0 flex flex-col items-center w-full h-full bg-black/50 opacity-0 transition z-30',
+              'fixed inset-0 flex flex-col items-center w-full h-full bg-backdrop opacity-0 transition z-30',
               size === 'sm' && 'justify-center p-4 overflow-y-auto',
               size === 'md' &&
                 'justify-center p-0 sm:p-4 overflow-y-hidden sm:overflow-y-auto',
@@ -77,7 +77,7 @@ export function DialogContent({
                 aria-describedby={descriptionId}
                 aria-labelledby={labelId}
                 className={cn(
-                  'bg-white flex flex-col w-full shadow-dialog overflow-hidden',
+                  'bg-surface flex flex-col w-full shadow-dialog overflow-hidden',
                   size === 'sm' &&
                     'relative flex-none max-w-sm max-h-full rounded-dialog ',
                   size === 'md' &&

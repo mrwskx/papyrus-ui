@@ -27,7 +27,7 @@ export function ButtonSkeleton({
       className={cn(
         'inline-block',
         sizeClasses[size],
-        rounded ? 'rounded-full' : 'rounded-md',
+        rounded ? 'rounded-pill' : 'rounded-control',
         block && 'w-full',
         className,
       )}

@@ -18,8 +18,15 @@ const TRANSITION_TIMEOUT = {
 
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
   ({ className, style, children, ...props }, ref) => {
-    const { context, floatingStyles, modal, isOpen, refs, getFloatingProps } =
-      useContext(PopoverContext);
+    const {
+      context,
+      floatingStyles,
+      modal,
+      isOpen,
+      refs,
+      role,
+      getFloatingProps,
+    } = useContext(PopoverContext);
 
     const meredRef = useMergeRefs(ref, node => {
       refs.setFloating(node);
@@ -35,28 +42,40 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
         timeout={TRANSITION_TIMEOUT}
         unmountOnExit
       >
-        {status => (
-          <FloatingPortal>
-            <FloatingFocusManager context={context} modal={modal}>
-              <div
-                ref={meredRef}
-                className={cn(
-                  themeScope,
-                  'z-40 opacity-0 transition-opacity',
-                  status === 'entered' && 'opacity-100',
-                  className,
-                )}
-                style={{
-                  ...floatingStyles,
-                  ...style,
-                }}
-                {...getFloatingProps(props)}
-              >
-                {children}
-              </div>
-            </FloatingFocusManager>
-          </FloatingPortal>
-        )}
+        {status => {
+          const panel = (
+            <div
+              ref={meredRef}
+              className={cn(
+                themeScope,
+                'z-40 opacity-0 transition-opacity',
+                status === 'entered' && 'opacity-100',
+                className,
+              )}
+              style={{
+                ...floatingStyles,
+                ...style,
+              }}
+              {...getFloatingProps(props)}
+            >
+              {children}
+            </div>
+          );
+
+          // A tooltip has nothing to focus, and focus must stay on its
+          // trigger (WAI-ARIA tooltip pattern), so it gets no focus manager.
+          return (
+            <FloatingPortal>
+              {role === 'tooltip' ? (
+                panel
+              ) : (
+                <FloatingFocusManager context={context} modal={modal}>
+                  {panel}
+                </FloatingFocusManager>
+              )}
+            </FloatingPortal>
+          );
+        }}
       </Transition>
     );
   },

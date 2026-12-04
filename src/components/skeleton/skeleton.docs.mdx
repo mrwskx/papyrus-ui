@@ -1,0 +1,137 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import Skeleton, { Basic } from './skeleton.stories';
+import * as AvatarSkeletonStories from './avatar-skeleton/avatar-skeleton.stories';
+import * as ButtonSkeletonStories from './button-skeleton/button-skeleton.stories';
+import * as CaptionSkeletonStories from './caption-skeleton/caption-skeleton.stories';
+import * as CheckboxSkeletonStories from './checkbox-skeleton/checkbox-skeleton.stories';
+import * as HeadingSkeletonStories from './heading-skeleton/heading-skeleton.stories';
+import * as IconButtonSkeletonStories from './icon-button-skeleton/icon-button-skeleton.stories';
+import * as InputSkeletonStories from './input-skeleton/input-skeleton.stories';
+import * as LabelSkeletonStories from './label-skeleton/label-skeleton.stories';
+import * as ListSkeletonStories from './list-skeleton/list-skeleton.stories';
+import * as RadioSkeletonStories from './radio-skeleton/radio-skeleton.stories';
+import * as RangeSkeletonStories from './range-skeleton/range-skeleton.stories';
+import * as TextSkeletonStories from './text-skeleton/text-skeleton.stories';
+
+<Meta of={Skeleton} />
+
+# Skeleton
+
+A pulsing placeholder shown while content loads. It keeps the shape of the content that will replace it, so the layout does not jump when the data arrives.
+
+## When to Use
+
+Use skeletons when the layout of the content is known but its data is not yet available, such as a list of items, a profile card or a form waiting for its values. For an action in progress with no known layout, such as a submit button waiting for a response, use a Loader instead.
+
+## Examples
+
+### Basic
+
+`Skeleton` is the base block. It sets only the fill and the pulse animation, so give it a size and a radius with `className`.
+
+<Canvas of={Basic} />
+
+### Text
+
+The typographic skeletons take the line height of the type they stand in for, so a loaded line replaces its skeleton without a shift. Each draws a bar at the font size, centered in the line. Set the width with `className`.
+
+`TextSkeleton` accepts the same `size` and `fontVariant` as `Text`.
+
+<Canvas of={TextSkeletonStories.Basic} />
+
+`HeadingSkeleton` accepts the same `level` and `fontVariant` as `Heading`.
+
+<Canvas of={HeadingSkeletonStories.H3} />
+
+`LabelSkeleton` and `CaptionSkeleton` match `Label` and `Caption`.
+
+<Canvas of={LabelSkeletonStories.Basic} />
+
+<Canvas of={CaptionSkeletonStories.Basic} />
+
+### List
+
+`ListSkeleton` stands in for a list. It indents its children by the width of a list marker, and passes its `size` and `fontVariant` on to the `TextSkeleton` children.
+
+<Canvas of={ListSkeletonStories.Basic} />
+
+### Controls
+
+The control skeletons take the size and radius of the component they stand in for.
+
+`ButtonSkeleton` accepts the `size`, `block` and `rounded` props of `Button`.
+
+<Canvas of={ButtonSkeletonStories.Basic} />
+
+<Canvas of={ButtonSkeletonStories.Rounded} />
+
+`IconButtonSkeleton` accepts the `size` and `rounded` props of `IconButton`.
+
+<Canvas of={IconButtonSkeletonStories.Basic} />
+
+`InputSkeleton` accepts the `size` of the input components.
+
+<Canvas of={InputSkeletonStories.Basic} />
+
+`CheckboxSkeleton` and `RadioSkeleton` render a box or a circle, with an optional label passed as `children`, typically a `TextSkeleton`.
+
+<Canvas of={CheckboxSkeletonStories.Basic} />
+
+<Canvas of={RadioSkeletonStories.Basic} />
+
+`RangeSkeleton` renders a track and a thumb.
+
+<Canvas of={RangeSkeletonStories.Basic} />
+
+### Avatar
+
+`AvatarSkeleton` accepts the same `size` as `Avatar`.
+
+<Canvas of={AvatarSkeletonStories.Basic} />
+
+## Guidelines
+
+- **Mirror the real layout:** Build the skeleton from the same structure as the loaded content, with similar widths, so the switch is not noticeable.
+- **Vary line widths:** Give lines of text different widths, with the last line of a paragraph shorter, so the placeholder reads as text.
+- **Show it only while loading:** Replace the skeleton as soon as the data arrives. If loading fails, show an error instead of leaving the skeleton in place.
+- **Don't use it for actions:** Skeletons stand in for content. For a button or a process that is waiting on a response, use a Loader.
+
+## Accessibility
+
+- **Mark the loading region:** Skeletons have no text, so screen readers skip them. Set `aria-busy="true"` on the region that is loading and remove it when the content is in place.
+- **Announce the state if needed:** When loading takes a while, add a visually hidden status message, such as "Loading results", inside an element with `role="status"`.
+- **Reduced motion:** The pulse uses Tailwind's `animate-pulse`. Add `motion-reduce:animate-none` with `className` if your app turns off animation for users who prefer reduced motion.
+
+## Component API
+
+### Skeleton
+
+<ArgTypes of={Skeleton} />
+
+### TextSkeleton
+
+<ArgTypes of={TextSkeletonStories.default} />
+
+### HeadingSkeleton
+
+<ArgTypes of={HeadingSkeletonStories.default} />
+
+### ListSkeleton
+
+<ArgTypes of={ListSkeletonStories.default} />
+
+### ButtonSkeleton
+
+<ArgTypes of={ButtonSkeletonStories.default} />
+
+### IconButtonSkeleton
+
+<ArgTypes of={IconButtonSkeletonStories.default} />
+
+### InputSkeleton
+
+<ArgTypes of={InputSkeletonStories.default} />
+
+### AvatarSkeleton
+
+<ArgTypes of={AvatarSkeletonStories.default} />

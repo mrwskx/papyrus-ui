@@ -4,6 +4,8 @@ import type { ExtendedRefs, FloatingContext } from '@floating-ui/react';
 import { createContext } from 'react';
 import type { CSSProperties, HTMLAttributes, MutableRefObject } from 'react';
 
+import type { PopoverRole } from './popover';
+
 export interface PopoverContextType {
   arrowRef: MutableRefObject<SVGSVGElement | null>;
   context: FloatingContext;
@@ -11,6 +13,7 @@ export interface PopoverContextType {
   isOpen: boolean;
   modal: boolean;
   refs: ExtendedRefs<Element>;
+  role?: PopoverRole;
   getFloatingProps: (
     userProps?: HTMLAttributes<Element>,
   ) => Record<string, unknown>;

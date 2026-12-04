@@ -93,6 +93,7 @@
   --background-color-inverse: var(--pp-bg-inverse);
   --background-color-backdrop: var(--pp-bg-backdrop);
   --background-color-control: var(--pp-bg-control);
+  --background-color-skeleton: var(--pp-bg-skeleton);
   --background-color-control-hover: var(--pp-bg-control-hover);
   --background-color-control-press: var(--pp-bg-control-press);
   --background-color-disabled: var(--pp-bg-disabled);
@@ -107,6 +108,8 @@
   --text-color-on-emphasis: var(--pp-fg-on-emphasis);
   --text-color-disabled: var(--pp-fg-disabled);
   --text-color-inverse: var(--pp-fg-inverse);
+
+  --fill-inverse: var(--pp-bg-inverse);
 
   --border-color-default: var(--pp-border-default);
   --border-color-control: var(--pp-border-control);
@@ -322,11 +325,17 @@
   --radius-alert: 0.5rem;
   --radius-codeblock: 0.5rem;
   --radius-tooltip: 0.375rem;
+  --radius-snackbar: 0.5rem;
+  --radius-skeleton: 0.25rem;
   --radius-code: 0.375rem;
   --radius-checkbox: 0.25rem;
   --radius-pill: calc(infinity * 1px);
 
+  /* The size of max-w-2xs. A theme variable, so one tooltip can override it. */
+  --container-tooltip: 18rem;
+
   --opacity-disabled: 0.4;
+  --opacity-hover: 0.6;
 
   --default-ring-width: 3px;
   --ring-color-focus: var(--pp-ring-focus);
@@ -439,6 +448,7 @@
   --pp-bg-inverse: var(--pp-slate-900);
   --pp-bg-backdrop: color-mix(in srgb, var(--pp-slate-975) 60%, transparent);
   --pp-bg-control: var(--pp-slate-100);
+  --pp-bg-skeleton: var(--pp-slate-200);
   --pp-bg-control-hover: var(--pp-slate-200);
   --pp-bg-control-press: var(--pp-slate-300);
   --pp-bg-disabled: var(--pp-slate-300);
@@ -536,6 +546,7 @@
     --pp-bg-inverse: var(--pp-slate-200);
     --pp-bg-backdrop: color-mix(in srgb, black 60%, transparent);
     --pp-bg-control: var(--pp-slate-900);
+    --pp-bg-skeleton: var(--pp-slate-800);
     --pp-bg-control-hover: var(--pp-slate-800);
     --pp-bg-control-press: var(--pp-slate-700);
     --pp-bg-disabled: var(--pp-slate-700);
@@ -630,6 +641,7 @@
   --pp-bg-inverse: var(--pp-slate-200);
   --pp-bg-backdrop: color-mix(in srgb, black 60%, transparent);
   --pp-bg-control: var(--pp-slate-900);
+  --pp-bg-skeleton: var(--pp-slate-800);
   --pp-bg-control-hover: var(--pp-slate-800);
   --pp-bg-control-press: var(--pp-slate-700);
   --pp-bg-disabled: var(--pp-slate-700);
@@ -1083,7 +1095,7 @@
 }
 
 @utility snackbar-top-start {
-  @apply top-0 left-1/2 flex-col-reverse -translate-x-1/2 sm:left-auto sm:start-0 sm:flex-col sm:items-start sm:translate-x-0;
+  @apply top-0 left-1/2 flex-col-reverse -translate-x-1/2 sm:start-0 sm:flex-col sm:items-start sm:translate-x-0;
 }
 
 @utility snackbar-top {
@@ -1099,7 +1111,7 @@
 }
 
 @utility snackbar-bottom-start {
-  @apply bottom-0 left-1/2 flex-col -translate-x-1/2 sm:left-auto sm:start-0 sm:items-start sm:translate-x-0;
+  @apply bottom-0 left-1/2 flex-col -translate-x-1/2 sm:start-0 sm:items-start sm:translate-x-0;
 }
 
 @utility snackbar-bottom-end {
@@ -1107,7 +1119,7 @@
 }
 
 @utility snackbar-item {
-  @apply w-full rounded-lg text-white px-4 py-3 shadow-lg transition overflow-hidden pointer-events-auto;
+  @apply w-full rounded-snackbar text-on-emphasis px-4 py-3 shadow-popover transition overflow-hidden pointer-events-auto;
 }
 
 @utility snackbar-item-top-start {

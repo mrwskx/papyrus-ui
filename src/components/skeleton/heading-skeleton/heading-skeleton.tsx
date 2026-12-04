@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'react';
 
 import { Heading } from '../../heading';
 import type { HeadingProps } from '../../heading';
-import { Skeleton } from '../skeleton';
+import { SkeletonProbe } from '../skeleton-probe';
 
 export interface HeadingSkeletonProps
   extends
@@ -24,10 +24,7 @@ export function HeadingSkeleton({
       level={level}
       {...props}
     >
-      <span aria-hidden="true" className="invisible">
-        Aa
-      </span>
-      <Skeleton className="absolute h-[1em] w-full rounded" />
+      <SkeletonProbe />
     </Heading>
   );
 }

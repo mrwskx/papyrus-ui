@@ -1,12 +1,6 @@
 import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
-import Snackbar, {
-  Basic,
-  Placement,
-  Variants,
-  WithAction,
-  WithCustomIcon,
-  WithAvatar,
-} from './snackbar.stories';
+import Snackbar, { Basic, Placement, Stacked } from './snackbar.stories';
+import * as ItemStories from './snackbar-item/snackbar-item.stories';
 import { SnackbarItem } from './snackbar-item';
 
 <Meta of={Snackbar} />
@@ -30,6 +24,8 @@ The Snackbar component is suitable for situations where you want to deliver conc
 
 ### Basic
 
+`Snackbar` holds the messages and places them on the screen. Each message is a `Snackbar.Item`. Push a few messages to see them stack and hide after a timeout: each one uses the next example below, in turn.
+
 <Canvas of={Basic} />
 
 ### Placement
@@ -38,29 +34,51 @@ Possible values: 'top-start', 'top', 'top-end', 'bottom-start', 'bottom', 'botto
 
 <Canvas of={Placement} />
 
+### Stacked
+
+The newest message shows in front. The centered placements, `top` and `bottom`, stack up to three messages. The start and end placements stack three on small screens and, from the `sm` breakpoint, list up to five. Change `placement` in the controls to check each one.
+
+<Canvas of={Stacked} />
+
+## Snackbar Item
+
+The examples below show single items in place on the page. Every prop of `Snackbar.Item` has a control on the SnackbarItem story page, for checking any combination by hand.
+
 ### Variants
 
-Possible values: 'danger', 'warning', 'info', 'success', 'light'.
+Possible values: 'primary', 'secondary', 'info', 'success', 'warning', 'danger'. Each variant is a solid fill; `secondary` uses the neutral fill.
 
-<Canvas of={Variants} />
+<Canvas of={ItemStories.Variants} />
+
+### Message Only
+
+Without `children`, the item shows only its message.
+
+<Canvas of={ItemStories.MessageOnly} />
 
 ### With Action
 
-Set `actionLabel` and `onActionClick` to add an action to the Snackbar component.
+Set `actionLabel` and `onActionClick` to add an action to the item.
 
-<Canvas of={WithAction} />
+<Canvas of={ItemStories.WithAction} />
 
 ### With Custom Icon
 
-Set `icon` to represent the icon of the Snackbar component.
+Set `icon` to replace the default icon of the variant.
 
-<Canvas of={WithCustomIcon} />
+<Canvas of={ItemStories.WithCustomIcon} />
 
 ### With Avatar
 
-The `icon` can also be used to represent an avatar image.
+The `icon` can also be an avatar, for example when the message comes from a person.
 
-<Canvas of={WithAvatar} />
+<Canvas of={ItemStories.WithAvatar} />
+
+### Long Text
+
+The message and the description each stay on one line and are cut off with an ellipsis.
+
+<Canvas of={ItemStories.LongText} />
 
 ## Guidelines
 
