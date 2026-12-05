@@ -8,7 +8,7 @@ import { Heading } from '../heading';
 import { Table } from './table';
 import type { TableProps, TableSize } from './table';
 
-const sizes: TableSize[] = ['sm', 'md'];
+const sizes: TableSize[] = ['sm', 'md', 'lg'];
 
 export default {
   title: 'Data Display/Table',

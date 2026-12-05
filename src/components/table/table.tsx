@@ -2,7 +2,7 @@ import cn from 'classnames';
 import { forwardRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 
-export type TableSize = 'md' | 'sm';
+export type TableSize = 'sm' | 'md' | 'lg';
 
 export type TableFontVariant = 'primary' | 'secondary';
 
@@ -16,8 +16,9 @@ export interface TableProps extends HTMLAttributes<HTMLTableElement> {
 
 // Literal class names: Tailwind cannot see a class built from a template.
 const sizeClasses: Record<TableSize, Record<TableFontVariant, string>> = {
-  md: { primary: 'table-md-primary', secondary: 'table-md-secondary' },
   sm: { primary: 'table-sm-primary', secondary: 'table-sm-secondary' },
+  md: { primary: 'table-md-primary', secondary: 'table-md-secondary' },
+  lg: { primary: 'table-lg-primary', secondary: 'table-lg-secondary' },
 };
 
 export const Table = forwardRef<HTMLTableElement, TableProps>(

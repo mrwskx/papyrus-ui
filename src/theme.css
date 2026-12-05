@@ -1050,7 +1050,7 @@
 
   & th,
   & td {
-    @apply px-3 py-1.5;
+    @apply px-2 py-1;
   }
 }
 
@@ -1063,7 +1063,7 @@
 
   & th,
   & td {
-    @apply px-3 py-1.5;
+    @apply px-2 py-1;
   }
 }
 
@@ -1076,11 +1076,37 @@
 
   & th,
   & td {
-    @apply p-3;
+    @apply px-3 py-1.5;
   }
 }
 
 @utility table-md-secondary {
+  @apply font-serif text-body-md-secondary;
+
+  & th {
+    @apply text-body-md-secondary-bold;
+  }
+
+  & th,
+  & td {
+    @apply px-3 py-1.5;
+  }
+}
+
+@utility table-lg-primary {
+  @apply font-sans text-body-md-primary;
+
+  & th {
+    @apply text-body-md-primary-bold;
+  }
+
+  & th,
+  & td {
+    @apply p-3;
+  }
+}
+
+@utility table-lg-secondary {
   @apply font-serif text-body-md-secondary;
 
   & th {
