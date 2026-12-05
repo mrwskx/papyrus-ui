@@ -28,7 +28,7 @@ export function VariantsAndSizes(args: HeadingProps) {
     <div className="flex flex-wrap mt-8 -mx-6">
       {variants.map(variant => (
         <div key={variant} className="w-full lg:w-1/2 px-6">
-          <Heading as="h4" className="text-neutral-500 mb-3" level={6}>
+          <Heading as="h4" className="text-subtle mb-3" level={6}>
             {capitalize(variant)}
           </Heading>
 

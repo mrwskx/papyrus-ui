@@ -1,4 +1,5 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
+import cn from 'classnames';
 
 import { Text } from '../text';
 
@@ -36,7 +37,7 @@ export function Colors(args: LoaderProps) {
     <div className="flex items-center gap-4">
       {['text-default', 'text-muted', 'text-primary', 'text-danger'].map(
         color => (
-          <Loader key={color} {...args} className={`text-3xl ${color}`} />
+          <Loader key={color} {...args} className={cn('text-3xl', color)} />
         ),
       )}
     </div>

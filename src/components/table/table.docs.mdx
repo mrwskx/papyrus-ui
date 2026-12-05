@@ -26,7 +26,7 @@ A simple table with borders and a striped row style.
 
 ### Sizes
 
-Use the `size` prop to adjust the table's size. Available values are `sm` and `md`. The size affects padding and spacing.
+Use the `size` prop to set the cell padding and text size. Available values are `sm`, `md` (default) and `lg`. Rows are about as tall as a Button of the same size, so a table lines up with the controls around it.
 
 <Canvas of={Sizes} />
 
@@ -44,7 +44,7 @@ The `bordered` prop adds borders around each individual cell, not just the row s
 
 ## Guidelines
 
-- **Table size:** Use `sm` for compact tables and `md` for standard tables. The size affects the internal padding and spacing, allowing for flexible layout design.
+- **Table size:** Use `md` for most tables. Use `sm` for dense data people scan, such as logs or settings lists, and `lg` for short tables people read row by row.
 - **Borders and Stripes:** When using `bordered`, consider whether you want to visually separate each cell. `striped` rows improve readability, especially in large tables with many rows.
 - **Accessibility:** Ensure each header (`<th>`) is descriptive and corresponds to its column's data for accessibility purposes. The table should be usable with screen readers, and consider using ARIA roles for better accessibility.
 

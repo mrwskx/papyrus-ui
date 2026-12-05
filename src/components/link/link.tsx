@@ -22,8 +22,8 @@ export const Link = forwardRef<HTMLElement, LinkProps>(
       ref={ref}
       className={cn(
         !disabled
-          ? 'text-primary-600 transition-colors cursor-pointer hover:text-primary-400'
-          : 'text-neutral-950 opacity-disabled',
+          ? 'text-primary transition-colors cursor-pointer hover:text-primary-muted'
+          : 'text-default opacity-disabled',
         className,
       )}
       disabled={disabled}

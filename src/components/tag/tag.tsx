@@ -53,14 +53,14 @@ const sizeStyles = {
 
 // Variant styles
 const variantStyles = {
-  primary: ['border-transparent', 'text-white', 'bg-primary-600'],
-  secondary: ['border-primary-400', 'text-primary-800', 'bg-primary-500/10'],
-  tertiary: ['border-neutral-300', 'text-neutral-950', 'bg-neutral-500/10'],
-  info: ['border-info-400', 'text-info-800', 'bg-info-500/10'],
-  success: ['border-success-400', 'text-success-800', 'bg-success-500/10'],
-  warning: ['border-warning-400', 'text-warning-800', 'bg-warning-500/10'],
-  danger: ['border-danger-400', 'text-danger-800', 'bg-danger-500/10'],
-  ghost: ['border-white/60', 'text-white', 'bg-white/20'],
+  primary: ['border-transparent', 'text-on-emphasis', 'bg-primary'],
+  secondary: ['border-primary-muted', 'text-primary-muted', 'bg-primary-muted'],
+  tertiary: ['border-neutral-muted', 'text-default', 'bg-control'],
+  info: ['border-info-muted', 'text-info-muted', 'bg-info-muted'],
+  success: ['border-success-muted', 'text-success-muted', 'bg-success-muted'],
+  warning: ['border-warning-muted', 'text-warning-muted', 'bg-warning-muted'],
+  danger: ['border-danger-muted', 'text-danger-muted', 'bg-danger-muted'],
+  ghost: ['border-on-emphasis', 'text-on-emphasis'],
 };
 
 const interactiveStyles = [
@@ -71,44 +71,41 @@ const interactiveStyles = [
 
 const interactiveVariantStyles = {
   primary: [
-    'hover:bg-primary-500',
-    'active:bg-primary-700',
+    'hover:bg-primary-hover',
+    'active:bg-primary-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
+  // Tinted tags rest on the muted fill, so hover takes the press step, as
+  // MenuButton's selected item does; there is no step past it for press.
   secondary: [
-    'hover:bg-primary-500/20',
-    'active:bg-primary-500/30',
+    'hover:bg-primary-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   tertiary: [
-    'hover:bg-neutral-500/20',
-    'active:bg-neutral-500/30',
+    'hover:bg-control-hover',
+    'active:bg-control-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   info: [
-    'hover:bg-info-500/20',
-    'active:bg-info-500/30',
+    'hover:bg-info-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   success: [
-    'hover:bg-success-500/20',
-    'active:bg-success-500/30',
+    'hover:bg-success-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   warning: [
-    'hover:bg-warning-500/20',
-    'active:bg-warning-500/30',
+    'hover:bg-warning-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   danger: [
-    'hover:bg-danger-500/20',
-    'active:bg-danger-500/30',
+    'hover:bg-danger-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   ghost: [
-    'hover:bg-white/30',
-    'active:bg-white/40',
-    'focus-visible:ring focus-visible:ring-primary-400/80',
+    'hover:bg-on-emphasis-hover',
+    'active:bg-on-emphasis-press',
+    'focus-visible:ring focus-visible:ring-current',
   ],
 };
 

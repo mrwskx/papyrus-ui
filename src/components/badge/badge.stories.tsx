@@ -30,7 +30,7 @@ export const Basic = Template.bind({});
 export const BackgroundColor = Template.bind({});
 
 BackgroundColor.args = {
-  className: 'bg-primary-500',
+  className: 'bg-danger',
 };
 
 export const Dot = Template.bind({});
@@ -82,7 +82,7 @@ export const CustomContent = Template.bind({});
 
 CustomContent.args = {
   content: (
-    <Icon className="text-danger-500 text-lg">
+    <Icon className="text-danger text-lg">
       <BiSolidError />
     </Icon>
   ),

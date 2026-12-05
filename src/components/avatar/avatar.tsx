@@ -74,9 +74,9 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
     <span
       ref={ref}
       className={cn(
-        'relative inline-flex items-center justify-center rounded-full overflow-hidden',
+        'relative inline-flex items-center justify-center rounded-pill overflow-hidden',
         sizeMap[size],
-        className?.includes('bg-') ? '' : 'bg-primary-500',
+        className?.includes('bg-') ? '' : 'bg-primary',
         className,
       )}
       {...props}
@@ -85,14 +85,17 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
         <Text
           as="span"
           bold
-          className={cn('absolute leading-none text-white', textSizeMap[size])}
+          className={cn(
+            'absolute leading-none text-on-emphasis',
+            textSizeMap[size],
+          )}
         >
           {formatText(placeholder)}
         </Text>
       )}
 
       {!children && icon && (
-        <Icon className={cn('absolute text-white', iconSizeMap[size])}>
+        <Icon className={cn('absolute text-on-emphasis', iconSizeMap[size])}>
           {icon}
         </Icon>
       )}

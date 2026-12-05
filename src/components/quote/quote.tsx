@@ -8,8 +8,8 @@ import type { TextSize, TextFontVariant } from '../text';
 export type QuoteVariant = 'primary' | 'secondary';
 
 const lineVariantClasses = {
-  primary: 'bg-primary-500',
-  secondary: 'bg-neutral-400',
+  primary: 'bg-primary',
+  secondary: 'bg-neutral',
 };
 
 export interface QuoteProps extends Omit<
@@ -49,7 +49,7 @@ export const Quote = forwardRef<HTMLQuoteElement, QuoteProps>(
       {children}
       <span
         className={cn(
-          'absolute top-0 bottom-0 left-0 block w-1 rounded-full',
+          'absolute top-0 bottom-0 left-0 block w-1 rounded-pill',
           lineVariantClasses[variant],
         )}
       />
