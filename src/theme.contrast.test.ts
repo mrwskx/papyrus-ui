@@ -235,12 +235,12 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       bg: resolveToken('--pp-bg-primary-muted'),
       minRatio: 4.5,
     },
-    {
-      label: 'primary muted text on primary muted press',
-      fg: resolveToken('--pp-fg-primary-muted'),
-      bg: resolveToken('--pp-bg-primary-muted-press'),
+    ...['primary', 'info', 'success', 'warning', 'danger'].map(role => ({
+      label: `${role} muted text on ${role} muted press`,
+      fg: resolveToken(`--pp-fg-${role}-muted`),
+      bg: resolveToken(`--pp-bg-${role}-muted-press`),
       minRatio: 4.5,
-    },
+    })),
     {
       label: 'danger muted text on primary muted press',
       fg: resolveToken('--pp-fg-danger-muted'),

@@ -81,7 +81,7 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(
         <pre
           ref={ref}
           className={cn(
-            'rounded-codeblock border border-neutral-200 bg-neutral-50 font-mono text-neutral-950 ps-4 pe-8 py-4',
+            'rounded-codeblock border border-default bg-sunken font-mono text-default ps-4 pe-8 py-4',
             size === 'sm' && 'text-code-sm',
             size === 'md' && 'text-code-md',
             wrap && 'overflow-x-hidden whitespace-pre-wrap break-words',
@@ -92,7 +92,7 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(
         >
           {hasContent && showLineNumbers ? (
             <div className="flex max-w-full">
-              <div className="select-none text-neutral-500 pr-4 border-r border-neutral-200 mr-4 text-right min-w-[2.5rem]">
+              <div className="select-none text-subtle pr-4 border-r border-default mr-4 text-right min-w-[2.5rem]">
                 {lineNumbers.map(lineNumber => (
                   <div key={lineNumber}>{lineNumber}</div>
                 ))}
@@ -107,7 +107,7 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(
         {children && (
           <div className="absolute flex items-center justify-center top-0 end-0 p-2">
             <Icon
-              className="text-sm text-neutral-500 hover:text-neutral-950 cursor-pointer transition-colors duration-200"
+              className="text-sm text-subtle hover:text-default cursor-pointer transition-colors duration-200"
               role="button"
               tabIndex={0}
               title={copyLabel}
