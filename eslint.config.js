@@ -255,6 +255,33 @@ export default [
   },
 
   {
+    // Tailwind generates only the classes written out whole in the source, so
+    // a class built at runtime silently never exists: Table's size classes had
+    // no padding until they were spelled out. A later no-restricted-syntax
+    // replaces airbnb's options for these files, so they are carried over.
+    name: 'papyrus-ui/literal-class-names',
+    files: ['src/**/*.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...airbnb.base.recommended
+          .flatMap(config => config.rules?.['no-restricted-syntax'] ?? [])
+          .filter(option => typeof option === 'object'),
+        // prefer-template already turns `'a-' + b` into a template, which
+        // these then catch.
+        ...[
+          "JSXAttribute[name.name='className'] > JSXExpressionContainer > TemplateLiteral[expressions.length>0]",
+          "CallExpression[callee.name='cn'] TemplateLiteral[expressions.length>0]",
+        ].map(selector => ({
+          selector,
+          message:
+            'Tailwind cannot see a class name built at runtime; map each value to a literal class name.',
+        })),
+      ],
+    },
+  },
+
+  {
     // These are CLI entry points run by tsx, not library code.
     name: 'papyrus-ui/scripts',
     files: ['scripts/**/*.ts'],

@@ -1,4 +1,5 @@
 import type { StoryFn } from '@storybook/react-vite';
+import cn from 'classnames';
 import { capitalize } from 'lodash';
 import { Fragment, useState } from 'react';
 import {
@@ -83,7 +84,7 @@ export function Size(args: MenuProps) {
     <>
       {sizes.map((size, i) => (
         <Fragment key={size}>
-          <Heading className={`mb-1.5 mt-${i > 0 ? '6' : '0'}`} level={3}>
+          <Heading className={cn('mb-1.5', i > 0 ? 'mt-6' : 'mt-0')} level={3}>
             {capitalize(size)}
           </Heading>
 
