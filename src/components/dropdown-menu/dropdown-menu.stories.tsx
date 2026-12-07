@@ -31,7 +31,7 @@ export function Basic(args: DropdownMenuProps) {
 
         <DropdownMenu.Content>
           <DropdownMenu.Item
-            endIcon={<BiSolidCrown className="text-primary-600" />}
+            endIcon={<BiSolidCrown className="text-primary" />}
             selected
             startIcon={<BiHome />}
           >
@@ -85,7 +85,7 @@ export function WithDescriptions(args: DropdownMenuProps) {
         <DropdownMenu.Content>
           <DropdownMenu.Item
             description="Navigate to the main dashboard"
-            endIcon={<BiSolidCrown className="text-primary-600" />}
+            endIcon={<BiSolidCrown className="text-primary" />}
             selected
             startIcon={<BiHome />}
           >

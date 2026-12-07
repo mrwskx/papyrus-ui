@@ -12,12 +12,11 @@ describe('Divider', () => {
     });
   });
 
-  describe('Given a `className` containing `bg-`', () => {
+  describe('Given a `className`', () => {
     describe('When the component is rendered', () => {
-      it('Then `bg-current` should be absent and the supplied class should be kept', () => {
-        const { container } = render(<Divider className="bg-red-500" />);
-        expect(container.firstChild).toHaveClass('bg-red-500');
-        expect(container.firstChild).not.toHaveClass('bg-current');
+      it('Then the supplied class should be kept', () => {
+        const { container } = render(<Divider className="my-4" />);
+        expect(container.firstChild).toHaveClass('my-4');
       });
     });
   });

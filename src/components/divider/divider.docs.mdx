@@ -1,0 +1,43 @@
+import Divider, { Basic, Vertical } from './divider.stories';
+import { Meta, ArgTypes, Canvas } from '@storybook/addon-docs/blocks';
+
+<Meta of={Divider} />
+
+# Divider
+
+A thin line that separates content into groups. It draws in the default border color, so it matches the borders of cards, tables and inputs in both themes.
+
+## When to Use
+
+- **Separate groups:** Split related content into sections, such as groups of menu items or blocks of settings.
+- **Mark an edge:** Underline a navigation bar or set a toolbar apart from the content below it.
+
+Spacing alone often separates content well enough. Use a divider when the groups would otherwise run together.
+
+## Examples
+
+### Basic
+
+A divider is horizontal by default and fills the width of its container.
+
+<Canvas of={Basic} />
+
+### Vertical
+
+Set `direction="vertical"` to fill the height of the container instead. Give the container a height, or place the divider in a flex row.
+
+<Canvas of={Vertical} />
+
+## Guidelines
+
+- **Space with `className`:** The divider has no margin of its own. Add it with `className`, such as `my-4`.
+- **Change the color with a border class:** The line is a border, so `border-*` classes recolor it, such as `border-primary`. Text and background classes have no effect.
+
+## Accessibility
+
+- **Decorative by default:** The divider renders a `div`, which screen readers skip.
+- **Semantic break:** Pass `as="hr"` when the divider marks a change of topic, so assistive technology announces it as a separator.
+
+## Component API
+
+<ArgTypes />

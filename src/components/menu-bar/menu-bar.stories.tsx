@@ -37,7 +37,7 @@ const Template: StoryFn<MenuBarProps> = function Template(args) {
     <div>
       <MenuBar {...args}>
         <MenuBar.Item
-          endIcon={<BiSolidCrown className="text-primary-600" />}
+          endIcon={<BiSolidCrown className="text-primary" />}
           selected
           startIcon={<BiHome />}
         >
@@ -71,7 +71,7 @@ const Template: StoryFn<MenuBarProps> = function Template(args) {
           Option 6
         </MenuBar.Item>
       </MenuBar>
-      {variant === 'primary' && <Divider className="text-neutral-200" />}
+      {variant === 'primary' && <Divider />}
     </div>
   );
 };
@@ -101,13 +101,11 @@ export function Variant(args: MenuBarProps) {
         <div
           key={variant}
           className={
-            variant === 'ghost'
-              ? 'bg-gradient-to-br from-primary-800 to-primary-900 px-2 py-4'
-              : 'px-2'
+            variant === 'ghost' ? 'bg-(--pp-cobalt-800) px-2 py-4' : 'px-2'
           }
         >
           <Heading
-            className={variant === 'ghost' ? 'text-white mb-3' : 'mb-3'}
+            className={variant === 'ghost' ? 'text-on-emphasis mb-3' : 'mb-3'}
             level={3}
           >
             {capitalize(variant)}
@@ -128,7 +126,7 @@ export function WithDescriptions(args: MenuBarProps) {
       <MenuBar {...args}>
         <MenuBar.Item
           description="Navigate to the main dashboard"
-          endIcon={<BiSolidCrown className="text-primary-600" />}
+          endIcon={<BiSolidCrown className="text-primary" />}
           selected
           startIcon={<BiHome />}
         >
@@ -157,7 +155,7 @@ export function WithDescriptions(args: MenuBarProps) {
           Support
         </MenuBar.Item>
       </MenuBar>
-      {variant === 'primary' && <Divider className="text-neutral-200" />}
+      {variant === 'primary' && <Divider />}
     </div>
   );
 }

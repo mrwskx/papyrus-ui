@@ -75,10 +75,9 @@ const interactiveVariantStyles = {
     'active:bg-primary-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
-  // Tinted tags rest on the muted fill, so hover takes the press step, as
-  // MenuButton's selected item does; there is no step past it for press.
   secondary: [
-    'hover:bg-primary-muted-press',
+    'hover:bg-primary-muted-hover hover:shadow-hover',
+    'active:bg-primary-muted-press active:shadow-none',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   tertiary: [
@@ -87,19 +86,23 @@ const interactiveVariantStyles = {
     'focus-visible:ring focus-visible:ring-focus',
   ],
   info: [
-    'hover:bg-info-muted-press',
+    'hover:bg-info-muted-hover hover:shadow-hover',
+    'active:bg-info-muted-press active:shadow-none',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   success: [
-    'hover:bg-success-muted-press',
+    'hover:bg-success-muted-hover hover:shadow-hover',
+    'active:bg-success-muted-press active:shadow-none',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   warning: [
-    'hover:bg-warning-muted-press',
+    'hover:bg-warning-muted-hover hover:shadow-hover',
+    'active:bg-warning-muted-press active:shadow-none',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   danger: [
-    'hover:bg-danger-muted-press',
+    'hover:bg-danger-muted-hover hover:shadow-hover',
+    'active:bg-danger-muted-press active:shadow-none',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   ghost: [

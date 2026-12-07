@@ -40,8 +40,12 @@ const rootDirectionPrimaryClasses = {
   horizontal: 'py-2',
 };
 
+// A row is a raised control (ADR-0007): hover lifts it, press sinks it, and
+// only the fill, shadow and position move, so text keeps its color in every
+// state. Snapping in on press and easing out on release is `transition` plus
+// `active:duration-0`.
 const linkDefaultClasses =
-  'relative flex justify-center items-center gap-2 rounded-control text-start transition-colors cursor-pointer focus:outline-none focus-visible:ring focus-visible:ring-focus';
+  'relative flex justify-center items-center gap-2 rounded-control text-start transition active:duration-0 cursor-pointer focus:outline-none focus-visible:ring focus-visible:ring-focus';
 
 const linkSizeClasses = {
   sm: 'px-2.5 py-0.5',
@@ -49,180 +53,101 @@ const linkSizeClasses = {
   lg: 'px-3.5 py-3',
 };
 
-const linkDefaultVariantClasses = {
-  primary: {
-    base: 'text-neutral-950 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-neutral-950 bg-neutral-500/10 active:bg-neutral-400/20',
-  },
-  secondary: {
-    base: 'text-default hover:bg-layer-hover active:bg-layer-press',
-    active: 'text-default bg-layer-hover active:bg-layer-press',
-  },
-  ghost: {
-    base: 'text-white hover:bg-white/30 active:bg-white/40',
-    active: 'text-white bg-white/30 active:bg-white/40',
-  },
-};
-
-const linkDefaultSelectedVariantClasses = {
-  primary: {
-    base: 'text-neutral-950 bg-neutral-400/20 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'ext-neutral-950 bg-neutral-500/10 active:bg-neutral-400/20',
-  },
-  secondary: {
-    base: 'text-primary-muted bg-primary-muted hover:bg-primary-muted-press',
-    active: 'text-primary-muted bg-primary-muted-press',
-  },
-  ghost: {
-    base: 'text-white bg-primary-600 hover:bg-primary-500',
-    active: 'text-white bg-primary-500',
-  },
-};
-
-const linkDefaultDangerVariantClasses = {
-  primary: {
-    base: 'text-danger-600 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-danger-600 bg-neutral-500/10 active:bg-neutral-400/20',
-  },
-  secondary: {
-    base: 'text-danger hover:bg-layer-hover active:bg-layer-press active:text-danger-muted',
-    active:
-      'text-danger bg-layer-hover active:bg-layer-press active:text-danger-muted',
-  },
-  ghost: {
-    base: 'text-danger-500 hover:bg-white/30 active:bg-white/40',
-    active: 'text-danger-500 bg-white/30 active:bg-white/40',
-  },
-};
-
-const linkDefaultDangerSelectedVariantClasses = {
-  primary: {
-    base: 'text-danger-600 bg-neutral-400/20 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-danger-600 bg-neutral-500/10 active:bg-neutral-400/20',
-  },
-  secondary: {
-    base: 'text-danger-muted bg-primary-muted hover:bg-primary-muted-press',
-    active: 'text-danger-muted bg-primary-muted-press',
-  },
-  ghost: {
-    base: 'text-danger-500 bg-primary-600 hover:bg-primary-500',
-    active: 'text-danger-500 bg-primary-500',
-  },
-};
-
 const linkCollapsedClasses =
-  'relative flex flex-col justify-center items-center gap-0.5 min-w-0 h-12 rounded-md text-center transition-colors p-1 cursor-pointer';
+  'relative flex flex-col justify-center items-center gap-0.5 min-w-0 h-12 rounded-control text-center transition active:duration-0 p-1 cursor-pointer';
 
-const linkCollapsedVariantClasses = {
-  primary: {
-    base: 'text-neutral-500 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-neutral-500 bg-neutral-500/10 active:bg-neutral-400/20',
+// `active` marks the row the keyboard has reached, its stand-in for the
+// pointer, so it looks like hover. Selected is a resting state with its own
+// family (ADR-0007); hover and press step from it.
+const linkFamilyClasses = {
+  layer: {
+    rest: 'hover:bg-layer-hover hover:shadow-hover active:bg-layer-press active:shadow-none',
+    hover:
+      'bg-layer-hover shadow-hover active:bg-layer-press active:shadow-none',
   },
-  secondary: {
-    base: 'text-neutral-500 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-neutral-500 bg-neutral-500/10 active:bg-neutral-400/20',
+  muted: {
+    rest: 'bg-primary-muted hover:bg-primary-muted-hover hover:shadow-hover active:bg-primary-muted-press active:shadow-none',
+    hover:
+      'bg-primary-muted-hover shadow-hover active:bg-primary-muted-press active:shadow-none',
   },
-  ghost: {
-    base: 'text-white hover:bg-white/30 active:bg-white/40',
-    active: 'text-white bg-white/30 active:bg-white/40',
+  onEmphasis: {
+    rest: 'hover:bg-on-emphasis-hover hover:shadow-hover active:bg-on-emphasis-press active:shadow-none',
+    hover:
+      'bg-on-emphasis-hover shadow-hover active:bg-on-emphasis-press active:shadow-none',
+  },
+  strong: {
+    rest: 'bg-primary-strong shadow-control hover:bg-primary-strong-hover hover:shadow-hover active:bg-primary-strong-press active:shadow-none motion-safe:active:translate-y-px',
+    hover:
+      'bg-primary-strong-hover shadow-hover active:bg-primary-strong-press active:shadow-none motion-safe:active:translate-y-px',
   },
 };
 
-const linkCollapsedSelectedVariantClasses = {
-  primary: {
-    base: 'text-neutral-500 bg-neutral-400/20 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-neutral-500 bg-neutral-500/10 active:bg-neutral-400/20',
-  },
-  secondary: {
-    base: 'text-primary-600 bg-primary-400/20 hover:bg-primary-500/10 active:bg-primary-400/20',
-    active: 'text-primary-600 bg-primary-500/10 active:bg-primary-400/20',
-  },
-  ghost: {
-    base: 'text-white bg-primary-600 hover:bg-primary-500',
-    active: 'text-white bg-primary-500',
-  },
-};
+function linkFamily(variant: MenuButtonVariant, selected?: boolean) {
+  if (variant === 'ghost') return selected ? 'strong' : 'onEmphasis';
+  return variant === 'secondary' && selected ? 'muted' : 'layer';
+}
 
-const linkCollapsedDangerVariantClasses = {
-  primary: {
-    base: 'text-danger-600 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-danger-600 bg-neutral-500/10 active:bg-neutral-400/20',
-  },
-  secondary: {
-    base: 'text-danger-600 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-danger-600 bg-neutral-500/10 active:bg-neutral-400/20',
-  },
-  ghost: {
-    base: 'text-danger-500 hover:bg-white/30 active:bg-white/40',
-    active: 'text-danger-500 bg-white/30 active:bg-white/40',
-  },
-};
-
-const linkCollapsedDangerSelectedVariantClasses = {
-  primary: {
-    base: 'text-danger-600 bg-neutral-400/20 hover:bg-neutral-500/10 active:bg-neutral-400/20',
-    active: 'text-danger-600 bg-neutral-500/10 active:bg-neutral-400/20',
-  },
-  secondary: {
-    base: 'text-danger-600 bg-primary-400/20 hover:bg-primary-500/10 active:bg-primary-400/20',
-    active: 'text-danger-600 bg-primary-500/10 active:bg-primary-400/20',
-  },
-  ghost: {
-    base: 'text-danger-500 bg-primary-600 hover:bg-primary-500',
-    active: 'text-danger-500 bg-primary-500',
-  },
-};
+function linkTextClass(
+  variant: MenuButtonVariant,
+  {
+    collapsed,
+    danger,
+    selected,
+  }: Pick<MenuButtonProps, 'collapsed' | 'danger' | 'selected'>,
+) {
+  // No danger color reaches AA on the strong fill of a selected ghost row.
+  if (variant === 'ghost') {
+    return danger && !selected ? 'text-danger-on-emphasis' : 'text-on-emphasis';
+  }
+  if (variant === 'secondary' && selected) {
+    return danger ? 'text-danger-muted' : 'text-primary-muted';
+  }
+  if (danger) return 'text-danger';
+  return collapsed ? 'text-muted' : 'text-default';
+}
 
 const iconDefaultClasses = 'text-lg';
 
 const iconDefaultVariantClasses = {
-  primary: 'text-neutral-500',
+  primary: 'text-subtle',
   secondary: 'text-subtle',
-  ghost: 'text-white',
+  ghost: 'text-on-emphasis',
 };
 
 const iconDefaultSelectedVariantClasses = {
-  primary: 'text-neutral-950',
+  primary: 'text-default',
   secondary: 'text-primary',
-  ghost: 'text-white',
+  ghost: 'text-on-emphasis',
 };
 
 const iconDefaultDangerVariantClasses = {
-  primary: 'text-danger-600',
+  primary: 'text-danger',
   secondary: 'text-danger',
-  ghost: 'text-danger-500',
+  ghost: 'text-danger-on-emphasis',
 };
 
 const iconDefaultDangerSelectedVariantClasses = {
-  primary: 'text-danger-600',
+  primary: 'text-danger',
   secondary: 'text-danger',
-  ghost: 'text-danger-500',
+  ghost: 'text-on-emphasis',
 };
 
 const iconCollapsedClasses = 'text-xl my-0.5';
 
 const iconCollapsedVariantClasses = {
-  primary: 'text-neutral-950',
-  secondary: 'text-neutral-950',
-  ghost: 'text-white',
+  primary: 'text-subtle',
+  secondary: 'text-default',
+  ghost: 'text-on-emphasis',
 };
 
-const iconCollapsedSelectedVariantClasses = {
-  primary: 'text-neutral-950',
-  secondary: 'text-primary-600',
-  ghost: 'text-white',
-};
+const iconCollapsedSelectedVariantClasses = iconDefaultSelectedVariantClasses;
 
-const iconCollapsedDangerVariantClasses = {
-  primary: 'text-danger-600',
-  secondary: 'text-danger-600',
-  ghost: 'text-danger-500',
-};
+const iconCollapsedDangerVariantClasses = iconDefaultDangerVariantClasses;
 
 const iconCollapsedDangerSelectedVariantClasses = {
-  primary: 'text-danger-600',
-  secondary: 'text-primary-600',
-  ghost: 'text-danger-500',
+  primary: 'text-danger',
+  secondary: 'text-primary',
+  ghost: 'text-on-emphasis',
 };
 
 const labelContainerClasses = 'min-w-0 max-w-full inline-flex flex-col gap-0.5';
@@ -242,9 +167,9 @@ const labelContainerDirectionClasses = {
 const descriptionBaseClasses = 'block font-sans text-caption truncate';
 
 const descriptionVariantClasses = {
-  primary: 'text-neutral-500',
+  primary: 'text-muted',
   secondary: 'text-muted',
-  ghost: 'text-white/80',
+  ghost: 'text-on-emphasis',
 };
 
 const underlineDirectionClasses = {
@@ -288,63 +213,13 @@ export const MenuButton = forwardRef<HTMLAnchorElement, MenuButtonProps>(
         aria-disabled={disabled}
         aria-selected={selected}
         className={cn(
-          !collapsed && [
-            linkDefaultClasses,
-            linkSizeClasses[size],
-            danger && [
-              !selected &&
-                !active &&
-                linkDefaultDangerVariantClasses[variant].base,
-              !selected &&
-                active &&
-                linkDefaultDangerVariantClasses[variant].active,
-              selected &&
-                !active &&
-                linkDefaultDangerSelectedVariantClasses[variant].base,
-              selected &&
-                active &&
-                linkDefaultDangerSelectedVariantClasses[variant].active,
-            ],
-            !danger && [
-              !selected && !active && linkDefaultVariantClasses[variant].base,
-              !selected && active && linkDefaultVariantClasses[variant].active,
-              selected &&
-                !active &&
-                linkDefaultSelectedVariantClasses[variant].base,
-              selected &&
-                active &&
-                linkDefaultSelectedVariantClasses[variant].active,
-            ],
+          collapsed
+            ? linkCollapsedClasses
+            : [linkDefaultClasses, linkSizeClasses[size]],
+          linkFamilyClasses[linkFamily(variant, selected)][
+            active ? 'hover' : 'rest'
           ],
-          collapsed && [
-            linkCollapsedClasses,
-            !danger && [
-              !selected && !active && linkCollapsedVariantClasses[variant].base,
-              !selected &&
-                active &&
-                linkCollapsedVariantClasses[variant].active,
-              selected &&
-                !active &&
-                linkCollapsedSelectedVariantClasses[variant].base,
-              selected &&
-                active &&
-                linkCollapsedSelectedVariantClasses[variant].active,
-            ],
-            danger && [
-              !selected &&
-                !active &&
-                linkCollapsedDangerVariantClasses[variant].base,
-              !selected &&
-                active &&
-                linkCollapsedDangerVariantClasses[variant].active,
-              selected &&
-                !active &&
-                linkCollapsedDangerSelectedVariantClasses[variant].base,
-              selected &&
-                active &&
-                linkCollapsedDangerSelectedVariantClasses[variant].active,
-            ],
-          ],
+          linkTextClass(variant, { collapsed, danger, selected }),
           disabled && 'pointer-events-none opacity-disabled',
         )}
         role={role}
@@ -424,10 +299,10 @@ export const MenuButton = forwardRef<HTMLAnchorElement, MenuButtonProps>(
         {variant === 'primary' && !disabled && (
           <span
             className={cn(
-              'absolute block rounded-full opacity-0 transition',
+              'absolute block rounded-pill opacity-0 transition',
               underlineDirectionClasses[direction],
-              !danger && 'bg-primary-500',
-              danger && 'bg-danger-500',
+              !danger && 'bg-primary',
+              danger && 'bg-danger',
               selected && 'opacity-100',
             )}
           />

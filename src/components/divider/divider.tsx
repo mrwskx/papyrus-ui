@@ -9,9 +9,11 @@ export interface DividerProps {
   className?: string;
 }
 
+// The line is a border, so it takes the shared border color. `border-t-0`
+// clears the top border that preflight gives an `hr`.
 const directionClass: Record<DividerDirection, string> = {
-  horizontal: 'w-full h-px',
-  vertical: 'h-full w-px',
+  horizontal: 'w-full h-0 border-t',
+  vertical: 'h-full w-0 border-t-0 border-l',
 };
 
 export function Divider({
@@ -23,13 +25,7 @@ export function Divider({
   return (
     <Element
       {...props}
-      className={cn(
-        // `hr` gets a top border from preflight; the line is the background only.
-        'border-0',
-        className?.includes('bg-') ? '' : 'bg-current',
-        directionClass[direction],
-        className,
-      )}
+      className={cn('border-default', directionClass[direction], className)}
     />
   );
 }
