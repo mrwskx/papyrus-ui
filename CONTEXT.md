@@ -31,6 +31,32 @@ _Avoid_: color mode, skin
 The part of a page that renders in one theme: the whole page, which follows the system setting, or any element marked light or dark, together with its contents.
 _Avoid_: theme wrapper, theme provider
 
+## Interaction
+
+**Raised control**:
+A control that sits above the surface and is pushed, such as a button, a tag or a menu row.
+_Avoid_: elevated control, floating control
+
+**Recessed control**:
+A control set into the surface and filled in, such as an input, a checkbox, a radio or a slider track.
+_Avoid_: well, inset control, sunken control
+
+**Fill-less control**:
+A control with no fill of its own, such as a link, whose text color shows its state.
+_Avoid_: text button, bare control
+
+**Hover**:
+The state of a control under the pointer. It lifts the control.
+_Avoid_: highlight, over
+
+**Press**:
+The state of a control while it is pushed. It sinks the control.
+_Avoid_: active, pressed, down
+
+**Selected**:
+A resting state that marks the chosen item in a set. It is not an interaction state.
+_Avoid_: active, current
+
 ## Brand
 
 **Brand surface**:

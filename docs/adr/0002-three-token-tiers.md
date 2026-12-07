@@ -1,13 +1,19 @@
 # Three token tiers; components use only shared and component tokens
 
 Base tokens are CSS variables named by hue (`--pp-cobalt-600`) and have no Tailwind
-utilities. A component therefore cannot reach them, and apps keep Tailwind's own palette
-for everything else. Shared tokens follow the pattern
-`--pp-{bg|fg|border|ring|radius|shadow}-{role}[-muted][-{state}]`. Component tokens follow
-`--pp-{component}[-{variant|part}]-{property}[-{state}]`. Both point at base tokens, with
-different values per theme. Each is registered for one kind of utility only
+utilities. A component therefore cannot reach them. An app can, through an arbitrary value
+(`bg-(--pp-cobalt-800)`), for a custom surface no shared token covers, and keeps
+Tailwind's own palette for everything else. Shared tokens follow the pattern
+`--pp-{bg|fg|border|ring|radius|shadow|inset-shadow}-{role}[-{muted|strong}][-on-emphasis][-{hover|press}]`.
+`muted` and `strong` are depths of one role's color: `muted` is its tint, and `strong` is
+the deeper fill that a pressable component with on-emphasis text rests on
+([ADR-0007](./0007-interaction-states-lift-and-sink.md)). `on-emphasis` marks a token made
+to sit on an emphasis fill (`fg-danger-on-emphasis`). Interaction states are named by
+state (`bg-primary-strong-hover`, `bg-layer-press`), never by strength. Component tokens
+follow `--pp-{component}[-{variant|part}]-{property}[-{state}]`. Both point at base
+tokens, with different values per theme. Each is registered for one kind of utility only
 (`backgroundColor`, `textColor`, `borderColor`, `ringColor`, `fill`, `borderRadius`,
-`boxShadow`), so `text-muted` exists and `bg-muted` does not.
+`boxShadow`, `insetShadow`), so `text-muted` exists and `bg-muted` does not.
 
 The sharing rule: if changing a value for one component alone would break the system's
 consistency, the value is a shared token and nothing else. Button and InputBox radius, and
@@ -25,11 +31,17 @@ tokens the component reads, not a new token.
   triples the token count and makes breaking consistency the easy path.
 - **Component tokens that point straight at base tokens.** Overrides stay independent, but
   each theme would have to remap every component token instead of only the shared ones.
+- **Fills named by strength (`bg-primary-strong` for hover, `-stronger` for press), so a
+  component could use one as a surface too.** Under ADR-0007 hover is lighter than rest
+  and press darker, so the two are not steps on one scale. An app that needs a deeper
+  surface uses a base token instead.
 
 ## Consequences
 
 - Removing the `primary-*`, `neutral-*` and other scale utilities is a breaking change
   (0.12.0).
+- Removing the strength tokens (`-stronger`, `-muted-strong`, and `-strong` as a hover
+  step) is a breaking change.
 - A token that points at another token resolves where it is declared. Every shared and
   component token is therefore declared again in each theme block, and an instance
   override must target the token the component itself reads.
