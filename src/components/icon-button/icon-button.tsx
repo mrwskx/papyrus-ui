@@ -108,8 +108,8 @@ const variantStyles = {
   plain: [
     'border-transparent',
     'text-default',
-    'hover:bg-layer-hover',
-    'active:hover:bg-layer-press',
+    'hover:bg-layer-hover hover:shadow-hover',
+    'active:bg-layer-press active:shadow-none',
     'disabled:opacity-disabled disabled:bg-transparent',
     'focus-visible:ring focus-visible:ring-focus',
   ],

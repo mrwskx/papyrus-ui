@@ -43,23 +43,58 @@ function parseDeclarations(block: string): Map<string, string> {
 
 const WHITE = '#ffffff';
 const BLACK = '#000000';
+const KEYWORDS: Record<string, string> = { black: BLACK, white: WHITE };
+
+function mixHex(top: string, bottom: string, weight: number): string {
+  const channels = [1, 3, 5].map(i => {
+    const over = parseInt(top.slice(i, i + 2), 16) * weight;
+    const below = parseInt(bottom.slice(i, i + 2), 16) * (1 - weight);
+
+    return Math.round(over + below)
+      .toString(16)
+      .padStart(2, '0');
+  });
+
+  return `#${channels.join('')}`;
+}
+
+const COLOR = String.raw`(?:var\((--pp-[\w-]+)\)|(black|white))`;
+const MIX = new RegExp(
+  String.raw`^color-mix\(in srgb, ${COLOR} (\d+)%, (?:${COLOR}|transparent)\)$`,
+);
 
 // Resolves a token to a 6-digit hex color, following one `var(--pp-...)`
-// indirection into the base palette. Shared tokens never alias another
-// shared token, and the translucent ones that a pairing tests go through
-// `resolveLayer`, so neither case needs to be handled here.
+// indirection into the base palette (a base token itself resolves too, for a
+// custom surface: ADR-0002), and flattening an opaque two-step mix
+// (ADR-0007). Shared tokens never alias another shared token, and the
+// translucent ones that a pairing tests go through `resolveLayer`, so neither
+// case needs to be handled here.
 function resolve(
   name: string,
   theme: Map<string, string>,
   base: Map<string, string>,
 ): string {
-  const value = theme.get(name);
+  const value = theme.get(name) ?? base.get(name);
 
   if (!value) {
     throw new Error(`Token "${name}" is not declared in this theme block`);
   }
 
   if (value === 'white') return WHITE;
+
+  const mix = MIX.exec(value);
+
+  if (mix && (mix[4] || mix[5])) {
+    const [, topToken, topKeyword, percent, bottomToken, bottomKeyword] = mix;
+    const color = (token?: string, keyword?: string) =>
+      token ? resolve(token, base, base) : KEYWORDS[keyword ?? ''];
+
+    return mixHex(
+      color(topToken, topKeyword),
+      color(bottomToken, bottomKeyword),
+      Number(percent) / 100,
+    );
+  }
 
   const varMatch = /^var\((--pp-[\w-]+)\)$/.exec(value);
 
@@ -85,32 +120,16 @@ function resolveLayer(
   theme: Map<string, string>,
   base: Map<string, string>,
 ): string {
-  const match =
-    /^color-mix\(in srgb, (?:var\((--pp-[\w-]+)\)|(black|white)) (\d+)%, transparent\)$/.exec(
-      theme.get(name) ?? '',
-    );
+  const match = MIX.exec(theme.get(name) ?? '');
 
-  if (!match) {
+  if (!match || match[4] || match[5]) {
     throw new Error(`Token "${name}" is not a translucent layer`);
   }
 
   const [, token, keyword, percent] = match;
-  const top = token
-    ? resolve(token, base, base)
-    : { black: BLACK, white: WHITE }[keyword as 'black' | 'white'];
-  const bottom = resolve(under, theme, base);
-  const alpha = Number(percent) / 100;
+  const top = token ? resolve(token, base, base) : KEYWORDS[keyword];
 
-  const channels = [1, 3, 5].map(i => {
-    const over = parseInt(top.slice(i, i + 2), 16) * alpha;
-    const below = parseInt(bottom.slice(i, i + 2), 16) * (1 - alpha);
-
-    return Math.round(over + below)
-      .toString(16)
-      .padStart(2, '0');
-  });
-
-  return `#${channels.join('')}`;
+  return mixHex(top, resolve(under, theme, base), Number(percent) / 100);
 }
 
 const baseTokens = parseDeclarations(extractBlock(THEME_CSS, /^:root \{/m));
@@ -125,6 +144,7 @@ const darkClassTokens = parseDeclarations(
 );
 
 const ROLES = ['primary', 'info', 'success', 'warning', 'danger', 'neutral'];
+const INTENTS = ROLES.filter(role => role !== 'neutral');
 
 interface Pairing {
   label: string;
@@ -235,49 +255,32 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       bg: resolveToken('--pp-bg-primary-muted'),
       minRatio: 4.5,
     },
-    ...['primary', 'info', 'success', 'warning', 'danger'].map(role => ({
-      label: `${role} muted text on ${role} muted press`,
-      fg: resolveToken(`--pp-fg-${role}-muted`),
-      bg: resolveToken(`--pp-bg-${role}-muted-press`),
-      minRatio: 4.5,
-    })),
-    {
-      label: 'danger muted text on primary muted press',
-      fg: resolveToken('--pp-fg-danger-muted'),
-      bg: resolveToken('--pp-bg-primary-muted-press'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text muted on primary muted press',
-      fg: resolveToken('--pp-fg-muted'),
-      bg: resolveToken('--pp-bg-primary-muted-press'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'danger text on hover layer over surface',
-      fg: resolveToken('--pp-fg-danger'),
-      bg: resolveLayerOver('--pp-bg-layer-hover', '--pp-bg-surface'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'danger muted text on press layer over surface',
-      fg: resolveToken('--pp-fg-danger-muted'),
-      bg: resolveLayerOver('--pp-bg-layer-press', '--pp-bg-surface'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text muted on press layer over surface',
-      fg: resolveToken('--pp-fg-muted'),
-      bg: resolveLayerOver('--pp-bg-layer-press', '--pp-bg-surface'),
-      minRatio: 4.5,
-    },
-    ...['canvas', 'surface', 'sunken'].flatMap(under =>
+    ...INTENTS.flatMap(role =>
       ['hover', 'press'].map(state => ({
-        label: `text default on ${state} layer over ${under}`,
-        fg: resolveToken('--pp-fg-default'),
-        bg: resolveLayerOver(`--pp-bg-layer-${state}`, `--pp-bg-${under}`),
+        label: `${role} muted text on ${role} muted ${state}`,
+        fg: resolveToken(`--pp-fg-${role}-muted`),
+        bg: resolveToken(`--pp-bg-${role}-muted-${state}`),
         minRatio: 4.5,
       })),
+    ),
+    // A selected secondary MenuButton rests on the primary tint.
+    ...['danger-muted', 'muted'].flatMap(fg =>
+      ['hover', 'press'].map(state => ({
+        label: `--pp-fg-${fg} on primary muted ${state}`,
+        fg: resolveToken(`--pp-fg-${fg}`),
+        bg: resolveToken(`--pp-bg-primary-muted-${state}`),
+        minRatio: 4.5,
+      })),
+    ),
+    ...['default', 'muted', 'danger'].flatMap(fg =>
+      ['canvas', 'surface', 'sunken'].flatMap(under =>
+        ['hover', 'press'].map(state => ({
+          label: `--pp-fg-${fg} on ${state} layer over ${under}`,
+          fg: resolveToken(`--pp-fg-${fg}`),
+          bg: resolveLayerOver(`--pp-bg-layer-${state}`, `--pp-bg-${under}`),
+          minRatio: 4.5,
+        })),
+      ),
     ),
     {
       label: 'danger text on danger muted background',
@@ -285,14 +288,37 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       bg: resolveToken('--pp-bg-danger-muted'),
       minRatio: 4.5,
     },
-    ...ROLES.flatMap(role =>
-      ['hover', 'press'].map(state => ({
-        label: `on-emphasis text on ${state} layer over ${role} fill`,
+    // A ghost control rests on a strong fill: on a role fill, the hover layer
+    // drops on-emphasis text below AA (ADR-0007, rule 5.2).
+    ...INTENTS.flatMap(role =>
+      ['', '-hover', '-press'].map(state => ({
+        label: `on-emphasis text on ${role} strong${state}`,
         fg: resolveToken('--pp-fg-on-emphasis'),
-        bg: resolveLayerOver(`--pp-bg-on-emphasis-${state}`, `--pp-bg-${role}`),
+        bg: resolveToken(`--pp-bg-${role}-strong${state}`),
         minRatio: 4.5,
       })),
     ),
+    ...INTENTS.flatMap(role =>
+      ['hover', 'press'].map(state => ({
+        label: `on-emphasis text on ${state} layer over ${role} strong fill`,
+        fg: resolveToken('--pp-fg-on-emphasis'),
+        bg: resolveLayerOver(
+          `--pp-bg-on-emphasis-${state}`,
+          `--pp-bg-${role}-strong`,
+        ),
+        minRatio: 4.5,
+      })),
+    ),
+    // A ghost menu's danger rows reach AA only on cobalt-800 or deeper.
+    ...['rest', 'hover', 'press'].map(state => ({
+      label: `danger on-emphasis text at ${state} over cobalt-800`,
+      fg: resolveToken('--pp-fg-danger-on-emphasis'),
+      bg:
+        state === 'rest'
+          ? resolveToken('--pp-cobalt-800')
+          : resolveLayerOver(`--pp-bg-on-emphasis-${state}`, '--pp-cobalt-800'),
+      minRatio: 4.5,
+    })),
     ...['--pp-border-primary', '--pp-border-danger', '--pp-ring-danger'].map(
       token => ({
         label: `${token} on sunken`,
