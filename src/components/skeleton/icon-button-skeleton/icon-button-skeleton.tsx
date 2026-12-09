@@ -16,6 +16,7 @@ export function IconButtonSkeleton({
   ...props
 }: IconButtonSkeletonProps) {
   const sizeClasses: Record<string, string> = {
+    xs: 'w-6 h-6',
     sm: 'w-7 h-7',
     md: 'w-9 h-9',
     lg: 'w-12 h-12',

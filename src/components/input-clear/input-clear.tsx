@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react';
 import { BiX } from 'react-icons/bi';
 
-import { Icon } from '../icon';
+import { IconButton } from '../icon-button';
 
 export interface InputClearProps extends Omit<
   HTMLAttributes<HTMLElement>,
@@ -19,12 +19,12 @@ export interface InputClearProps extends Omit<
 
 export function InputClear({ label, onClear, ...props }: InputClearProps) {
   return (
-    <Icon
+    <IconButton
       {...props}
       aria-label={label}
-      className="text-default cursor-pointer hover:opacity-hover"
-      role="button"
+      size="xs"
       tabIndex={-1}
+      variant="plain"
       // Mouse down, not click, so preventDefault keeps focus in the input.
       onMouseDown={e => {
         e.preventDefault();
@@ -33,6 +33,6 @@ export function InputClear({ label, onClear, ...props }: InputClearProps) {
       }}
     >
       <BiX />
-    </Icon>
+    </IconButton>
   );
 }

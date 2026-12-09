@@ -41,7 +41,7 @@ const rootDirectionPrimaryClasses = {
 };
 
 // A row is a raised control (ADR-0007): hover lifts it, press sinks it, and
-// only the fill, shadow and position move, so text keeps its color in every
+// only the fill and shadow move, so text keeps its color in every
 // state. Snapping in on press and easing out on release is `transition` plus
 // `active:duration-0`.
 const linkDefaultClasses =
@@ -76,9 +76,9 @@ const linkFamilyClasses = {
       'bg-on-emphasis-hover shadow-hover active:bg-on-emphasis-press active:shadow-none',
   },
   strong: {
-    rest: 'bg-primary-strong shadow-control hover:bg-primary-strong-hover hover:shadow-hover active:bg-primary-strong-press active:shadow-none motion-safe:active:translate-y-px',
+    rest: 'bg-primary-strong shadow-control hover:bg-primary-strong-hover hover:shadow-hover active:bg-primary-strong-press active:shadow-none',
     hover:
-      'bg-primary-strong-hover shadow-hover active:bg-primary-strong-press active:shadow-none motion-safe:active:translate-y-px',
+      'bg-primary-strong-hover shadow-hover active:bg-primary-strong-press active:shadow-none',
   },
 };
 

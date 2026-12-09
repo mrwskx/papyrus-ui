@@ -10,7 +10,7 @@ import type {
 import type { AvatarProps } from '../avatar';
 import { Icon } from '../icon/icon';
 
-export type IconButtonSize = 'sm' | 'md' | 'lg';
+export type IconButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export type IconButtonVariant =
   'primary' | 'secondary' | 'tertiary' | 'plain' | 'ghost';
@@ -56,13 +56,15 @@ export interface IconButtonProps
 }
 
 const sizeMap: Record<IconButtonSize, string> = {
+  xs: 'w-6 h-6',
   sm: 'w-7 h-7',
   md: 'w-9 h-9',
   lg: 'w-12 h-12',
 };
 
 const iconSizeMap: Record<IconButtonSize, string> = {
-  sm: 'text-md',
+  xs: 'text-sm',
+  sm: 'text-base',
   md: 'text-xl',
   lg: 'text-2xl',
 };
@@ -72,7 +74,8 @@ const baseStyles = [
   'inline-flex items-center justify-center',
   'border border-solid',
   'enabled:cursor-pointer',
-  'transition-colors',
+  'transition active:duration-0',
+  'hover:shadow-hover active:shadow-none',
   'focus:outline-none',
 ];
 
@@ -81,9 +84,10 @@ const variantStyles = {
   primary: [
     'border-transparent',
     'text-on-emphasis',
-    'bg-primary',
-    'hover:bg-primary-hover',
-    'active:bg-primary-press',
+    'bg-primary-strong',
+    'shadow-control',
+    'hover:bg-primary-strong-hover',
+    'active:bg-primary-strong-press',
     'disabled:bg-disabled disabled:text-disabled',
     'focus-visible:ring focus-visible:ring-focus',
   ],
@@ -91,8 +95,8 @@ const variantStyles = {
     'border-primary-muted',
     'text-primary',
     'bg-transparent',
-    'hover:bg-primary-muted',
-    'active:bg-primary-muted-press active:text-primary-muted',
+    'hover:bg-secondary-hover',
+    'active:bg-secondary-press',
     'disabled:opacity-disabled disabled:border-control disabled:bg-transparent disabled:text-muted',
     'focus-visible:ring focus-visible:ring-focus',
   ],
@@ -108,8 +112,8 @@ const variantStyles = {
   plain: [
     'border-transparent',
     'text-default',
-    'hover:bg-layer-hover hover:shadow-hover',
-    'active:bg-layer-press active:shadow-none',
+    'hover:bg-layer-hover',
+    'active:bg-layer-press',
     'disabled:opacity-disabled disabled:bg-transparent',
     'focus-visible:ring focus-visible:ring-focus',
   ],
@@ -125,7 +129,13 @@ const variantStyles = {
 
 const avatarStyles = 'relative bg-surface border-default';
 
-const avatarChildrenStyles = 'hover:opacity-hover transition-opacity';
+// The avatar covers the button's own fill, so the layer states go on an
+// overlay above it.
+const avatarInteractiveStyles = [
+  'hover:shadow-hover active:shadow-none',
+  'after:absolute after:inset-0 after:rounded-pill after:transition active:after:duration-0',
+  'hover:after:bg-layer-hover active:after:bg-layer-press',
+];
 
 const avatarChildenDisabledStyles = 'opacity-disabled';
 
@@ -153,6 +163,7 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(
         sizeMap[size],
         !avatar && variantStyles[variant],
         avatar && avatarStyles,
+        avatar && !disabled && avatarInteractiveStyles,
         avatar && 'rounded-pill',
         !avatar && (rounded ? 'rounded-pill' : 'rounded-control'),
         className,
@@ -164,7 +175,7 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(
         isValidElement<AvatarProps>(avatar) &&
         cloneElement(avatar, {
           className: cn(
-            disabled ? avatarChildenDisabledStyles : avatarChildrenStyles,
+            disabled && avatarChildenDisabledStyles,
             avatar.props.className,
           ),
           style: {

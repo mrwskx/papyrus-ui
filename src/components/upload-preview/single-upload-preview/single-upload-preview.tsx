@@ -42,16 +42,13 @@ const rootValidClasses = [
 // so that the active class wins the cascade.
 const rootRestClasses = ['border-control', 'text-subtle'];
 
-const rootDroppableClasses = [
-  'border-dashed',
-  'hover:border-primary',
-  'hover:text-primary',
-];
+// A recessed control (ADR-0007): only the fill changes on hover.
+const rootDroppableClasses = ['border-dashed', 'hover:bg-sunken-hover'];
 
 const rootActiveClasses = ['border-primary', 'text-primary'];
 
 // The full-strength border, as on InputBox: the tint's border is too faint to
-// mark a control's boundary (3:1). It cannot get stronger, so hover tints.
+// mark a control's boundary (3:1).
 const rootInvalidClasses = [
   'border-danger',
   'text-danger',
@@ -61,7 +58,7 @@ const rootInvalidClasses = [
   'focus-visible:ring-danger',
 ];
 
-const rootInvalidDroppableClasses = ['border-dashed', 'hover:bg-danger-muted'];
+const rootInvalidDroppableClasses = ['border-dashed', 'hover:bg-sunken-hover'];
 
 const rootReadOnlyClasses = [
   ...rootRestClasses,
@@ -245,7 +242,7 @@ export const SingleUploadPreview = forwardRef<
               {droppable && (
                 <div className="mr-2">
                   <IconButton
-                    rounded
+                    rounded={rounded}
                     size="sm"
                     title={editLabel}
                     variant="ghost"
@@ -258,7 +255,7 @@ export const SingleUploadPreview = forwardRef<
               <div>
                 <IconButton
                   data-index={index}
-                  rounded
+                  rounded={rounded}
                   size="sm"
                   title={removeLabel}
                   variant="ghost"

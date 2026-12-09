@@ -16,6 +16,7 @@ import {
 
 import { Heading } from '../heading';
 import { Icon } from '../icon';
+import { IconButton } from '../icon-button';
 import { Text } from '../text';
 
 export type AlertVariant =
@@ -101,15 +102,15 @@ export function Alert({
       </div>
 
       {onClose && (
-        <Icon
+        <IconButton
           aria-label={closeLabel}
-          className="absolute top-2 end-2 text-md text-default cursor-pointer hover:opacity-hover transition-opacity"
-          role="button"
-          tabIndex={0}
+          className="absolute top-1.5 end-1.5"
+          size="xs"
+          variant="plain"
           onClick={onClose}
         >
-          <BiX size="1rem" />
-        </Icon>
+          <BiX />
+        </IconButton>
       )}
     </div>
   );

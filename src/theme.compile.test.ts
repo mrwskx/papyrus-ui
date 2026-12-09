@@ -11,7 +11,7 @@ const CANDIDATES = [
   'ring-focus',
   'rounded-control',
   'shadow-popover',
-  'inset-shadow-slider-track',
+  'inset-shadow-recessed',
 ];
 
 const SRC_DIR = path.resolve(process.cwd(), 'src');
@@ -33,7 +33,7 @@ describe('theme.css on tailwindcss 4', () => {
     expect(css).toContain('.ring-focus');
     expect(css).toContain('.rounded-control');
     expect(css).toContain('.shadow-popover');
-    expect(css).toContain('.inset-shadow-slider-track');
+    expect(css).toContain('.inset-shadow-recessed');
   });
 
   it('declares shadow roles with darker, tighter values in dark mode', async () => {

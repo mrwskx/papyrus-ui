@@ -16,7 +16,7 @@ const variants: ButtonVariant[] = [
   'ghost',
 ];
 
-const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
+const sizes: ButtonSize[] = ['xs', 'sm', 'md', 'lg'];
 
 export default {
   title: 'Inputs/Button',

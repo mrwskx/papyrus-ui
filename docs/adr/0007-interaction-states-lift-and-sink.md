@@ -13,13 +13,13 @@ values after them can be tuned without a new ADR as long as every rule still hol
 2. **Every control is raised, recessed or fill-less**, by what it is, not how it looks
    today:
    - A **raised control** sits above the surface and is pushed. Hover adds `shadow-hover`;
-     press drops all shadows. One that rests on a shadow also moves down 1px on press,
-     unless it follows the pointer, as a drag handle does.
+     press drops all shadows. Nothing moves: one that rests on a shadow reads as
+     pressed when that shadow goes.
    - A **recessed control** is set into the surface and filled in. It rests on
      `inset-shadow-recessed`, which deepens on press. It never casts a drop shadow and
      never moves.
    - A **fill-less control**, such as a link, steps its text color instead.
-3. **Only the fill, shadow and position change.** Text, icon and border colors stay the
+3. **Only the fill and shadow change.** Text, icon and border colors stay the
    same, except on a fill-less control.
 4. **Selected, checked and open are resting states** with their own style. Hover and press
    step from that style and never reuse a hover or press token to show it.
@@ -44,7 +44,7 @@ values after them can be tuned without a new ADR as long as every rule still hol
 - `bg-{role}-strong` rests on 700, hovers to 600 and presses to 800; the shared `bg-{role}`
   stays on 600.
 - Two-step mixes use 30%.
-- Press moves 1px; release eases over 150ms.
+- Release eases over 150ms.
 - The first families are strong, the primary mix, muted, control, sunken, layer,
   on-emphasis, secondary and primary text.
 
@@ -72,6 +72,8 @@ values after them can be tuned without a new ADR as long as every rule still hol
   everywhere, and an instance override would recompute its own states, but it raises the
   browser floor to Chrome 119, Safari 18 and Firefox 128 and shifts hand-tuned colors.
   Worth revisiting when the floor moves.
+- **Move down 1px on press.** Dropping the resting shadow already reads as a press, and
+  a control that moves shifts against its neighbours.
 - **Scale on press.** The shrink grows with the control's width and blurs text while it
   animates.
 

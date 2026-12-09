@@ -10,7 +10,7 @@ import type {
 import { Icon } from '../icon';
 import { Loader } from '../loader';
 
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export type ButtonVariant =
   | 'primary'
@@ -86,17 +86,22 @@ export interface ButtonProps
 }
 
 const sizeMap: Record<ButtonSize, string> = {
+  xs: 'min-w-16 h-6 px-1.5',
   sm: 'min-w-20 h-7 px-2',
   md: 'min-w-24 h-9 px-3',
   lg: 'min-w-32 h-12 px-4',
 };
 
 // Base styles that are always applied
+// A raised control (ADR-0007): hover lifts, press sinks and drops the shadow.
+// `transition` plus `active:duration-0` snaps the press in and eases the
+// release.
 const baseStyles = [
   'inline-flex items-center justify-center',
   'border border-solid',
   'enabled:cursor-pointer',
-  'transition-colors',
+  'transition active:duration-0',
+  'hover:shadow-hover active:shadow-none',
   'gap-1.5',
   'focus:outline-none',
 ];
@@ -106,10 +111,10 @@ const variantStyles = {
   primary: [
     'border-transparent',
     'text-on-emphasis',
-    'bg-primary',
+    'bg-primary-strong',
     'shadow-control',
-    'hover:bg-primary-hover',
-    'active:bg-primary-press',
+    'hover:bg-primary-strong-hover',
+    'active:bg-primary-strong-press',
     'disabled:bg-disabled disabled:text-disabled',
     'focus-visible:ring focus-visible:ring-focus',
   ],
@@ -117,8 +122,8 @@ const variantStyles = {
     'border-primary-muted',
     'text-primary',
     'bg-transparent',
-    'hover:bg-primary-muted',
-    'active:bg-primary-muted-press active:text-primary-muted',
+    'hover:bg-secondary-hover',
+    'active:bg-secondary-press',
     'disabled:opacity-disabled disabled:border-control disabled:bg-transparent disabled:text-muted',
     'focus-visible:ring focus-visible:ring-focus',
   ],
@@ -134,48 +139,48 @@ const variantStyles = {
   plain: [
     'border-transparent',
     'text-default',
-    'hover:bg-layer-hover hover:shadow-hover',
-    'active:bg-layer-press active:shadow-none',
+    'hover:bg-layer-hover',
+    'active:bg-layer-press',
     'disabled:opacity-disabled disabled:bg-transparent',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   info: [
     'border-transparent',
     'text-on-emphasis',
-    'bg-info',
+    'bg-info-strong',
     'shadow-control',
-    'hover:bg-info-hover',
-    'active:bg-info-press',
+    'hover:bg-info-strong-hover',
+    'active:bg-info-strong-press',
     'disabled:bg-disabled disabled:text-disabled',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   success: [
     'border-transparent',
     'text-on-emphasis',
-    'bg-success',
+    'bg-success-strong',
     'shadow-control',
-    'hover:bg-success-hover',
-    'active:bg-success-press',
+    'hover:bg-success-strong-hover',
+    'active:bg-success-strong-press',
     'disabled:bg-disabled disabled:text-disabled',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   warning: [
     'border-transparent',
     'text-on-emphasis',
-    'bg-warning',
+    'bg-warning-strong',
     'shadow-control',
-    'hover:bg-warning-hover',
-    'active:bg-warning-press',
+    'hover:bg-warning-strong-hover',
+    'active:bg-warning-strong-press',
     'disabled:bg-disabled disabled:text-disabled',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   danger: [
     'border-transparent',
     'text-on-emphasis',
-    'bg-danger',
+    'bg-danger-strong',
     'shadow-control',
-    'hover:bg-danger-hover',
-    'active:bg-danger-press',
+    'hover:bg-danger-strong-hover',
+    'active:bg-danger-strong-press',
     'disabled:bg-disabled disabled:text-disabled',
     'focus-visible:ring focus-visible:ring-focus',
   ],
@@ -187,6 +192,14 @@ const variantStyles = {
     'disabled:opacity-disabled disabled:bg-transparent',
     'focus-visible:ring focus-visible:ring-current',
   ],
+};
+
+// Icons step down with the button; xs is the only size below 16px.
+const iconSizeStyles: Record<ButtonSize, string> = {
+  xs: 'text-sm',
+  sm: 'text-base',
+  md: 'text-base',
+  lg: 'text-base',
 };
 
 // Label styles
@@ -223,13 +236,17 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
       type={Element === 'button' && type == null ? 'button' : type}
       {...props}
     >
-      {loading && <Loader className="text-md" />}
+      {loading && <Loader className={iconSizeStyles[size]} />}
 
-      {!loading && startIcon && <Icon className="text-md">{startIcon}</Icon>}
+      {!loading && startIcon && (
+        <Icon className={iconSizeStyles[size]}>{startIcon}</Icon>
+      )}
 
       {!loading && <span className={cn(labelStyles)}>{children}</span>}
 
-      {!loading && endIcon && <Icon className="text-md">{endIcon}</Icon>}
+      {!loading && endIcon && (
+        <Icon className={iconSizeStyles[size]}>{endIcon}</Icon>
+      )}
     </Element>
   ),
 );

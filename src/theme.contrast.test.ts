@@ -153,10 +153,17 @@ interface Pairing {
   minRatio: number;
 }
 
+const SURFACES = ['canvas', 'surface', 'sunken'];
+
 function pairingsFor(theme: Map<string, string>): Pairing[] {
   const resolveToken = (name: string) => resolve(name, theme, baseTokens);
   const resolveLayerOver = (name: string, under: string) =>
     resolveLayer(name, under, theme, baseTokens);
+  // A family can be opaque in one theme and translucent in the other.
+  const resolveOver = (name: string, under: string) =>
+    (theme.get(name) ?? '').endsWith('transparent)')
+      ? resolveLayerOver(name, under)
+      : resolveToken(name);
 
   const pairings: Pairing[] = [
     {
@@ -225,18 +232,88 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       bg: resolveToken('--pp-bg-surface'),
       minRatio: 3,
     },
-    {
-      label: 'focus ring on surface',
-      fg: resolveToken('--pp-ring-focus'),
-      bg: resolveToken('--pp-bg-surface'),
-      minRatio: 3,
-    },
+    // Rings are translucent: flattened over each surface they can sit on.
+    ...['focus', 'danger'].flatMap(ring =>
+      SURFACES.map(under => ({
+        label: `${ring} ring on ${under}`,
+        fg: resolveLayerOver(`--pp-ring-${ring}`, `--pp-bg-${under}`),
+        bg: resolveToken(`--pp-bg-${under}`),
+        minRatio: 3,
+      })),
+    ),
     {
       label: 'checked control (primary fill) on surface',
       fg: resolveToken('--pp-bg-primary'),
       bg: resolveToken('--pp-bg-surface'),
       minRatio: 3,
     },
+    // Inputs, checkboxes and radios are recessed (ADR-0007). Only the
+    // checkbox and radio, which hold no text, take the sunken press.
+    ...['default', 'subtle'].map(fg => ({
+      label: `--pp-fg-${fg} on sunken hover`,
+      fg: resolveToken(`--pp-fg-${fg}`),
+      bg: resolveToken('--pp-bg-sunken-hover'),
+      minRatio: 4.5,
+    })),
+    ...SURFACES.map(under => ({
+      label: `unchecked edge on ${under}`,
+      fg: resolveToken('--pp-border-control'),
+      bg: resolveToken(`--pp-bg-${under}`),
+      minRatio: 3,
+    })),
+    ...['', '-hover', '-press'].flatMap(state =>
+      SURFACES.map(under => ({
+        label: `checked edge (primary${state}) on ${under}`,
+        fg: resolveToken(`--pp-bg-primary${state}`),
+        bg: resolveToken(`--pp-bg-${under}`),
+        minRatio: 3,
+      })),
+    ),
+    ...['hover', 'press'].map(state => ({
+      label: `check mark on checked ${state}`,
+      fg: resolveToken('--pp-fg-on-emphasis'),
+      bg: resolveToken(`--pp-bg-primary-${state}`),
+      minRatio: 4.5,
+    })),
+    ...['hover', 'press'].flatMap(state =>
+      SURFACES.map(under => ({
+        label: `primary text on secondary ${state} over ${under}`,
+        fg: resolveToken('--pp-fg-primary'),
+        bg: resolveOver(`--pp-bg-secondary-${state}`, `--pp-bg-${under}`),
+        minRatio: 4.5,
+      })),
+    ),
+    // A link has no fill: its text takes the steps.
+    ...['hover', 'press'].flatMap(state =>
+      [...SURFACES, 'primary-muted'].map(under => ({
+        label: `link ${state} on ${under}`,
+        fg: resolveToken(`--pp-fg-primary-${state}`),
+        bg: resolveToken(`--pp-bg-${under}`),
+        minRatio: 4.5,
+      })),
+    ),
+    // Icon-only controls. Tag remove takes the family of the tag it sits on;
+    // Alert close is a plain IconButton, a layer over the alert's tint.
+    ...['hover', 'press'].flatMap(state => [
+      {
+        label: `Tag remove icon on ${state} on-emphasis over primary fill`,
+        fg: resolveToken('--pp-fg-on-emphasis'),
+        bg: resolveLayerOver(`--pp-bg-on-emphasis-${state}`, '--pp-bg-primary'),
+        minRatio: 3,
+      },
+      {
+        label: `Tag remove icon on ${state} layer over control`,
+        fg: resolveToken('--pp-fg-default'),
+        bg: resolveLayerOver(`--pp-bg-layer-${state}`, '--pp-bg-control'),
+        minRatio: 3,
+      },
+      ...ROLES.map(role => ({
+        label: `Alert close icon on ${state} layer over ${role} muted`,
+        fg: resolveToken('--pp-fg-default'),
+        bg: resolveLayerOver(`--pp-bg-layer-${state}`, `--pp-bg-${role}-muted`),
+        minRatio: 3,
+      })),
+    ]),
     {
       label: 'text default on control hover',
       fg: resolveToken('--pp-fg-default'),
@@ -319,14 +396,12 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
           : resolveLayerOver(`--pp-bg-on-emphasis-${state}`, '--pp-cobalt-800'),
       minRatio: 4.5,
     })),
-    ...['--pp-border-primary', '--pp-border-danger', '--pp-ring-danger'].map(
-      token => ({
-        label: `${token} on sunken`,
-        fg: resolveToken(token),
-        bg: resolveToken('--pp-bg-sunken'),
-        minRatio: 3,
-      }),
-    ),
+    ...['--pp-border-primary', '--pp-border-danger'].map(token => ({
+      label: `${token} on sunken`,
+      fg: resolveToken(token),
+      bg: resolveToken('--pp-bg-sunken'),
+      minRatio: 3,
+    })),
   ];
 
   return pairings.concat(
@@ -335,18 +410,6 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
         label: `on-emphasis text on ${role} fill`,
         fg: resolveToken('--pp-fg-on-emphasis'),
         bg: resolveToken(`--pp-bg-${role}`),
-        minRatio: 4.5,
-      },
-      {
-        label: `on-emphasis text on ${role} hover`,
-        fg: resolveToken('--pp-fg-on-emphasis'),
-        bg: resolveToken(`--pp-bg-${role}-hover`),
-        minRatio: 4.5,
-      },
-      {
-        label: `on-emphasis text on ${role} press`,
-        fg: resolveToken('--pp-fg-on-emphasis'),
-        bg: resolveToken(`--pp-bg-${role}-press`),
         minRatio: 4.5,
       },
       {

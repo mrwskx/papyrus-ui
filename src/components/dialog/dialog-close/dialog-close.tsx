@@ -34,13 +34,7 @@ export function DialogClose({
   }
 
   return (
-    <IconButton
-      {...props}
-      rounded
-      size="sm"
-      variant="plain"
-      onClick={handleClick}
-    >
+    <IconButton {...props} size="sm" variant="plain" onClick={handleClick}>
       <BiX />
     </IconButton>
   );

@@ -580,7 +580,6 @@ export const Autocomplete = forwardRef(
                   <Tag
                     data-index={idx}
                     disabled={disabled}
-                    rounded
                     tabIndex={-1}
                     variant="tertiary"
                     onMouseDown={handleRemoveMouseDown}
