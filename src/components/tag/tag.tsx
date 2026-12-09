@@ -53,7 +53,7 @@ const sizeStyles = {
 
 // Variant styles
 const variantStyles = {
-  primary: ['border-transparent', 'text-on-emphasis', 'bg-primary'],
+  primary: ['border-transparent', 'text-on-emphasis'],
   secondary: ['border-primary-muted', 'text-primary-muted', 'bg-primary-muted'],
   tertiary: ['border-neutral-muted', 'text-default', 'bg-control'],
   info: ['border-info-muted', 'text-info-muted', 'bg-info-muted'],
@@ -63,21 +63,24 @@ const variantStyles = {
   ghost: ['border-on-emphasis', 'text-on-emphasis'],
 };
 
+// A raised control (ADR-0007): hover lifts, press sinks and drops the shadow.
 const interactiveStyles = [
   'cursor-pointer',
-  'transition-colors',
+  'transition active:duration-0',
+  'hover:shadow-hover active:shadow-none',
   'focus:outline-none',
 ];
 
 const interactiveVariantStyles = {
   primary: [
-    'hover:bg-primary-hover',
-    'active:bg-primary-press',
+    'bg-primary-strong shadow-control',
+    'hover:bg-primary-strong-hover',
+    'active:bg-primary-strong-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   secondary: [
-    'hover:bg-primary-muted-hover hover:shadow-hover',
-    'active:bg-primary-muted-press active:shadow-none',
+    'hover:bg-primary-muted-hover',
+    'active:bg-primary-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   tertiary: [
@@ -86,23 +89,23 @@ const interactiveVariantStyles = {
     'focus-visible:ring focus-visible:ring-focus',
   ],
   info: [
-    'hover:bg-info-muted-hover hover:shadow-hover',
-    'active:bg-info-muted-press active:shadow-none',
+    'hover:bg-info-muted-hover',
+    'active:bg-info-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   success: [
-    'hover:bg-success-muted-hover hover:shadow-hover',
-    'active:bg-success-muted-press active:shadow-none',
+    'hover:bg-success-muted-hover',
+    'active:bg-success-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   warning: [
-    'hover:bg-warning-muted-hover hover:shadow-hover',
-    'active:bg-warning-muted-press active:shadow-none',
+    'hover:bg-warning-muted-hover',
+    'active:bg-warning-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   danger: [
-    'hover:bg-danger-muted-hover hover:shadow-hover',
-    'active:bg-danger-muted-press active:shadow-none',
+    'hover:bg-danger-muted-hover',
+    'active:bg-danger-muted-press',
     'focus-visible:ring focus-visible:ring-focus',
   ],
   ghost: [
@@ -110,6 +113,18 @@ const interactiveVariantStyles = {
     'active:bg-on-emphasis-press',
     'focus-visible:ring focus-visible:ring-current',
   ],
+};
+
+// The remove icon takes the state family of the fill it sits on (ADR-0007).
+const removeVariantStyles = {
+  primary: 'hover:bg-on-emphasis-hover active:bg-on-emphasis-press',
+  secondary: 'hover:bg-primary-muted-hover active:bg-primary-muted-press',
+  tertiary: 'hover:bg-layer-hover active:bg-layer-press',
+  info: 'hover:bg-info-muted-hover active:bg-info-muted-press',
+  success: 'hover:bg-success-muted-hover active:bg-success-muted-press',
+  warning: 'hover:bg-warning-muted-hover active:bg-warning-muted-press',
+  danger: 'hover:bg-danger-muted-hover active:bg-danger-muted-press',
+  ghost: 'hover:bg-on-emphasis-hover active:bg-on-emphasis-press',
 };
 
 // Label styles
@@ -171,7 +186,9 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
           rounded ? 'rounded-pill' : 'rounded-tag',
           !disabled && onClick
             ? [interactiveStyles, interactiveVariantStyles[variant]]
-            : ['cursor-text'],
+            : // The solid tag rests one step deeper when interactive, so white
+              // text keeps AA on its lighter hover (ADR-0007, rule 5.2).
+              ['cursor-text', variant === 'primary' && 'bg-primary'],
           className,
         )}
         role={isInteractive && !role ? 'button' : role}
@@ -190,7 +207,11 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
 
         {!disabled && onRemove && (
           <Icon
-            className="text-sm hover:opacity-hover cursor-pointer"
+            className={cn(
+              'text-sm cursor-pointer transition active:duration-0 hover:shadow-hover active:shadow-none',
+              rounded ? 'rounded-pill' : 'rounded-control',
+              removeVariantStyles[variant],
+            )}
             data-testid="clear-icon"
             onMouseDown={e => {
               e.stopPropagation();

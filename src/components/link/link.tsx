@@ -22,7 +22,9 @@ export const Link = forwardRef<HTMLElement, LinkProps>(
       ref={ref}
       className={cn(
         !disabled
-          ? 'text-primary transition-colors cursor-pointer hover:text-primary-muted'
+          ? // A fill-less control steps its text color (ADR-0007). Light mode has
+            // no AA room to lighten, so its hover underlines instead.
+            'text-primary transition-colors active:duration-0 cursor-pointer hover:text-primary-hover active:text-primary-press hover:underline dark:hover:no-underline'
           : 'text-default opacity-disabled',
         className,
       )}

@@ -240,7 +240,6 @@ export const SnackbarItem = forwardRef<
               {actionLabel && onActionClick && (
                 <Button
                   data-testid="action"
-                  rounded
                   size="sm"
                   variant="ghost"
                   onClick={onActionClick}
@@ -252,7 +251,6 @@ export const SnackbarItem = forwardRef<
               {onDismiss && (
                 <IconButton
                   aria-label={dismissLabel}
-                  rounded
                   size="sm"
                   variant="ghost"
                   onClick={onDismiss}

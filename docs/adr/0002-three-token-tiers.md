@@ -47,3 +47,8 @@ tokens the component reads, not a new token.
   override must target the token the component itself reads.
 - Tints and interaction states are their own tokens, tuned per theme, so components use no
   opacity modifiers.
+- Shadow roles point at per-theme `--pp-shadow-*` and `--pp-inset-shadow-*` tokens, because
+  Tailwind copies a literal shadow into its utility. Their utilities therefore take no
+  opacity or color modifier (`shadow-hover/50`, `shadow-black`), and an app restyles one by
+  overriding the `--pp-` token. Tailwind made shadows literal on purpose, so that
+  `shadow-<color>` works (tailwindlabs/tailwindcss#13449).

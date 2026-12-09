@@ -96,6 +96,10 @@
   --background-color-skeleton: var(--pp-bg-skeleton);
   --background-color-control-hover: var(--pp-bg-control-hover);
   --background-color-control-press: var(--pp-bg-control-press);
+  --background-color-sunken-hover: var(--pp-bg-sunken-hover);
+  --background-color-sunken-press: var(--pp-bg-sunken-press);
+  --background-color-secondary-hover: var(--pp-bg-secondary-hover);
+  --background-color-secondary-press: var(--pp-bg-secondary-press);
   --background-color-disabled: var(--pp-bg-disabled);
   --background-color-layer-hover: var(--pp-bg-layer-hover);
   --background-color-layer-press: var(--pp-bg-layer-press);
@@ -127,13 +131,13 @@
   --background-color-primary-muted-hover: var(--pp-bg-primary-muted-hover);
   --background-color-primary-muted-press: var(--pp-bg-primary-muted-press);
   --text-color-primary: var(--pp-fg-primary);
+  --text-color-primary-hover: var(--pp-fg-primary-hover);
+  --text-color-primary-press: var(--pp-fg-primary-press);
   --text-color-primary-muted: var(--pp-fg-primary-muted);
   --border-color-primary: var(--pp-border-primary);
   --border-color-primary-muted: var(--pp-border-primary-muted);
 
   --background-color-info: var(--pp-bg-info);
-  --background-color-info-hover: var(--pp-bg-info-hover);
-  --background-color-info-press: var(--pp-bg-info-press);
   --background-color-info-strong: var(--pp-bg-info-strong);
   --background-color-info-strong-hover: var(--pp-bg-info-strong-hover);
   --background-color-info-strong-press: var(--pp-bg-info-strong-press);
@@ -145,8 +149,6 @@
   --border-color-info-muted: var(--pp-border-info-muted);
 
   --background-color-success: var(--pp-bg-success);
-  --background-color-success-hover: var(--pp-bg-success-hover);
-  --background-color-success-press: var(--pp-bg-success-press);
   --background-color-success-strong: var(--pp-bg-success-strong);
   --background-color-success-strong-hover: var(--pp-bg-success-strong-hover);
   --background-color-success-strong-press: var(--pp-bg-success-strong-press);
@@ -158,8 +160,6 @@
   --border-color-success-muted: var(--pp-border-success-muted);
 
   --background-color-warning: var(--pp-bg-warning);
-  --background-color-warning-hover: var(--pp-bg-warning-hover);
-  --background-color-warning-press: var(--pp-bg-warning-press);
   --background-color-warning-strong: var(--pp-bg-warning-strong);
   --background-color-warning-strong-hover: var(--pp-bg-warning-strong-hover);
   --background-color-warning-strong-press: var(--pp-bg-warning-strong-press);
@@ -171,8 +171,6 @@
   --border-color-warning-muted: var(--pp-border-warning-muted);
 
   --background-color-danger: var(--pp-bg-danger);
-  --background-color-danger-hover: var(--pp-bg-danger-hover);
-  --background-color-danger-press: var(--pp-bg-danger-press);
   --background-color-danger-strong: var(--pp-bg-danger-strong);
   --background-color-danger-strong-hover: var(--pp-bg-danger-strong-hover);
   --background-color-danger-strong-press: var(--pp-bg-danger-strong-press);
@@ -186,8 +184,6 @@
   --border-color-danger-muted: var(--pp-border-danger-muted);
 
   --background-color-neutral: var(--pp-bg-neutral);
-  --background-color-neutral-hover: var(--pp-bg-neutral-hover);
-  --background-color-neutral-press: var(--pp-bg-neutral-press);
   --background-color-neutral-muted: var(--pp-bg-neutral-muted);
   --text-color-neutral: var(--pp-fg-neutral);
   --text-color-neutral-muted: var(--pp-fg-neutral-muted);
@@ -360,20 +356,21 @@
   --container-tooltip: 18rem;
 
   --opacity-disabled: 0.4;
-  --opacity-hover: 0.6;
 
   --default-ring-width: 3px;
   --ring-color-focus: var(--pp-ring-focus);
 
-  --shadow-control:
-    0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-popover:
-    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-dialog:
-    0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-hover:
-    0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08);
-  --inset-shadow-slider-track: inset 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  /*
+   * Shadow roles point at per-theme tokens, as the colors do: Tailwind copies a
+   * literal shadow into its utility, so a theme block could not override it
+   * (https://github.com/tailwindlabs/tailwindcss/pull/13449).
+   */
+  --shadow-control: var(--pp-shadow-control);
+  --shadow-popover: var(--pp-shadow-popover);
+  --shadow-dialog: var(--pp-shadow-dialog);
+  --shadow-hover: var(--pp-shadow-hover);
+  --inset-shadow-recessed: var(--pp-inset-shadow-recessed);
+  --inset-shadow-recessed-press: var(--pp-inset-shadow-recessed-press);
 }
 
 /*
@@ -476,11 +473,17 @@
   --pp-bg-backdrop: color-mix(in srgb, var(--pp-slate-975) 60%, transparent);
   --pp-bg-control: var(--pp-slate-100);
   --pp-bg-skeleton: var(--pp-slate-200);
-  --pp-bg-control-hover: var(--pp-slate-200);
-  --pp-bg-control-press: var(--pp-slate-300);
+  --pp-bg-control-hover: white;
+  --pp-bg-control-press: var(--pp-slate-200);
+  --pp-bg-sunken-hover: white;
+  --pp-bg-sunken-press: var(--pp-slate-100);
+  --pp-bg-secondary-hover: color-mix(in srgb, white 70%, transparent);
+  --pp-bg-secondary-press: var(--pp-cobalt-50);
+  --pp-bg-scrollbar-thumb: var(--pp-slate-300);
   --pp-bg-disabled: var(--pp-slate-300);
-  --pp-bg-layer-hover: color-mix(in srgb, white 70%, transparent);
-  --pp-bg-layer-press: color-mix(in srgb, var(--pp-slate-500) 10%, transparent);
+  /* Neutral white and black, so the layer keeps the hue of any fill under it. */
+  --pp-bg-layer-hover: color-mix(in srgb, white 30%, transparent);
+  --pp-bg-layer-press: color-mix(in srgb, black 5%, transparent);
   --pp-bg-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
   --pp-bg-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
 
@@ -495,12 +498,19 @@
   --pp-border-control: var(--pp-slate-500);
   --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
-  --pp-ring-focus: var(--pp-cobalt-500);
-  --pp-ring-danger: var(--pp-brick-500);
+  /*
+   * Translucent so the ring takes the hue of what it sits on, as far as the 3:1
+   * focus-indicator floor allows: about 3.4:1 here, as opaque 500 was.
+   */
+  --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-600) 80%, transparent);
+  --pp-ring-danger: color-mix(in srgb, var(--pp-brick-600) 80%, transparent);
 
   --pp-bg-primary: var(--pp-cobalt-600);
-  --pp-bg-primary-hover: var(--pp-cobalt-700);
-  --pp-bg-primary-press: var(--pp-cobalt-800);
+  /* One line each: the contrast test reads a two-step mix only unwrapped. */
+  /* prettier-ignore */
+  --pp-bg-primary-hover: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-500));
+  /* prettier-ignore */
+  --pp-bg-primary-press: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-700));
   --pp-bg-primary-strong: var(--pp-cobalt-700);
   --pp-bg-primary-strong-hover: var(--pp-cobalt-600);
   --pp-bg-primary-strong-press: var(--pp-cobalt-800);
@@ -508,13 +518,14 @@
   --pp-bg-primary-muted-hover: var(--pp-cobalt-50);
   --pp-bg-primary-muted-press: var(--pp-cobalt-100);
   --pp-fg-primary: var(--pp-cobalt-600);
+  --pp-fg-primary-hover: var(--pp-cobalt-600);
+  /* prettier-ignore */
+  --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-700));
   --pp-fg-primary-muted: var(--pp-cobalt-800);
   --pp-border-primary: var(--pp-cobalt-500);
   --pp-border-primary-muted: var(--pp-cobalt-300);
 
   --pp-bg-info: var(--pp-steel-600);
-  --pp-bg-info-hover: var(--pp-steel-700);
-  --pp-bg-info-press: var(--pp-steel-800);
   --pp-bg-info-strong: var(--pp-steel-700);
   --pp-bg-info-strong-hover: var(--pp-steel-600);
   --pp-bg-info-strong-press: var(--pp-steel-800);
@@ -526,8 +537,6 @@
   --pp-border-info-muted: var(--pp-steel-300);
 
   --pp-bg-success: var(--pp-moss-600);
-  --pp-bg-success-hover: var(--pp-moss-700);
-  --pp-bg-success-press: var(--pp-moss-800);
   --pp-bg-success-strong: var(--pp-moss-700);
   --pp-bg-success-strong-hover: var(--pp-moss-600);
   --pp-bg-success-strong-press: var(--pp-moss-800);
@@ -539,8 +548,6 @@
   --pp-border-success-muted: var(--pp-moss-300);
 
   --pp-bg-warning: var(--pp-ochre-600);
-  --pp-bg-warning-hover: var(--pp-ochre-700);
-  --pp-bg-warning-press: var(--pp-ochre-800);
   --pp-bg-warning-strong: var(--pp-ochre-700);
   --pp-bg-warning-strong-hover: var(--pp-ochre-600);
   --pp-bg-warning-strong-press: var(--pp-ochre-800);
@@ -552,8 +559,6 @@
   --pp-border-warning-muted: var(--pp-ochre-300);
 
   --pp-bg-danger: var(--pp-brick-600);
-  --pp-bg-danger-hover: var(--pp-brick-700);
-  --pp-bg-danger-press: var(--pp-brick-800);
   --pp-bg-danger-strong: var(--pp-brick-700);
   --pp-bg-danger-strong-hover: var(--pp-brick-600);
   --pp-bg-danger-strong-press: var(--pp-brick-800);
@@ -568,8 +573,6 @@
   --pp-border-danger-muted: var(--pp-brick-300);
 
   --pp-bg-neutral: var(--pp-slate-600);
-  --pp-bg-neutral-hover: var(--pp-slate-700);
-  --pp-bg-neutral-press: var(--pp-slate-800);
   --pp-bg-neutral-muted: var(--pp-slate-50);
   --pp-fg-neutral: var(--pp-slate-600);
   --pp-fg-neutral-muted: var(--pp-slate-800);
@@ -580,15 +583,16 @@
     var(--pp-slate-400)
   );
 
-  --shadow-control:
+  --pp-shadow-control:
     0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-popover:
+  --pp-shadow-popover:
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-dialog:
+  --pp-shadow-dialog:
     0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-hover:
+  --pp-shadow-hover:
     0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08);
-  --inset-shadow-slider-track: inset 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -603,12 +607,14 @@
     --pp-bg-control: var(--pp-slate-900);
     --pp-bg-skeleton: var(--pp-slate-800);
     --pp-bg-control-hover: var(--pp-slate-800);
-    --pp-bg-control-press: var(--pp-slate-700);
+    --pp-bg-control-press: var(--pp-slate-950);
+    --pp-bg-sunken-hover: var(--pp-slate-900);
+    --pp-bg-sunken-press: var(--pp-slate-975);
+    --pp-bg-secondary-hover: var(--pp-cobalt-950);
+    --pp-bg-secondary-press: color-mix(in srgb, black 30%, transparent);
+    --pp-bg-scrollbar-thumb: var(--pp-slate-700);
     --pp-bg-disabled: var(--pp-slate-700);
-    /* Both stay on one line: wrapped, they fail the verbatim parity with .dark. */
-    /* prettier-ignore */
-    --pp-bg-layer-hover: color-mix(in srgb, var(--pp-slate-400) 10%, transparent);
-    /* prettier-ignore */
+    --pp-bg-layer-hover: color-mix(in srgb, white 6%, transparent);
     --pp-bg-layer-press: color-mix(in srgb, black 30%, transparent);
     --pp-bg-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
     --pp-bg-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
@@ -624,12 +630,14 @@
     --pp-border-control: var(--pp-slate-500);
     --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
-    --pp-ring-focus: var(--pp-cobalt-400);
-    --pp-ring-danger: var(--pp-brick-400);
+    --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-400) 60%, transparent);
+    --pp-ring-danger: color-mix(in srgb, var(--pp-brick-400) 60%, transparent);
 
     --pp-bg-primary: var(--pp-cobalt-600);
-    --pp-bg-primary-hover: var(--pp-cobalt-700);
-    --pp-bg-primary-press: var(--pp-cobalt-800);
+    /* prettier-ignore */
+    --pp-bg-primary-hover: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-500));
+    /* prettier-ignore */
+    --pp-bg-primary-press: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-700));
     --pp-bg-primary-strong: var(--pp-cobalt-700);
     --pp-bg-primary-strong-hover: var(--pp-cobalt-600);
     --pp-bg-primary-strong-press: var(--pp-cobalt-800);
@@ -638,13 +646,15 @@
     /* prettier-ignore */
     --pp-bg-primary-muted-press: color-mix(in srgb, var(--pp-cobalt-950) 70%, black);
     --pp-fg-primary: var(--pp-cobalt-400);
+    /* prettier-ignore */
+    --pp-fg-primary-hover: color-mix(in srgb, var(--pp-cobalt-400) 70%, var(--pp-cobalt-300));
+    /* prettier-ignore */
+    --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-400) 70%, var(--pp-cobalt-500));
     --pp-fg-primary-muted: var(--pp-cobalt-200);
     --pp-border-primary: var(--pp-cobalt-400);
     --pp-border-primary-muted: var(--pp-cobalt-800);
 
     --pp-bg-info: var(--pp-steel-600);
-    --pp-bg-info-hover: var(--pp-steel-700);
-    --pp-bg-info-press: var(--pp-steel-800);
     --pp-bg-info-strong: var(--pp-steel-700);
     --pp-bg-info-strong-hover: var(--pp-steel-600);
     --pp-bg-info-strong-press: var(--pp-steel-800);
@@ -657,8 +667,6 @@
     --pp-border-info-muted: var(--pp-steel-800);
 
     --pp-bg-success: var(--pp-moss-600);
-    --pp-bg-success-hover: var(--pp-moss-700);
-    --pp-bg-success-press: var(--pp-moss-800);
     --pp-bg-success-strong: var(--pp-moss-700);
     --pp-bg-success-strong-hover: var(--pp-moss-600);
     --pp-bg-success-strong-press: var(--pp-moss-800);
@@ -671,8 +679,6 @@
     --pp-border-success-muted: var(--pp-moss-800);
 
     --pp-bg-warning: var(--pp-ochre-600);
-    --pp-bg-warning-hover: var(--pp-ochre-700);
-    --pp-bg-warning-press: var(--pp-ochre-800);
     --pp-bg-warning-strong: var(--pp-ochre-700);
     --pp-bg-warning-strong-hover: var(--pp-ochre-600);
     --pp-bg-warning-strong-press: var(--pp-ochre-800);
@@ -685,8 +691,6 @@
     --pp-border-warning-muted: var(--pp-ochre-800);
 
     --pp-bg-danger: var(--pp-brick-600);
-    --pp-bg-danger-hover: var(--pp-brick-700);
-    --pp-bg-danger-press: var(--pp-brick-800);
     --pp-bg-danger-strong: var(--pp-brick-700);
     --pp-bg-danger-strong-hover: var(--pp-brick-600);
     --pp-bg-danger-strong-press: var(--pp-brick-800);
@@ -701,20 +705,19 @@
     --pp-border-danger-muted: var(--pp-brick-800);
 
     --pp-bg-neutral: var(--pp-slate-600);
-    --pp-bg-neutral-hover: var(--pp-slate-700);
-    --pp-bg-neutral-press: var(--pp-slate-800);
     --pp-bg-neutral-muted: var(--pp-slate-950);
     --pp-fg-neutral: var(--pp-slate-400);
     --pp-fg-neutral-muted: var(--pp-slate-200);
     --pp-border-neutral-muted: var(--pp-slate-700);
 
-    --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
-    --shadow-popover:
+    --pp-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    --pp-shadow-popover:
       0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5);
-    --shadow-dialog:
+    --pp-shadow-dialog:
       0 2px 4px -1px rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-    --shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
-    --inset-shadow-slider-track: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
+    --pp-shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
+    --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
+    --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.6);
   }
 }
 
@@ -729,9 +732,14 @@
   --pp-bg-control: var(--pp-slate-900);
   --pp-bg-skeleton: var(--pp-slate-800);
   --pp-bg-control-hover: var(--pp-slate-800);
-  --pp-bg-control-press: var(--pp-slate-700);
+  --pp-bg-control-press: var(--pp-slate-950);
+  --pp-bg-sunken-hover: var(--pp-slate-900);
+  --pp-bg-sunken-press: var(--pp-slate-975);
+  --pp-bg-secondary-hover: var(--pp-cobalt-950);
+  --pp-bg-secondary-press: color-mix(in srgb, black 30%, transparent);
+  --pp-bg-scrollbar-thumb: var(--pp-slate-700);
   --pp-bg-disabled: var(--pp-slate-700);
-  --pp-bg-layer-hover: color-mix(in srgb, var(--pp-slate-400) 10%, transparent);
+  --pp-bg-layer-hover: color-mix(in srgb, white 6%, transparent);
   --pp-bg-layer-press: color-mix(in srgb, black 30%, transparent);
   --pp-bg-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
   --pp-bg-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
@@ -747,12 +755,14 @@
   --pp-border-control: var(--pp-slate-500);
   --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
-  --pp-ring-focus: var(--pp-cobalt-400);
-  --pp-ring-danger: var(--pp-brick-400);
+  --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-400) 60%, transparent);
+  --pp-ring-danger: color-mix(in srgb, var(--pp-brick-400) 60%, transparent);
 
   --pp-bg-primary: var(--pp-cobalt-600);
-  --pp-bg-primary-hover: var(--pp-cobalt-700);
-  --pp-bg-primary-press: var(--pp-cobalt-800);
+  /* prettier-ignore */
+  --pp-bg-primary-hover: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-500));
+  /* prettier-ignore */
+  --pp-bg-primary-press: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-700));
   --pp-bg-primary-strong: var(--pp-cobalt-700);
   --pp-bg-primary-strong-hover: var(--pp-cobalt-600);
   --pp-bg-primary-strong-press: var(--pp-cobalt-800);
@@ -761,13 +771,15 @@
   /* prettier-ignore */
   --pp-bg-primary-muted-press: color-mix(in srgb, var(--pp-cobalt-950) 70%, black);
   --pp-fg-primary: var(--pp-cobalt-400);
+  /* prettier-ignore */
+  --pp-fg-primary-hover: color-mix(in srgb, var(--pp-cobalt-400) 70%, var(--pp-cobalt-300));
+  /* prettier-ignore */
+  --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-400) 70%, var(--pp-cobalt-500));
   --pp-fg-primary-muted: var(--pp-cobalt-200);
   --pp-border-primary: var(--pp-cobalt-400);
   --pp-border-primary-muted: var(--pp-cobalt-800);
 
   --pp-bg-info: var(--pp-steel-600);
-  --pp-bg-info-hover: var(--pp-steel-700);
-  --pp-bg-info-press: var(--pp-steel-800);
   --pp-bg-info-strong: var(--pp-steel-700);
   --pp-bg-info-strong-hover: var(--pp-steel-600);
   --pp-bg-info-strong-press: var(--pp-steel-800);
@@ -780,8 +792,6 @@
   --pp-border-info-muted: var(--pp-steel-800);
 
   --pp-bg-success: var(--pp-moss-600);
-  --pp-bg-success-hover: var(--pp-moss-700);
-  --pp-bg-success-press: var(--pp-moss-800);
   --pp-bg-success-strong: var(--pp-moss-700);
   --pp-bg-success-strong-hover: var(--pp-moss-600);
   --pp-bg-success-strong-press: var(--pp-moss-800);
@@ -794,8 +804,6 @@
   --pp-border-success-muted: var(--pp-moss-800);
 
   --pp-bg-warning: var(--pp-ochre-600);
-  --pp-bg-warning-hover: var(--pp-ochre-700);
-  --pp-bg-warning-press: var(--pp-ochre-800);
   --pp-bg-warning-strong: var(--pp-ochre-700);
   --pp-bg-warning-strong-hover: var(--pp-ochre-600);
   --pp-bg-warning-strong-press: var(--pp-ochre-800);
@@ -808,8 +816,6 @@
   --pp-border-warning-muted: var(--pp-ochre-800);
 
   --pp-bg-danger: var(--pp-brick-600);
-  --pp-bg-danger-hover: var(--pp-brick-700);
-  --pp-bg-danger-press: var(--pp-brick-800);
   --pp-bg-danger-strong: var(--pp-brick-700);
   --pp-bg-danger-strong-hover: var(--pp-brick-600);
   --pp-bg-danger-strong-press: var(--pp-brick-800);
@@ -824,20 +830,19 @@
   --pp-border-danger-muted: var(--pp-brick-800);
 
   --pp-bg-neutral: var(--pp-slate-600);
-  --pp-bg-neutral-hover: var(--pp-slate-700);
-  --pp-bg-neutral-press: var(--pp-slate-800);
   --pp-bg-neutral-muted: var(--pp-slate-950);
   --pp-fg-neutral: var(--pp-slate-400);
   --pp-fg-neutral-muted: var(--pp-slate-200);
   --pp-border-neutral-muted: var(--pp-slate-700);
 
-  --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
-  --shadow-popover:
+  --pp-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --pp-shadow-popover:
     0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5);
-  --shadow-dialog:
+  --pp-shadow-dialog:
     0 2px 4px -1px rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-  --shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
-  --inset-shadow-slider-track: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --pp-shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
+  --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.6);
 }
 
 /*
@@ -941,7 +946,7 @@
 }
 
 @utility checkbox-input {
-  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-control transition-colors select-none cursor-pointer rounded-checkbox;
+  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-checkbox;
   -webkit-appearance: none;
   -moz-appearance: none;
   vertical-align: -0.125em;
@@ -960,8 +965,13 @@
     @apply opacity-disabled;
   }
 
+  /* A recessed control (ADR-0007): press deepens the inset and snaps in. */
   &:hover:not(:disabled):not([readonly]) {
-    @apply bg-control-hover;
+    @apply bg-sunken-hover;
+  }
+
+  &:active:not(:disabled):not([readonly]) {
+    @apply bg-sunken-press inset-shadow-recessed-press duration-0;
   }
 
   &:focus-visible {
@@ -969,8 +979,9 @@
     @apply ring ring-focus;
   }
 
+  /* Flat at rest, keeping its solid look; the inset appears only on press. */
   &:checked {
-    @apply border-transparent bg-primary text-on-emphasis;
+    @apply border-transparent bg-primary text-on-emphasis inset-shadow-none;
   }
 
   &:checked:hover:not(:disabled):not([readonly]) {
@@ -978,7 +989,7 @@
   }
 
   &:checked:active:not(:disabled):not([readonly]) {
-    @apply bg-primary-press;
+    @apply bg-primary-press inset-shadow-recessed-press;
   }
 
   /* A mask, not an image: a color inside a data URI cannot read a token. */
@@ -995,7 +1006,7 @@
 }
 
 @utility radio-input {
-  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-control transition-colors select-none cursor-pointer rounded-pill;
+  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-pill;
   -webkit-appearance: none;
   -moz-appearance: none;
   vertical-align: -0.125em;
@@ -1015,7 +1026,11 @@
   }
 
   &:hover:not(:disabled):not([readonly]) {
-    @apply bg-control-hover;
+    @apply bg-sunken-hover;
+  }
+
+  &:active:not(:disabled):not([readonly]) {
+    @apply bg-sunken-press inset-shadow-recessed-press duration-0;
   }
 
   &:focus-visible {
@@ -1024,7 +1039,7 @@
   }
 
   &:checked {
-    @apply border-transparent bg-primary text-on-emphasis;
+    @apply border-transparent bg-primary text-on-emphasis inset-shadow-none;
   }
 
   &:checked:hover:not(:disabled):not([readonly]) {
@@ -1032,7 +1047,7 @@
   }
 
   &:checked:active:not(:disabled):not([readonly]) {
-    @apply bg-primary-press;
+    @apply bg-primary-press inset-shadow-recessed-press;
   }
 
   /* A mask for the same reason as the checkbox mark. */
@@ -1053,33 +1068,47 @@
   -webkit-appearance: none;
 
   &::-webkit-slider-runnable-track {
-    @apply h-1 rounded-pill bg-control inset-shadow-slider-track;
+    @apply h-1 rounded-pill bg-control inset-shadow-recessed;
   }
 
   &::-moz-range-track {
-    @apply h-1 rounded-pill bg-control inset-shadow-slider-track;
+    @apply h-1 rounded-pill bg-control inset-shadow-recessed;
   }
 
   &::-webkit-slider-thumb {
-    @apply appearance-none w-3 h-3 rounded-pill bg-primary shadow-control transition-transform;
+    @apply appearance-none w-3 h-3 rounded-pill bg-primary shadow-control transition;
     -webkit-appearance: none;
     margin-top: -0.25rem;
   }
 
   &::-moz-range-thumb {
-    @apply w-3 h-3 rounded-pill border-none bg-primary shadow-control transition-transform;
+    @apply w-3 h-3 rounded-pill border-none bg-primary shadow-control transition;
   }
 
   &::-ms-thumb {
-    @apply w-3 h-3 rounded-pill border-none bg-primary shadow-control transition-transform;
+    @apply w-3 h-3 rounded-pill border-none bg-primary shadow-control transition;
   }
 
+  /*
+   * A raised control that follows the pointer (ADR-0007): it lifts and sinks
+   * but never moves on press. The grow enlarges the grab target.
+   */
   &:hover::-webkit-slider-thumb {
+    @apply bg-primary-hover shadow-hover;
     transform: scale(1.33);
   }
 
   &:hover::-moz-range-thumb {
+    @apply bg-primary-hover shadow-hover;
     transform: scale(1.33);
+  }
+
+  &:active::-webkit-slider-thumb {
+    @apply bg-primary-press shadow-none duration-0;
+  }
+
+  &:active::-moz-range-thumb {
+    @apply bg-primary-press shadow-none duration-0;
   }
 
   &:focus-visible {
@@ -1475,7 +1504,7 @@
 
 @utility scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: var(--pp-bg-control-press) var(--pp-bg-control);
+  scrollbar-color: var(--pp-bg-scrollbar-thumb) var(--pp-bg-control);
 
   &::-webkit-scrollbar {
     width: 8px;
@@ -1488,7 +1517,7 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: var(--pp-bg-control-press);
+    background-color: var(--pp-bg-scrollbar-thumb);
     border-radius: 4px;
     border: 1px solid var(--pp-bg-control);
 

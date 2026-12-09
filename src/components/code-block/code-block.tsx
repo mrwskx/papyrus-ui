@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 import type { AllHTMLAttributes } from 'react';
 import { BiCopy } from 'react-icons/bi';
 
-import { Icon } from '../icon';
+import { IconButton } from '../icon-button';
 
 export type CodeBlockSize = 'sm' | 'md';
 
@@ -105,19 +105,18 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(
         </pre>
 
         {children && (
-          <div className="absolute flex items-center justify-center top-0 end-0 p-2">
-            <Icon
-              className="text-sm text-subtle hover:text-default cursor-pointer transition-colors duration-200"
-              role="button"
-              tabIndex={0}
+          <div className="absolute flex items-center justify-center top-0 end-0 p-1">
+            <IconButton
+              size="xs"
               title={copyLabel}
+              variant="plain"
               onClick={() => {
                 copy(children);
                 onCopy?.();
               }}
             >
               <BiCopy />
-            </Icon>
+            </IconButton>
           </div>
         )}
       </div>

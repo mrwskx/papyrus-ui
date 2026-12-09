@@ -48,12 +48,15 @@ const sizeMap: Record<InputBoxSize, string> = {
 };
 
 // Base styles that are always applied
+// A recessed control (ADR-0007): set into the surface, it lightens on hover
+// and never casts a drop shadow.
 const baseStyles = [
   'flex items-center',
   'text-default',
   'bg-sunken',
+  'inset-shadow-recessed',
   'border border-solid',
-  'transition-colors',
+  'transition',
   'overflow-hidden',
   'focus:outline-none',
 ];
@@ -61,13 +64,14 @@ const baseStyles = [
 const interactiveStyles = [
   'border-control',
   'cursor-text',
-  'hover:border-primary',
+  'hover:bg-sunken-hover',
   'focus-within:border-primary focus-within:ring-4 focus-within:ring-focus',
 ];
 
 const invalidStyles = [
   'border-danger',
   'cursor-text',
+  'hover:bg-sunken-hover',
   'focus-within:ring-4 focus-within:ring-danger',
 ];
 

@@ -17,6 +17,7 @@ export function ButtonSkeleton({
   className,
 }: ButtonSkeletonProps) {
   const sizeClasses: Record<string, string> = {
+    xs: 'min-w-16 h-6',
     sm: 'min-w-24 h-7',
     md: 'min-w-28 h-9',
     lg: 'min-w-36 h-12',
