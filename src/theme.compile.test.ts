@@ -1,4 +1,5 @@
 import { compile } from '@tailwindcss/node';
+import fs from 'node:fs';
 import path from 'node:path';
 
 // A theme utility (typography size), a theme color with an opacity modifier,
@@ -34,21 +35,6 @@ describe('theme.css on tailwindcss 4', () => {
     expect(css).toContain('.rounded-control');
     expect(css).toContain('.shadow-popover');
     expect(css).toContain('.inset-shadow-recessed');
-  });
-
-  it('declares shadow roles with darker, tighter values in dark mode', async () => {
-    const result = await compile(
-      '@import "tailwindcss";\n@import "./theme.css";',
-      {
-        base: SRC_DIR,
-        onDependency: () => {},
-      },
-    );
-    const css = result.build(['shadow-popover']);
-
-    expect(css).toContain(':root, .light {');
-    expect(css).toContain('.dark {');
-    expect(css).toContain('@media (prefers-color-scheme: dark)');
   });
 
   it('applies dark: under the system dark setting and inside .dark, but not inside .light', async () => {
@@ -152,5 +138,82 @@ describe('shared color tokens on tailwindcss 4', () => {
     const css = result.build(['ring-focus']);
 
     expect(css).toContain('--tw-ring-color: var(--ring-color-focus);');
+  });
+});
+
+// Tailwind copies a literal shadow into its utility, so shadow roles point at
+// per-theme tokens instead
+// (https://github.com/tailwindlabs/tailwindcss/discussions/19055).
+describe('shadow roles on tailwindcss 4', () => {
+  const ROLES = {
+    shadow: ['control', 'popover', 'dialog', 'hover'],
+    'inset-shadow': ['recessed', 'recessed-press'],
+  };
+  const ROLE_UTILITIES = Object.entries(ROLES).flatMap(([kind, roles]) =>
+    roles.map(role => `${kind}-${role}`),
+  );
+
+  async function build(candidates: string[]) {
+    const result = await compile(
+      '@import "tailwindcss";\n@import "./theme.css";',
+      { base: SRC_DIR, onDependency: () => {} },
+    );
+
+    return result.build(candidates);
+  }
+
+  it('reads each role from its per-theme token', async () => {
+    const css = await build(ROLE_UTILITIES);
+
+    Object.entries(ROLES).forEach(([kind, roles]) => {
+      roles.forEach(role => {
+        expect(css).toContain(`--tw-${kind}: var(--pp-${kind}-${role});`);
+      });
+    });
+  });
+
+  it('bakes no color into a role utility', async () => {
+    const css = await build(ROLE_UTILITIES);
+
+    expect(css).not.toMatch(/--tw-(inset-)?shadow: [^;]*rgb\(/);
+  });
+
+  it('keeps the shared box-shadow stack', async () => {
+    const css = await build(['shadow-hover']);
+
+    expect(css).toContain(
+      'box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);',
+    );
+  });
+
+  it('carries the per-theme tokens through @apply', async () => {
+    const css = await build(['checkbox-input', 'range-input']);
+
+    expect(css).toContain(
+      '--tw-inset-shadow: var(--pp-inset-shadow-recessed-press);',
+    );
+    expect(css).toContain('--tw-shadow: var(--pp-shadow-hover);');
+  });
+
+  describe('Given the theme blocks', () => {
+    const themeCss = fs.readFileSync(path.join(SRC_DIR, 'theme.css'), 'utf-8');
+    const block = (selector: string) => {
+      const start = themeCss.indexOf(selector);
+
+      return themeCss.slice(start, themeCss.indexOf('\n}', start));
+    };
+    const hover = (css: string) =>
+      /--pp-shadow-hover:\s*([^;]+);/.exec(css)?.[1];
+
+    it('declares a different hover shadow for dark mode', () => {
+      expect(hover(block('.dark {'))).toBeDefined();
+      expect(hover(block('.dark {'))).not.toBe(
+        hover(block(':root,\n.light {')),
+      );
+    });
+
+    it('declares no role it cannot override', () => {
+      expect(block('.dark {')).not.toMatch(/^\s+--(inset-)?shadow-/m);
+    });
   });
 });

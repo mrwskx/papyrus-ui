@@ -360,16 +360,17 @@
   --default-ring-width: 3px;
   --ring-color-focus: var(--pp-ring-focus);
 
-  --shadow-control:
-    0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-popover:
-    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-dialog:
-    0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-hover:
-    0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08);
-  --inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.1);
-  --inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.18);
+  /*
+   * Shadow roles point at per-theme tokens, as the colors do: Tailwind copies a
+   * literal shadow into its utility, so a theme block could not override it
+   * (https://github.com/tailwindlabs/tailwindcss/pull/13449).
+   */
+  --shadow-control: var(--pp-shadow-control);
+  --shadow-popover: var(--pp-shadow-popover);
+  --shadow-dialog: var(--pp-shadow-dialog);
+  --shadow-hover: var(--pp-shadow-hover);
+  --inset-shadow-recessed: var(--pp-inset-shadow-recessed);
+  --inset-shadow-recessed-press: var(--pp-inset-shadow-recessed-press);
 }
 
 /*
@@ -582,16 +583,16 @@
     var(--pp-slate-400)
   );
 
-  --shadow-control:
+  --pp-shadow-control:
     0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-popover:
+  --pp-shadow-popover:
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-dialog:
+  --pp-shadow-dialog:
     0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-hover:
+  --pp-shadow-hover:
     0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08);
-  --inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.1);
-  --inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.18);
+  --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -709,14 +710,14 @@
     --pp-fg-neutral-muted: var(--pp-slate-200);
     --pp-border-neutral-muted: var(--pp-slate-700);
 
-    --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
-    --shadow-popover:
+    --pp-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    --pp-shadow-popover:
       0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5);
-    --shadow-dialog:
+    --pp-shadow-dialog:
       0 2px 4px -1px rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-    --shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
-    --inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
-    --inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.6);
+    --pp-shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
+    --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
+    --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.6);
   }
 }
 
@@ -834,14 +835,14 @@
   --pp-fg-neutral-muted: var(--pp-slate-200);
   --pp-border-neutral-muted: var(--pp-slate-700);
 
-  --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
-  --shadow-popover:
+  --pp-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --pp-shadow-popover:
     0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5);
-  --shadow-dialog:
+  --pp-shadow-dialog:
     0 2px 4px -1px rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-  --shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
-  --inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
-  --inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.6);
+  --pp-shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
+  --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.6);
 }
 
 /*
