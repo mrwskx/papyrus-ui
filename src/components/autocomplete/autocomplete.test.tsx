@@ -198,10 +198,10 @@ describe('Autocomplete', () => {
       vi.restoreAllMocks();
     });
 
-    const renderOpen = async () => {
+    const renderOpen = async (onBlur?: () => void) => {
       render(
         <>
-          <Autocomplete options={options} />
+          <Autocomplete options={options} onBlur={onBlur} />
           <p>Outside text</p>
           <button type="button">Outside button</button>
         </>,
@@ -276,6 +276,15 @@ describe('Autocomplete', () => {
         await waitForClose();
 
         expect(input).toHaveFocus();
+      });
+
+      it('Then the input should never lose focus', async () => {
+        const onBlur = vi.fn();
+        await renderOpen(onBlur);
+
+        await userEvent.click(screen.getByRole('option', { name: 'Apple' }));
+
+        expect(onBlur).not.toHaveBeenCalled();
       });
     });
 

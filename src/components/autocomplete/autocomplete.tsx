@@ -671,7 +671,13 @@ export const Autocomplete = forwardRef(
                 id={slug(inputId, LISTBOX_ID)}
                 style={floatingStyles}
                 visible={status === 'entered'}
-                {...getFloatingProps()}
+                {...getFloatingProps({
+                  // Keeps focus, and with it the input's outline, on the
+                  // input while the listbox is pressed.
+                  onMouseDown: e => {
+                    e.preventDefault();
+                  },
+                })}
               >
                 {(loading || !optionsState) && (
                   <Option disabled role="none">
