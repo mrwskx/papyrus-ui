@@ -659,6 +659,11 @@ export const Autocomplete = forwardRef(
               context={context}
               initialFocus={-1}
               modal={false}
+              // The listbox never holds DOM focus (aria-activedescendant), so
+              // the default would refocus the input on every close, outside
+              // presses included. Escape and option selection keep focus on
+              // the input already.
+              returnFocus={false}
             >
               <Listbox
                 // eslint-disable-next-line @typescript-eslint/unbound-method -- @floating-ui declares setReference/setFloating in method shorthand; they are standalone callbacks and use no `this`
