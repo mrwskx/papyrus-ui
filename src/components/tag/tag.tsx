@@ -41,14 +41,22 @@ const baseStyles = [
   'inline-flex items-center justify-center',
   'max-w-full',
   'border',
-  'gap-1.5',
 ];
 
 // Size styles
 const sizeStyles = {
-  sm: 'min-w-6 h-4 px-1.5',
-  md: 'min-w-9 h-6 px-2',
-  lg: 'min-w-14 h-9 px-3',
+  sm: 'min-w-6 h-4 px-1.5 gap-1',
+  md: 'min-w-9 h-6 px-2 gap-1.5',
+  lg: 'min-w-14 h-9 px-3 gap-2',
+};
+
+// The X glyph leaves ~3.7px of its box empty, the label's first letter ~1.1px,
+// so the end padding drops 2px to make their ink insets match. A leading icon
+// needs no trim: Boxicons leave ~1.2px, about what the letters leave.
+const removableSizeStyles = {
+  sm: 'pe-1',
+  md: 'pe-1.5',
+  lg: 'pe-2.5',
 };
 
 // Variant styles
@@ -181,6 +189,7 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
         className={cn(
           baseStyles,
           sizeStyles[size],
+          !disabled && onRemove && removableSizeStyles[size],
           variantStyles[variant],
           disabled && 'opacity-disabled',
           rounded ? 'rounded-pill' : 'rounded-tag',

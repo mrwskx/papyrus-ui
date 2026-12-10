@@ -190,4 +190,113 @@ describe('Autocomplete', () => {
       });
     });
   });
+
+  describe('Given an autocomplete with an open listbox', () => {
+    const options = ['Apple', 'Banana', 'Cherry'];
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    const renderOpen = async (onBlur?: () => void) => {
+      render(
+        <>
+          <Autocomplete options={options} onBlur={onBlur} />
+          <p>Outside text</p>
+          <button type="button">Outside button</button>
+        </>,
+      );
+
+      const input = screen.getByRole('combobox');
+      await userEvent.click(input);
+      expect(screen.getByRole('listbox')).toBeInTheDocument();
+
+      return input;
+    };
+
+    const waitForClose = () =>
+      waitFor(() => {
+        expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      });
+
+    describe('When the user presses a non-focusable area outside', () => {
+      it('Then the listbox should close and focus should leave the input', async () => {
+        // Floating UI returns focus after an outside press only where
+        // `focus({ preventScroll })` is supported, which it detects by the
+        // option being read. jsdom never reads it; browsers do.
+        // eslint-disable-next-line @typescript-eslint/unbound-method -- called below with an explicit `this`
+        const { focus } = HTMLElement.prototype;
+        vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(
+          function readPreventScroll(
+            this: HTMLElement,
+            focusOptions?: FocusOptions,
+          ) {
+            void focusOptions?.preventScroll;
+            focus.call(this, focusOptions);
+          },
+        );
+
+        const input = await renderOpen();
+
+        await userEvent.click(screen.getByText('Outside text'));
+        await waitForClose();
+
+        expect(input).not.toHaveFocus();
+      });
+    });
+
+    describe('When the user presses a focusable element outside', () => {
+      it('Then the listbox should close and that element should be focused', async () => {
+        await renderOpen();
+
+        const button = screen.getByText('Outside button');
+        await userEvent.click(button);
+        await waitForClose();
+
+        expect(button).toHaveFocus();
+      });
+    });
+
+    describe('When the user presses Escape', () => {
+      it('Then the listbox should close and the input should keep focus', async () => {
+        const input = await renderOpen();
+
+        await userEvent.keyboard('{Escape}');
+        await waitForClose();
+
+        expect(input).toHaveFocus();
+      });
+    });
+
+    describe('When the user clicks an option', () => {
+      it('Then the listbox should close and the input should keep focus', async () => {
+        const input = await renderOpen();
+
+        await userEvent.click(screen.getByRole('option', { name: 'Apple' }));
+        await waitForClose();
+
+        expect(input).toHaveFocus();
+      });
+
+      it('Then the input should never lose focus', async () => {
+        const onBlur = vi.fn();
+        await renderOpen(onBlur);
+
+        await userEvent.click(screen.getByRole('option', { name: 'Apple' }));
+
+        expect(onBlur).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('When the user chooses an option with the keyboard', () => {
+      it('Then the listbox should close and the input should keep focus', async () => {
+        const input = await renderOpen();
+
+        await userEvent.keyboard('{ArrowDown}{Enter}');
+        await waitForClose();
+
+        expect(input).toHaveFocus();
+      });
+    });
+  });
 });
