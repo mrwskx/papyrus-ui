@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T19:02:32Z",
+  "title": "Design System: Papyrus UI",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "scaleStep": "cobalt-600",
+        "tonalRamp": [
+          "#062344",
+          "#0d3461",
+          "#144680",
+          "#21599c",
+          "#326eb7",
+          "#71a6e9",
+          "#bbd9ff",
+          "#eff6ff"
+        ],
+        "token": "--pp-bg-primary"
+      },
+      "primary-strong": {
+        "role": "primary",
+        "displayName": "Cobalt, strong",
+        "scaleStep": "cobalt-700",
+        "tonalRamp": [
+          "#062344",
+          "#0d3461",
+          "#144680",
+          "#21599c",
+          "#326eb7",
+          "#71a6e9",
+          "#bbd9ff",
+          "#eff6ff"
+        ],
+        "token": "--pp-bg-primary-strong"
+      },
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Cobalt, deep",
+        "scaleStep": "cobalt-800",
+        "tonalRamp": [
+          "#062344",
+          "#0d3461",
+          "#144680",
+          "#21599c",
+          "#326eb7",
+          "#71a6e9",
+          "#bbd9ff",
+          "#eff6ff"
+        ],
+        "token": "--pp-bg-primary-strong-press"
+      },
+      "primary-muted": {
+        "role": "primary",
+        "displayName": "Cobalt, muted",
+        "scaleStep": "cobalt-50",
+        "tonalRamp": [
+          "#062344",
+          "#0d3461",
+          "#144680",
+          "#21599c",
+          "#326eb7",
+          "#71a6e9",
+          "#bbd9ff",
+          "#eff6ff"
+        ],
+        "token": "--pp-bg-primary-muted"
+      },
+      "primary-muted-border": {
+        "role": "primary",
+        "displayName": "Cobalt, muted border",
+        "scaleStep": "cobalt-300",
+        "tonalRamp": [
+          "#062344",
+          "#0d3461",
+          "#144680",
+          "#21599c",
+          "#326eb7",
+          "#71a6e9",
+          "#bbd9ff",
+          "#eff6ff"
+        ],
+        "token": "--pp-border-primary-muted"
+      },
+      "primary-muted-text": {
+        "role": "primary",
+        "displayName": "Cobalt, muted text",
+        "scaleStep": "cobalt-800",
+        "tonalRamp": [
+          "#062344",
+          "#0d3461",
+          "#144680",
+          "#21599c",
+          "#326eb7",
+          "#71a6e9",
+          "#bbd9ff",
+          "#eff6ff"
+        ],
+        "token": "--pp-fg-primary-muted"
+      },
+      "info": {
+        "role": "secondary",
+        "displayName": "Steel",
+        "scaleStep": "steel-600",
+        "tonalRamp": [
+          "#002830",
+          "#003b46",
+          "#004f5e",
+          "#006576",
+          "#007b8f",
+          "#60b1c4",
+          "#b3deea",
+          "#e6f9fe"
+        ],
+        "token": "--pp-bg-info"
+      },
+      "info-muted": {
+        "role": "secondary",
+        "displayName": "Steel, muted",
+        "scaleStep": "steel-50",
+        "tonalRamp": [
+          "#002830",
+          "#003b46",
+          "#004f5e",
+          "#006576",
+          "#007b8f",
+          "#60b1c4",
+          "#b3deea",
+          "#e6f9fe"
+        ],
+        "token": "--pp-bg-info-muted"
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Moss",
+        "scaleStep": "moss-600",
+        "tonalRamp": [
+          "#0b2a14",
+          "#143e20",
+          "#1e532d",
+          "#2c683c",
+          "#3d7d4d",
+          "#7bb386",
+          "#bfe0c5",
+          "#ebfaed"
+        ],
+        "token": "--pp-bg-success"
+      },
+      "success-muted": {
+        "role": "secondary",
+        "displayName": "Moss, muted",
+        "scaleStep": "moss-50",
+        "tonalRamp": [
+          "#0b2a14",
+          "#143e20",
+          "#1e532d",
+          "#2c683c",
+          "#3d7d4d",
+          "#7bb386",
+          "#bfe0c5",
+          "#ebfaed"
+        ],
+        "token": "--pp-bg-success-muted"
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Ochre",
+        "scaleStep": "ochre-600",
+        "tonalRamp": [
+          "#341d00",
+          "#4b2c00",
+          "#633d00",
+          "#7d4e00",
+          "#975f03",
+          "#cc9859",
+          "#efd0ad",
+          "#fff3e6"
+        ],
+        "token": "--pp-bg-warning"
+      },
+      "warning-muted": {
+        "role": "secondary",
+        "displayName": "Ochre, muted",
+        "scaleStep": "ochre-50",
+        "tonalRamp": [
+          "#341d00",
+          "#4b2c00",
+          "#633d00",
+          "#7d4e00",
+          "#975f03",
+          "#cc9859",
+          "#efd0ad",
+          "#fff3e6"
+        ],
+        "token": "--pp-bg-warning-muted"
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Brick",
+        "scaleStep": "brick-600",
+        "tonalRamp": [
+          "#410f0d",
+          "#5c1a16",
+          "#7a2520",
+          "#96342e",
+          "#b0463e",
+          "#e68379",
+          "#ffc6be",
+          "#fff2f0"
+        ],
+        "token": "--pp-bg-danger"
+      },
+      "danger-muted": {
+        "role": "secondary",
+        "displayName": "Brick, muted",
+        "scaleStep": "brick-50",
+        "tonalRamp": [
+          "#410f0d",
+          "#5c1a16",
+          "#7a2520",
+          "#96342e",
+          "#b0463e",
+          "#e68379",
+          "#ffc6be",
+          "#fff2f0"
+        ],
+        "token": "--pp-bg-danger-muted"
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "scaleStep": "slate-white",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-canvas"
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Sunken",
+        "scaleStep": "slate-50",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-sunken"
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control",
+        "scaleStep": "slate-100",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-control"
+      },
+      "control-press": {
+        "role": "neutral",
+        "displayName": "Control, press",
+        "scaleStep": "slate-200",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-control-press"
+      },
+      "inverse": {
+        "role": "neutral",
+        "displayName": "Inverse",
+        "scaleStep": "slate-900",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-inverse"
+      },
+      "text-default": {
+        "role": "neutral",
+        "displayName": "Text",
+        "scaleStep": "slate-950",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-fg-default"
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Text, muted",
+        "scaleStep": "slate-600",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-fg-muted"
+      },
+      "text-subtle": {
+        "role": "neutral",
+        "displayName": "Text, subtle",
+        "scaleStep": "slate-500",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-fg-subtle"
+      },
+      "text-on-emphasis": {
+        "role": "neutral",
+        "displayName": "Text on emphasis",
+        "scaleStep": "slate-white",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-fg-on-emphasis"
+      },
+      "border-default": {
+        "role": "neutral",
+        "displayName": "Border",
+        "scaleStep": "slate-200",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-border-default"
+      },
+      "border-control": {
+        "role": "neutral",
+        "displayName": "Control edge",
+        "scaleStep": "slate-500",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-border-control"
+      },
+      "disabled": {
+        "role": "neutral",
+        "displayName": "Disabled fill",
+        "scaleStep": "slate-300",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-disabled"
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Canvas (dark)",
+        "scaleStep": "slate-975",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-canvas"
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "scaleStep": "slate-950",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-surface"
+      },
+      "control-dark": {
+        "role": "neutral",
+        "displayName": "Control (dark)",
+        "scaleStep": "slate-900",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-control"
+      },
+      "control-hover-dark": {
+        "role": "neutral",
+        "displayName": "Control hover (dark)",
+        "scaleStep": "slate-800",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-control-hover"
+      },
+      "border-default-dark": {
+        "role": "neutral",
+        "displayName": "Border (dark)",
+        "scaleStep": "slate-800",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-border-default"
+      },
+      "text-default-dark": {
+        "role": "neutral",
+        "displayName": "Text (dark)",
+        "scaleStep": "slate-50",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-fg-default"
+      },
+      "text-muted-dark": {
+        "role": "neutral",
+        "displayName": "Text, muted (dark)",
+        "scaleStep": "slate-300",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-fg-muted"
+      }
+    },
+    "typographyMeta": {
+      "h1-sans": {
+        "displayName": "H1",
+        "purpose": "Page titles; steps to h1-sans-desktop at the xl breakpoint."
+      },
+      "h1-sans-desktop": {
+        "displayName": "H1 (desktop)",
+        "purpose": "H1 from the xl breakpoint up."
+      },
+      "h1-serif": {
+        "displayName": "H1, serif",
+        "purpose": "Secondary-voice page titles (Heading fontVariant=\"secondary\")."
+      },
+      "h2-sans": {
+        "displayName": "H2",
+        "purpose": "Section titles; 1.75rem from xl."
+      },
+      "h2-serif": {
+        "displayName": "H2, serif",
+        "purpose": "Secondary-voice section titles."
+      },
+      "h4-sans": {
+        "displayName": "H4",
+        "purpose": "Nested headings; representative of H3-H6."
+      },
+      "body-md": {
+        "displayName": "Body",
+        "purpose": "Running text and control values."
+      },
+      "body-md-serif": {
+        "displayName": "Body, serif",
+        "purpose": "Secondary-voice running text (Text fontVariant=\"secondary\")."
+      },
+      "body-sm": {
+        "displayName": "Body, small",
+        "purpose": "Dense text, table cells and descriptions."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button and menu labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Captions, hints and tag text."
+      },
+      "code-md": {
+        "displayName": "Code",
+        "purpose": "Inline code and code blocks (code-sm is 0.75rem)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-control",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "dark": "0 1px 2px 0 rgb(0 0 0 / 0.5)",
+        "purpose": "Resting shadow of a raised control with a solid fill."
+      },
+      {
+        "name": "shadow-hover",
+        "value": "0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)",
+        "dark": "0 2px 4px 0 rgb(0 0 0 / 0.6)",
+        "purpose": "Added to any raised control under the pointer; dropped on press."
+      },
+      {
+        "name": "shadow-popover",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "dark": "0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5)",
+        "purpose": "Listboxes, menus, popovers and snackbars."
+      },
+      {
+        "name": "shadow-dialog",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "dark": "0 2px 4px -1px rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4)",
+        "purpose": "Dialogs."
+      },
+      {
+        "name": "inset-shadow-recessed",
+        "value": "inset 0 1px 2px 0 rgb(0 0 0 / 0.1)",
+        "dark": "inset 0 1px 2px 0 rgb(0 0 0 / 0.4)",
+        "purpose": "Resting well of inputs, checkboxes, radios and slider tracks."
+      },
+      {
+        "name": "inset-shadow-recessed-press",
+        "value": "inset 0 2px 3px 0 rgb(0 0 0 / 0.18)",
+        "dark": "inset 0 2px 3px 0 rgb(0 0 0 / 0.6)",
+        "purpose": "A recessed control while it is pushed."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-default",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Tailwind default transition; release from press eases over it."
+      },
+      {
+        "name": "press",
+        "value": "0ms",
+        "purpose": "Press applies at once (active:duration-0)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "xl",
+        "value": "80rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action. Raised: lifts on hover, sinks and drops its shadow on press.",
+      "html": "<button class=\"ds-btn-primary\">Save changes</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--pp-bg-primary-strong, #21599c); color: var(--pp-fg-on-emphasis, #fff); box-shadow: var(--pp-shadow-control, 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)); } .ds-btn-primary:hover { background: var(--pp-bg-primary-strong-hover, #326eb7); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-primary:active { background: var(--pp-bg-primary-strong-press, #144680); box-shadow: none; transition-duration: 0ms; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative action. Outlined in muted cobalt with cobalt text.",
+      "html": "<button class=\"ds-btn-secondary\">Preview</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: transparent; border-color: var(--pp-border-primary-muted, #96c1f8); color: var(--pp-fg-primary, #326eb7); } .ds-btn-secondary:hover { background: var(--pp-bg-secondary-hover, rgb(255 255 255 / 0.7)); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-secondary:active { background: var(--pp-bg-secondary-press, #eff6ff); box-shadow: none; transition-duration: 0ms; } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
+    },
+    {
+      "name": "Tertiary Button",
+      "kind": "button",
+      "refersTo": "button-tertiary",
+      "description": "Neutral action on a slate control fill.",
+      "html": "<button class=\"ds-btn-tertiary\">Cancel</button>",
+      "css": ".ds-btn-tertiary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--pp-bg-control, #eef2f6); border-color: var(--pp-border-neutral-muted, #b6bbc2); color: var(--pp-fg-default, #131920); } .ds-btn-tertiary:hover { background: var(--pp-bg-control-hover, #fff); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-tertiary:active { background: var(--pp-bg-control-press, #e0e4e9); box-shadow: none; transition-duration: 0ms; } .ds-btn-tertiary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed well: lightens on hover; cobalt edge and 4px ring on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search components\" />",
+      "css": ".ds-input { display: block; width: 16rem; min-height: 2.25rem; padding: 0.375rem 0.5rem; background: var(--pp-bg-sunken, #f6f9fd); border: 1px solid var(--pp-border-control, #6a7178); border-radius: 0.375rem; box-shadow: var(--pp-inset-shadow-recessed, inset 0 1px 2px 0 rgb(0 0 0 / 0.1)); color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.5; letter-spacing: 0.012em; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-input::placeholder { color: var(--pp-fg-subtle, #6a7178); } .ds-input:hover { background: var(--pp-bg-sunken-hover, #fff); } .ds-input:focus { outline: none; border-color: var(--pp-border-primary, #4d89d4); box-shadow: var(--pp-inset-shadow-recessed, inset 0 1px 2px 0 rgb(0 0 0 / 0.1)), 0 0 0 4px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag-secondary",
+      "description": "Muted cobalt tint with a matching border and deep cobalt text.",
+      "html": "<span class=\"ds-tag\">Beta</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 0.375rem; min-width: 2.25rem; height: 1.5rem; padding: 0 0.5rem; background: var(--pp-bg-primary-muted, #eff6ff); border: 1px solid var(--pp-border-primary-muted, #96c1f8); border-radius: 0.375rem; color: var(--pp-fg-primary-muted, #144680); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.024em; }"
+    },
+    {
+      "name": "Menu Item",
+      "kind": "nav",
+      "refersTo": "menu-item",
+      "description": "Sidebar row: fill-less at rest, a translucent layer on hover, cobalt pill indicator when selected.",
+      "html": "<nav class=\"ds-menu\"><a class=\"ds-menu-item\" href=\"#\">Overview</a><a class=\"ds-menu-item ds-menu-item-selected\" href=\"#\" aria-current=\"page\">Components</a><a class=\"ds-menu-item\" href=\"#\">Tokens</a></nav>",
+      "css": ".ds-menu { display: flex; flex-direction: column; gap: 0.25rem; width: 14rem; padding-left: 0.5rem; } .ds-menu-item { position: relative; display: flex; align-items: center; padding: 0.375rem 0.75rem; border-radius: 0.375rem; color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.012em; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-menu-item:hover { background: var(--pp-bg-layer-hover, rgb(255 255 255 / 0.3)); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-menu-item:active { background: var(--pp-bg-layer-press, rgb(0 0 0 / 0.05)); box-shadow: none; transition-duration: 0ms; } .ds-menu-item:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); } .ds-menu-item-selected::before { content: ''; position: absolute; top: 0.25rem; bottom: 0.25rem; left: -0.5rem; width: 0.25rem; border-radius: 9999px; background: var(--pp-bg-primary, #326eb7); }"
+    },
+    {
+      "name": "Checkbox",
+      "kind": "input",
+      "refersTo": "checkbox-checked",
+      "description": "Recessed 1rem well that fills solid cobalt when checked; press deepens the inset.",
+      "html": "<label class=\"ds-check-label\"><input type=\"checkbox\" class=\"ds-check\" checked /> Email me updates</label>",
+      "css": ".ds-check-label { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; } .ds-check { appearance: none; width: 1rem; height: 1rem; margin: 0; border: 1px solid var(--pp-border-control, #6a7178); border-radius: 0.25rem; background: var(--pp-bg-sunken, #f6f9fd); box-shadow: var(--pp-inset-shadow-recessed, inset 0 1px 2px 0 rgb(0 0 0 / 0.1)); cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-check:hover { background: var(--pp-bg-sunken-hover, #fff); } .ds-check:active { background: var(--pp-bg-sunken-press, #eef2f6); box-shadow: var(--pp-inset-shadow-recessed-press, inset 0 2px 3px 0 rgb(0 0 0 / 0.18)); transition-duration: 0ms; } .ds-check:checked { border-color: transparent; box-shadow: none; background: var(--pp-bg-primary, #326eb7) url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 12'%3E%3Cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M1 5.917 5.724 10.5 15 1.5'/%3E%3C/svg%3E\") center / 62.5% no-repeat; } .ds-check:checked:hover { background-color: var(--pp-bg-primary-hover, #3a76c0); } .ds-check:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
+    },
+    {
+      "name": "Listbox",
+      "kind": "card",
+      "refersTo": "listbox",
+      "description": "Floating surface for options and menus: 12px corners, popover shadow.",
+      "html": "<div class=\"ds-listbox\" role=\"listbox\"><div class=\"ds-option\" role=\"option\">Light</div><div class=\"ds-option ds-option-active\" role=\"option\" aria-selected=\"true\">Dark</div><div class=\"ds-option\" role=\"option\">System</div></div>",
+      "css": ".ds-listbox { display: flex; flex-direction: column; gap: 0.25rem; width: 12rem; padding: 0.375rem; background: var(--pp-bg-surface, #fff); border: 1px solid var(--pp-border-default, #e0e4e9); border-radius: 0.75rem; box-shadow: var(--pp-shadow-popover, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)); color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; } .ds-option { padding: 0.375rem 0.75rem; border-radius: 0.375rem; font-size: 1rem; font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-option:hover, .ds-option-active { background: var(--pp-bg-layer-hover, rgb(255 255 255 / 0.3)); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Paper Desk",
+    "overview": "**Creative North Star: \"The Paper Desk\"**\n\nEvery surface is a sheet on a desk. Raised controls (buttons, tags, menu rows) sit on the page and lift toward the hand on hover. Recessed controls (inputs, checkboxes, radios, slider tracks) are pressed into the page and filled in. Cobalt is the ink: the one accent, used for primary actions, selection and focus. Everything else is cool slate paper in calm, low-chroma steps.\n\nThe system is tactile, calm and precise. Feedback is physical but restrained: a step of fill and a change of shadow, never a bounce or a slide. Values are exact. Each state is one step of a palette scale, and each role pairing is tested to meet WCAG 2.2 AA contrast in both themes. Components are crisp and dependable: they behave the same way in every theme, every size and every variant, so an app built on them feels predictable.\n\nNothing in a component is styled directly. Colors, radii and shadows come from shared and component tokens, which theme blocks resolve per scope. One component set therefore renders correctly in light, in dark, and in any theme an app defines.",
+    "keyCharacteristics": [
+      "One accent (cobalt) on cool slate neutrals; status hues appear only to carry status.",
+      "Lift and sink: hover is one step lighter, press one step darker, in both themes.",
+      "Shadows are structural: they say whether a control is raised or recessed and what state it is in.",
+      "A sans voice (DM Sans) for the interface, with Vollkorn as an optional secondary voice for headings and text.",
+      "Corners are small and functional: 6px on controls, 12px on floating containers."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Cobalt is the only accent inside Papyrus UI. A consuming app may introduce a secondary accent of its own (for promotional or marketing surfaces, say), but no component in the kit ships one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Hue Rule",
+        "body": "Steel, moss, ochre and brick appear only to carry info, success, warning and danger meaning. They are never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token-Only Rule",
+        "body": "Components read shared and component tokens, never a hex value, a base palette step, an opacity modifier or a one-off value. The legacy numeric scale utilities (`bg-primary-500` and the like) exist only until they are removed and must not be used.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Sans is the default voice for every component. The serif is opt-in per Heading or Text, never mixed inside a control.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift and Sink Rule",
+        "body": "Hover is one palette step lighter than rest and press one step darker, in both themes. Press applies at once and release eases out over 150ms. Text, icon and border colors stay put, except on fill-less controls such as links, which step their text color instead.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Structural Shadow Rule",
+        "body": "A shadow appears only to show raised, recessed or floating. A selected, checked or open item is a resting state with its own style; it never borrows a hover or press token.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** classify every new control as raised, recessed or fill-less, and take the existing state family whose resting style it shares.",
+      "**Do** read shared tokens (`bg-primary-strong`, `border-control`, `shadow-hover`) for every color, radius and shadow.",
+      "**Do** check every new state in both themes against 4.5:1 for text and 3:1 for edges, marks and the focus ring.",
+      "**Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.",
+      "**Do** let press apply instantly (`active:duration-0`) and ease the release."
+    ],
+    "donts": [
+      "**Don't** hard-code hex values, opacity-modifier states, legacy scale utilities or one-off radii in a component.",
+      "**Don't** use steel, moss, ochre or brick for anything other than info, success, warning and danger.",
+      "**Don't** add a second accent color to any component in the kit.",
+      "**Don't** reuse a hover or press token to show a selected, checked or open state."
+    ]
+  }
+}
