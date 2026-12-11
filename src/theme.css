@@ -93,7 +93,7 @@
   --background-color-inverse: var(--pp-bg-inverse);
   --background-color-backdrop: var(--pp-bg-backdrop);
   --background-color-control: var(--pp-bg-control);
-  --background-color-skeleton: var(--pp-bg-skeleton);
+  --background-color-skeleton: var(--pp-skeleton-bg);
   --background-color-control-hover: var(--pp-bg-control-hover);
   --background-color-control-press: var(--pp-bg-control-press);
   --background-color-sunken-hover: var(--pp-bg-sunken-hover);
@@ -472,14 +472,12 @@
   --pp-bg-inverse: var(--pp-slate-900);
   --pp-bg-backdrop: color-mix(in srgb, var(--pp-slate-975) 60%, transparent);
   --pp-bg-control: var(--pp-slate-100);
-  --pp-bg-skeleton: var(--pp-slate-200);
   --pp-bg-control-hover: white;
   --pp-bg-control-press: var(--pp-slate-200);
   --pp-bg-sunken-hover: white;
   --pp-bg-sunken-press: var(--pp-slate-100);
   --pp-bg-secondary-hover: color-mix(in srgb, white 70%, transparent);
   --pp-bg-secondary-press: var(--pp-cobalt-50);
-  --pp-bg-scrollbar-thumb: var(--pp-slate-300);
   --pp-bg-disabled: var(--pp-slate-300);
   /* Neutral white and black, so the layer keeps the hue of any fill under it. */
   --pp-bg-layer-hover: color-mix(in srgb, white 30%, transparent);
@@ -583,6 +581,10 @@
     var(--pp-slate-400)
   );
 
+  /* Component tokens (ADR-0002): point at a shared token, not a base one. */
+  --pp-skeleton-bg: var(--pp-border-default);
+  --pp-scrollbar-thumb-bg: var(--pp-border-neutral-muted);
+
   --pp-shadow-control:
     0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   --pp-shadow-popover:
@@ -605,14 +607,12 @@
     --pp-bg-inverse: var(--pp-slate-200);
     --pp-bg-backdrop: color-mix(in srgb, black 60%, transparent);
     --pp-bg-control: var(--pp-slate-900);
-    --pp-bg-skeleton: var(--pp-slate-800);
     --pp-bg-control-hover: var(--pp-slate-800);
     --pp-bg-control-press: var(--pp-slate-950);
     --pp-bg-sunken-hover: var(--pp-slate-900);
     --pp-bg-sunken-press: var(--pp-slate-975);
     --pp-bg-secondary-hover: var(--pp-cobalt-950);
     --pp-bg-secondary-press: color-mix(in srgb, black 30%, transparent);
-    --pp-bg-scrollbar-thumb: var(--pp-slate-700);
     --pp-bg-disabled: var(--pp-slate-700);
     --pp-bg-layer-hover: color-mix(in srgb, white 6%, transparent);
     --pp-bg-layer-press: color-mix(in srgb, black 30%, transparent);
@@ -710,6 +710,9 @@
     --pp-fg-neutral-muted: var(--pp-slate-200);
     --pp-border-neutral-muted: var(--pp-slate-700);
 
+    --pp-skeleton-bg: var(--pp-border-default);
+    --pp-scrollbar-thumb-bg: var(--pp-border-neutral-muted);
+
     --pp-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
     --pp-shadow-popover:
       0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5);
@@ -730,14 +733,12 @@
   --pp-bg-inverse: var(--pp-slate-200);
   --pp-bg-backdrop: color-mix(in srgb, black 60%, transparent);
   --pp-bg-control: var(--pp-slate-900);
-  --pp-bg-skeleton: var(--pp-slate-800);
   --pp-bg-control-hover: var(--pp-slate-800);
   --pp-bg-control-press: var(--pp-slate-950);
   --pp-bg-sunken-hover: var(--pp-slate-900);
   --pp-bg-sunken-press: var(--pp-slate-975);
   --pp-bg-secondary-hover: var(--pp-cobalt-950);
   --pp-bg-secondary-press: color-mix(in srgb, black 30%, transparent);
-  --pp-bg-scrollbar-thumb: var(--pp-slate-700);
   --pp-bg-disabled: var(--pp-slate-700);
   --pp-bg-layer-hover: color-mix(in srgb, white 6%, transparent);
   --pp-bg-layer-press: color-mix(in srgb, black 30%, transparent);
@@ -834,6 +835,9 @@
   --pp-fg-neutral: var(--pp-slate-400);
   --pp-fg-neutral-muted: var(--pp-slate-200);
   --pp-border-neutral-muted: var(--pp-slate-700);
+
+  --pp-skeleton-bg: var(--pp-border-default);
+  --pp-scrollbar-thumb-bg: var(--pp-border-neutral-muted);
 
   --pp-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
   --pp-shadow-popover:
@@ -1504,7 +1508,7 @@
 
 @utility scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: var(--pp-bg-scrollbar-thumb) var(--pp-bg-control);
+  scrollbar-color: var(--pp-scrollbar-thumb-bg) var(--pp-bg-control);
 
   &::-webkit-scrollbar {
     width: 8px;
@@ -1517,7 +1521,7 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: var(--pp-bg-scrollbar-thumb);
+    background-color: var(--pp-scrollbar-thumb-bg);
     border-radius: 4px;
     border: 1px solid var(--pp-bg-control);
 
