@@ -12,7 +12,7 @@ export function CheckboxSkeleton({
   return (
     <div {...props} className="flex items-start gap-x-2 inline-flex">
       <Skeleton
-        className={cn('h-4 rounded-checkbox w-4', children ? 'my-1' : '')}
+        className={cn('h-4 rounded-mark w-4', children ? 'my-1' : '')}
       />
       {children && <div className="flex-1">{children}</div>}
     </div>

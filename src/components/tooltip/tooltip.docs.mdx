@@ -54,10 +54,10 @@ The tooltip is as wide as its text, so short titles stay on one line. Longer tex
 
 ### Custom Max Width
 
-The maximum width comes from the `--container-tooltip` theme variable. Set it on one tooltip through `className` to change only that tooltip:
+The maximum width comes from the `--pp-tooltip-max-width` component token. Set it on one tooltip through `className` to change only that tooltip:
 
 ```tsx
-<Tooltip className="[--container-tooltip:24rem]" title="…">
+<Tooltip className="[--pp-tooltip-max-width:24rem]" title="…">
   <Button>Hover me</Button>
 </Tooltip>
 ```

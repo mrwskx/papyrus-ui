@@ -339,21 +339,19 @@
   --text-code-md--font-weight: 400;
   --text-code-md--letter-spacing: 0;
 
-  --radius-control: 0.375rem;
-  --radius-tag: 0.375rem;
-  --radius-dialog: 0.75rem;
-  --radius-listbox: 0.75rem;
-  --radius-alert: 0.5rem;
-  --radius-codeblock: 0.5rem;
-  --radius-tooltip: 0.375rem;
-  --radius-snackbar: 0.5rem;
-  --radius-skeleton: 0.25rem;
-  --radius-code: 0.375rem;
-  --radius-checkbox: 0.25rem;
-  --radius-pill: calc(infinity * 1px);
+  --radius-control: var(--pp-radius-control);
+  --radius-block: var(--pp-radius-block);
+  --radius-floating: var(--pp-radius-floating);
+  --radius-mark: var(--pp-radius-mark);
+  --radius-pill: var(--pp-radius-pill);
+  --radius-tag: var(--pp-tag-radius);
+  --radius-tooltip: var(--pp-tooltip-radius);
+  --radius-code: var(--pp-code-radius);
+  --radius-snackbar: var(--pp-snackbar-radius);
+  --radius-skeleton: var(--pp-skeleton-radius);
 
-  /* The size of max-w-2xs. A theme variable, so one tooltip can override it. */
-  --container-tooltip: 18rem;
+  /* A theme variable, so one tooltip can override it. */
+  --container-tooltip: var(--pp-tooltip-max-width);
 
   --opacity-disabled: 0.4;
 
@@ -451,16 +449,44 @@
   --pp-brick-800: #7a2520;
   --pp-brick-900: #5c1a16;
   --pp-brick-950: #410f0d;
+
+  /*
+   * Shared radius roles (ADR-0002). Unlike color and shadow, radius doesn't
+   * vary per theme, so each role is declared once here rather than per theme
+   * block.
+   */
+  --pp-radius-control: 0.375rem;
+  --pp-radius-block: 0.5rem;
+  --pp-radius-floating: 0.75rem;
+  --pp-radius-mark: 0.25rem;
+  --pp-radius-pill: calc(infinity * 1px);
+
+  /*
+   * Component tokens that borrow a radius role's value without being that
+   * kind of element: a change to the role must not move them. Tag is the
+   * exception (ADR-0002's sharing rule): apps restyle tags everywhere.
+   */
+  --pp-tag-radius: var(--pp-radius-control);
+  --pp-tooltip-radius: var(--pp-radius-control);
+  --pp-code-radius: var(--pp-radius-control);
+  --pp-snackbar-radius: var(--pp-radius-block);
+  --pp-skeleton-radius: var(--pp-radius-mark);
+
+  /*
+   * No shared role tier covers max-width, so this component token defaults
+   * to Tailwind's own size variable with a literal fallback (ADR-0002).
+   */
+  --pp-tooltip-max-width: var(--container-2xs, 18rem);
 }
 
 /*
  * Shared color tokens (ADR-0002), declared in all three theme blocks from
  * ADR-0001, each setting `color-scheme`. A token that points at another
  * resolves where it is declared, so every shared token is redeclared here
- * per theme rather than aliased once. Radius roles don't vary per theme, so
- * they are declared once above, in @theme. Shadow roles do: dark mode gets
- * depth from a lighter surface plus a border rather than a cast shadow, so
- * its shadows read darker and tighter.
+ * per theme rather than aliased once. Radius and size tokens don't vary per
+ * theme, so they are declared once above, in `:root`. Shadow roles do: dark
+ * mode gets depth from a lighter surface plus a border rather than a cast
+ * shadow, so its shadows read darker and tighter.
  */
 :root,
 .light {
@@ -950,7 +976,7 @@
 }
 
 @utility checkbox-input {
-  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-checkbox;
+  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-mark;
   -webkit-appearance: none;
   -moz-appearance: none;
   vertical-align: -0.125em;

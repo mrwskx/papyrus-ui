@@ -11,8 +11,8 @@ export type TooltipTrigger = 'focus' | 'hover';
 
 export interface TooltipProps {
   /**
-   * Classes for the tooltip element. Set `--container-tooltip` here to change the maximum width of this tooltip only,
-   * for example `className="[--container-tooltip:24rem]"`.
+   * Classes for the tooltip element. Set `--pp-tooltip-max-width` here to change the maximum width of this tooltip only,
+   * for example `className="[--pp-tooltip-max-width:24rem]"`.
    */
   className?: string;
 

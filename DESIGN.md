@@ -115,17 +115,15 @@ typography:
     lineHeight: 1.6
     letterSpacing: '0em'
 rounded:
-  checkbox: '0.25rem'
+  mark: '0.25rem'
   skeleton: '0.25rem'
   control: '0.375rem'
   tag: '0.375rem'
   tooltip: '0.375rem'
   code: '0.375rem'
-  alert: '0.5rem'
+  block: '0.5rem'
   snackbar: '0.5rem'
-  codeblock: '0.5rem'
-  dialog: '0.75rem'
-  listbox: '0.75rem'
+  floating: '0.75rem'
   pill: '9999px'
 spacing:
   '1': '0.25rem'
@@ -187,12 +185,12 @@ components:
   listbox:
     backgroundColor: '{colors.canvas}'
     textColor: '{colors.text-default}'
-    rounded: '{rounded.listbox}'
+    rounded: '{rounded.floating}'
     padding: '0.375rem'
   checkbox-checked:
     backgroundColor: '{colors.primary}'
     textColor: '{colors.text-on-emphasis}'
-    rounded: '{rounded.checkbox}'
+    rounded: '{rounded.mark}'
     size: '1rem'
 ---
 
@@ -308,7 +306,7 @@ Exact values for both themes are in `.impeccable/design.json`.
 
 ## Shapes
 
-Corners are small and functional. Controls, tags, tooltips and inline code use a 6px radius (`rounded.control`). Alerts, snackbars and code blocks use 8px. Floating containers (dialogs and listboxes) use 12px, so a container's corner always reads softer than the controls inside it. Checkboxes and skeletons use 4px. Buttons and inputs offer a pill option (`rounded` prop), which radios and slider thumbs always use.
+Corners are small and functional. Controls, tags, tooltips and inline code use a 6px radius (`rounded.control`). Alerts, snackbars and code blocks use 8px (`rounded.block`). Floating containers (dialogs, listboxes and popovers) use 12px (`rounded.floating`), so a container's corner always reads softer than the controls inside it. Checkboxes and skeletons use 4px (`rounded.mark`). Buttons and inputs offer a pill option (`rounded` prop), which radios and slider thumbs always use.
 
 Borders are 1px. A control's edge uses `border-control` to meet 3:1; containers and dividers use the quieter `border-default`. Focus is a 3px ring of translucent cobalt (4px around inputs), so the ring picks up the hue of what it sits on while staying above 3:1.
 
