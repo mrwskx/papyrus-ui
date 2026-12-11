@@ -98,13 +98,17 @@
   --background-color-control-press: var(--pp-bg-control-press);
   --background-color-sunken-hover: var(--pp-bg-sunken-hover);
   --background-color-sunken-press: var(--pp-bg-sunken-press);
-  --background-color-secondary-hover: var(--pp-bg-secondary-hover);
-  --background-color-secondary-press: var(--pp-bg-secondary-press);
+  --background-color-outline-hover: var(--pp-bg-outline-hover);
+  --background-color-outline-press: var(--pp-bg-outline-press);
   --background-color-disabled: var(--pp-bg-disabled);
   --background-color-layer-hover: var(--pp-bg-layer-hover);
   --background-color-layer-press: var(--pp-bg-layer-press);
-  --background-color-on-emphasis-hover: var(--pp-bg-on-emphasis-hover);
-  --background-color-on-emphasis-press: var(--pp-bg-on-emphasis-press);
+  --background-color-layer-on-emphasis-hover: var(
+    --pp-bg-layer-on-emphasis-hover
+  );
+  --background-color-layer-on-emphasis-press: var(
+    --pp-bg-layer-on-emphasis-press
+  );
 
   --text-color-default: var(--pp-fg-default);
   --text-color-muted: var(--pp-fg-muted);
@@ -365,10 +369,10 @@
    * literal shadow into its utility, so a theme block could not override it
    * (https://github.com/tailwindlabs/tailwindcss/pull/13449).
    */
-  --shadow-control: var(--pp-shadow-control);
+  --shadow-raised: var(--pp-shadow-raised);
   --shadow-popover: var(--pp-shadow-popover);
   --shadow-dialog: var(--pp-shadow-dialog);
-  --shadow-hover: var(--pp-shadow-hover);
+  --shadow-raised-hover: var(--pp-shadow-raised-hover);
   --inset-shadow-recessed: var(--pp-inset-shadow-recessed);
   --inset-shadow-recessed-press: var(--pp-inset-shadow-recessed-press);
 }
@@ -477,15 +481,15 @@
   --pp-bg-control-press: var(--pp-slate-200);
   --pp-bg-sunken-hover: white;
   --pp-bg-sunken-press: var(--pp-slate-100);
-  --pp-bg-secondary-hover: color-mix(in srgb, white 70%, transparent);
-  --pp-bg-secondary-press: var(--pp-cobalt-50);
+  --pp-bg-outline-hover: color-mix(in srgb, white 70%, transparent);
+  --pp-bg-outline-press: var(--pp-cobalt-50);
   --pp-bg-scrollbar-thumb: var(--pp-slate-300);
   --pp-bg-disabled: var(--pp-slate-300);
   /* Neutral white and black, so the layer keeps the hue of any fill under it. */
   --pp-bg-layer-hover: color-mix(in srgb, white 30%, transparent);
   --pp-bg-layer-press: color-mix(in srgb, black 5%, transparent);
-  --pp-bg-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
-  --pp-bg-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
+  --pp-bg-layer-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
+  --pp-bg-layer-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
 
   --pp-fg-default: var(--pp-slate-950);
   --pp-fg-muted: var(--pp-slate-600);
@@ -583,13 +587,13 @@
     var(--pp-slate-400)
   );
 
-  --pp-shadow-control:
+  --pp-shadow-raised:
     0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   --pp-shadow-popover:
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --pp-shadow-dialog:
     0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --pp-shadow-hover:
+  --pp-shadow-raised-hover:
     0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08);
   --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.1);
   --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.18);
@@ -610,14 +614,14 @@
     --pp-bg-control-press: var(--pp-slate-950);
     --pp-bg-sunken-hover: var(--pp-slate-900);
     --pp-bg-sunken-press: var(--pp-slate-975);
-    --pp-bg-secondary-hover: var(--pp-cobalt-950);
-    --pp-bg-secondary-press: color-mix(in srgb, black 30%, transparent);
+    --pp-bg-outline-hover: var(--pp-cobalt-950);
+    --pp-bg-outline-press: color-mix(in srgb, black 30%, transparent);
     --pp-bg-scrollbar-thumb: var(--pp-slate-700);
     --pp-bg-disabled: var(--pp-slate-700);
     --pp-bg-layer-hover: color-mix(in srgb, white 6%, transparent);
     --pp-bg-layer-press: color-mix(in srgb, black 30%, transparent);
-    --pp-bg-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
-    --pp-bg-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
+    --pp-bg-layer-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
+    --pp-bg-layer-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
 
     --pp-fg-default: var(--pp-slate-50);
     --pp-fg-muted: var(--pp-slate-300);
@@ -710,12 +714,12 @@
     --pp-fg-neutral-muted: var(--pp-slate-200);
     --pp-border-neutral-muted: var(--pp-slate-700);
 
-    --pp-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    --pp-shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.5);
     --pp-shadow-popover:
       0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5);
     --pp-shadow-dialog:
       0 2px 4px -1px rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-    --pp-shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
+    --pp-shadow-raised-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
     --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
     --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.6);
   }
@@ -735,14 +739,14 @@
   --pp-bg-control-press: var(--pp-slate-950);
   --pp-bg-sunken-hover: var(--pp-slate-900);
   --pp-bg-sunken-press: var(--pp-slate-975);
-  --pp-bg-secondary-hover: var(--pp-cobalt-950);
-  --pp-bg-secondary-press: color-mix(in srgb, black 30%, transparent);
+  --pp-bg-outline-hover: var(--pp-cobalt-950);
+  --pp-bg-outline-press: color-mix(in srgb, black 30%, transparent);
   --pp-bg-scrollbar-thumb: var(--pp-slate-700);
   --pp-bg-disabled: var(--pp-slate-700);
   --pp-bg-layer-hover: color-mix(in srgb, white 6%, transparent);
   --pp-bg-layer-press: color-mix(in srgb, black 30%, transparent);
-  --pp-bg-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
-  --pp-bg-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
+  --pp-bg-layer-on-emphasis-hover: color-mix(in srgb, white 12%, transparent);
+  --pp-bg-layer-on-emphasis-press: color-mix(in srgb, black 20%, transparent);
 
   --pp-fg-default: var(--pp-slate-50);
   --pp-fg-muted: var(--pp-slate-300);
@@ -835,12 +839,12 @@
   --pp-fg-neutral-muted: var(--pp-slate-200);
   --pp-border-neutral-muted: var(--pp-slate-700);
 
-  --pp-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --pp-shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.5);
   --pp-shadow-popover:
     0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5);
   --pp-shadow-dialog:
     0 2px 4px -1px rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-  --pp-shadow-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
+  --pp-shadow-raised-hover: 0 2px 4px 0 rgb(0 0 0 / 0.6);
   --pp-inset-shadow-recessed: inset 0 1px 2px 0 rgb(0 0 0 / 0.4);
   --pp-inset-shadow-recessed-press: inset 0 2px 3px 0 rgb(0 0 0 / 0.6);
 }
@@ -1076,17 +1080,17 @@
   }
 
   &::-webkit-slider-thumb {
-    @apply appearance-none w-3 h-3 rounded-pill bg-primary shadow-control transition;
+    @apply appearance-none w-3 h-3 rounded-pill bg-primary shadow-raised transition;
     -webkit-appearance: none;
     margin-top: -0.25rem;
   }
 
   &::-moz-range-thumb {
-    @apply w-3 h-3 rounded-pill border-none bg-primary shadow-control transition;
+    @apply w-3 h-3 rounded-pill border-none bg-primary shadow-raised transition;
   }
 
   &::-ms-thumb {
-    @apply w-3 h-3 rounded-pill border-none bg-primary shadow-control transition;
+    @apply w-3 h-3 rounded-pill border-none bg-primary shadow-raised transition;
   }
 
   /*
@@ -1094,12 +1098,12 @@
    * but never moves on press. The grow enlarges the grab target.
    */
   &:hover::-webkit-slider-thumb {
-    @apply bg-primary-hover shadow-hover;
+    @apply bg-primary-hover shadow-raised-hover;
     transform: scale(1.33);
   }
 
   &:hover::-moz-range-thumb {
-    @apply bg-primary-hover shadow-hover;
+    @apply bg-primary-hover shadow-raised-hover;
     transform: scale(1.33);
   }
 

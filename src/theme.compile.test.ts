@@ -146,7 +146,7 @@ describe('shared color tokens on tailwindcss 4', () => {
 // (https://github.com/tailwindlabs/tailwindcss/discussions/19055).
 describe('shadow roles on tailwindcss 4', () => {
   const ROLES = {
-    shadow: ['control', 'popover', 'dialog', 'hover'],
+    shadow: ['raised', 'popover', 'dialog', 'raised-hover'],
     'inset-shadow': ['recessed', 'recessed-press'],
   };
   const ROLE_UTILITIES = Object.entries(ROLES).flatMap(([kind, roles]) =>
@@ -179,7 +179,7 @@ describe('shadow roles on tailwindcss 4', () => {
   });
 
   it('keeps the shared box-shadow stack', async () => {
-    const css = await build(['shadow-hover']);
+    const css = await build(['shadow-raised-hover']);
 
     expect(css).toContain(
       'box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);',
@@ -192,7 +192,7 @@ describe('shadow roles on tailwindcss 4', () => {
     expect(css).toContain(
       '--tw-inset-shadow: var(--pp-inset-shadow-recessed-press);',
     );
-    expect(css).toContain('--tw-shadow: var(--pp-shadow-hover);');
+    expect(css).toContain('--tw-shadow: var(--pp-shadow-raised-hover);');
   });
 
   describe('Given the theme blocks', () => {
@@ -203,7 +203,7 @@ describe('shadow roles on tailwindcss 4', () => {
       return themeCss.slice(start, themeCss.indexOf('\n}', start));
     };
     const hover = (css: string) =>
-      /--pp-shadow-hover:\s*([^;]+);/.exec(css)?.[1];
+      /--pp-shadow-raised-hover:\s*([^;]+);/.exec(css)?.[1];
 
     it('declares a different hover shadow for dark mode', () => {
       expect(hover(block('.dark {'))).toBeDefined();

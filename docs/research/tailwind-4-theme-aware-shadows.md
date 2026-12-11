@@ -6,7 +6,7 @@ numbers refer to the upstream TypeScript.
 
 ## Question
 
-`src/theme.css` registers `--shadow-{control,popover,dialog,hover}` and
+`src/theme.css` registers `--shadow-{raised,popover,dialog,raised-hover}` and
 `--inset-shadow-recessed[-press]` in `@theme`, then redeclares darker values for them in the
 three ADR-0001 theme blocks (`src/theme.css:585-594`, `:712-719`, `:837-844`). Dark mode
 still renders the light shadows. Why? Which fix works with the three-block dark mode,
@@ -20,10 +20,10 @@ utility. Maintainers chose this on purpose so that `shadow-<color>` keeps workin
 result, a per-theme redeclaration of `--shadow-*` has nothing to override. It is dead CSS.
 
 The fix that matches this repo is the one the color tokens already use: register
-`--shadow-hover: var(--pp-shadow-hover)` in `@theme` and declare `--pp-shadow-*` in each
-theme block. The utility then compiles to `--tw-shadow: var(--pp-shadow-hover)`. This
+`--shadow-raised-hover: var(--pp-shadow-raised-hover)` in `@theme` and declare `--pp-shadow-*` in each
+theme block. The utility then compiles to `--tw-shadow: var(--pp-shadow-raised-hover)`. This
 resolves per theme at any depth, keeps the shared `box-shadow` stack, and carries through
-`@apply`. The cost: `shadow-hover/50` and `shadow-<color>` stop affecting these role
+`@apply`. The cost: `shadow-raised-hover/50` and `shadow-<color>` stop affecting these role
 utilities. ADR-0002 already rules out opacity modifiers in components.
 
 ## Findings
@@ -48,7 +48,7 @@ emitted into`@layer theme`(see the compiled`:root, :host` block under evidence (
   other function, including `var()`, counts as "unknown". A shadow with fewer than two
   literal lengths is returned unchanged
   ([replace-shadow-colors.ts:8-24, 70-110](https://github.com/tailwindlabs/tailwindcss/blob/v4.3.5/packages/tailwindcss/src/utils/replace-shadow-colors.ts#L8-L110)).
-  So a bare `var(--pp-shadow-hover)` passes through untouched.
+  So a bare `var(--pp-shadow-raised-hover)` passes through untouched.
 - **This is intentional.** The 4.0.0-alpha.13 changelog says: "Always inline values for
   `shadow-*` utilities to ensure shadow colors work correctly" (`CHANGELOG.md:1563`,
   [#13449](https://github.com/tailwindlabs/tailwindcss/pull/13449)). The PR explains that
@@ -74,21 +74,21 @@ emitted into`@layer theme`(see the compiled`:root, :host` block under evidence (
 ### 2. Candidate fixes and how each compiles
 
 Every candidate was compiled with `@tailwindcss/node` `compile()` 4.3.5 and built with
-`shadow-hover`, `shadow-hover/50`, `shadow-black`, `inset-shadow-recessed`, `ring-2` and an
-`@apply shadow-hover` utility. Repeated `box-shadow: var(--tw-inset-shadow), …` lines are
+`shadow-raised-hover`, `shadow-raised-hover/50`, `shadow-black`, `inset-shadow-recessed`, `ring-2` and an
+`@apply shadow-raised-hover` utility. Repeated `box-shadow: var(--tw-inset-shadow), …` lines are
 elided as `box-shadow: …stack;`.
 
 **Baseline (current `theme.css`):** the light value is baked in. Under `dark:`, the
 utility emits the same light value.
 
 ```css
-.shadow-hover {
+.shadow-raised-hover {
   --tw-shadow:
     0 2px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.12)),
     0 1px 3px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.08));
   box-shadow: …stack;
 }
-.shadow-hover\/50 {
+.shadow-raised-hover\/50 {
   --tw-shadow-alpha: 50%;
   --tw-shadow:
     0 2px 6px -1px
@@ -107,19 +107,19 @@ utility emits the same light value.
 }
 ```
 
-**(a) `@theme { --shadow-hover: var(--pp-shadow-hover); }` with `--pp-shadow-hover` per
+**(a) `@theme { --shadow-raised-hover: var(--pp-shadow-raised-hover); }` with `--pp-shadow-raised-hover` per
 theme block:** this is the alias workaround from #19055.
 
 ```css
-.shadow-hover          { --tw-shadow: var(--pp-shadow-hover); box-shadow: …stack; }
-.shadow-hover\/50      { --tw-shadow-alpha: 50%; --tw-shadow: var(--pp-shadow-hover); box-shadow: …stack; }  /* alpha ignored */
+.shadow-raised-hover          { --tw-shadow: var(--pp-shadow-raised-hover); box-shadow: …stack; }
+.shadow-raised-hover\/50      { --tw-shadow-alpha: 50%; --tw-shadow: var(--pp-shadow-raised-hover); box-shadow: …stack; }  /* alpha ignored */
 .inset-shadow-recessed { --tw-inset-shadow: var(--pp-inset-shadow-recessed); box-shadow: …stack; }
 /* the real theme.css, with the override appended: */
 .checkbox-input { … --tw-inset-shadow: var(--pp-inset-shadow-recessed); box-shadow: …stack; … }
-.range-input { &::-webkit-slider-thumb { --tw-shadow: var(--pp-shadow-control); … } &:hover::-webkit-slider-thumb { --tw-shadow: var(--pp-shadow-hover); … } }
+.range-input { &::-webkit-slider-thumb { --tw-shadow: var(--pp-shadow-raised); … } &:hover::-webkit-slider-thumb { --tw-shadow: var(--pp-shadow-raised-hover); … } }
 ```
 
-Here `var(--pp-shadow-hover)` sits on the element itself and inherits from the nearest
+Here `var(--pp-shadow-raised-hover)` sits on the element itself and inherits from the nearest
 `:root`/`.light`/`.dark` ancestor, so the override is per theme at any depth.
 `shadow-black` still emits `--tw-shadow-color`, but nothing reads it anymore. Putting
 `var(--tw-shadow-color, …)` inside the `--pp-*` value does not help: it would be
@@ -132,18 +132,18 @@ only changes `Theme#resolve`, and shadows use `Theme#get`. The docs' reason for 
 shadows without it.
 
 **(c) Geometry in `@theme`, only the color per theme:**
-`--shadow-hover: 0 2px 6px -1px var(--pp-shadow-color), 0 1px 3px -1px var(--pp-shadow-color)`.
+`--shadow-raised-hover: 0 2px 6px -1px var(--pp-shadow-color), 0 1px 3px -1px var(--pp-shadow-color)`.
 In this value, `var()` is the single unknown next to literal lengths, so it is taken as
 the color and wrapped (replace-shadow-colors.ts:118-129).
 
 ```css
-.shadow-hover {
+.shadow-raised-hover {
   --tw-shadow:
     0 2px 6px -1px var(--tw-shadow-color, var(--pp-shadow-color)),
     0 1px 3px -1px var(--tw-shadow-color, var(--pp-shadow-color));
   box-shadow: …stack;
 }
-.shadow-hover\/50 {
+.shadow-raised-hover\/50 {
   --tw-shadow-alpha: 50%;
   --tw-shadow:
     0 2px 6px -1px var(--tw-shadow-color, var(--pp-shadow-color)), …; /* no-alpha fallback */
@@ -160,7 +160,7 @@ A variant, (c′), uses `light-dark()` as the color, with no extra token
 ([suggested in #19055](https://github.com/tailwindlabs/tailwindcss/discussions/19055)):
 
 ```css
-.shadow-hover {
+.shadow-raised-hover {
   --tw-shadow: 0 2px 6px -1px
     var(--tw-shadow-color, light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.6)));
   box-shadow: …stack;
@@ -177,34 +177,34 @@ Tailwind 4's own floor is Chrome 111 and Safari 16.4
 ([tailwindcss.com/docs/compatibility](https://tailwindcss.com/docs/compatibility)).
 
 Both (c) and (c′) fix the geometry across themes. The repo's dark values change the
-geometry too: `--shadow-control` has one layer in dark mode and two in light, and
-`--shadow-hover` goes from `0 2px 6px -1px` to `0 2px 4px 0`. Neither variant can express
+geometry too: `--shadow-raised` has one layer in dark mode and two in light, and
+`--shadow-raised-hover` goes from `0 2px 6px -1px` to `0 2px 4px 0`. Neither variant can express
 that.
 
-**(d) Custom `@utility shadow-hover { --tw-shadow: var(--pp-shadow-hover); box-shadow: …stack; }`:**
+**(d) Custom `@utility shadow-raised-hover { --tw-shadow: var(--pp-shadow-raised-hover); box-shadow: …stack; }`:**
 
 - If the `@theme` key still exists, Tailwind emits both utilities into one rule, and the
   built-in declaration comes last and wins:
   ```css
-  .shadow-hover {
-    --tw-shadow: var(--pp-shadow-hover);
+  .shadow-raised-hover {
+    --tw-shadow: var(--pp-shadow-raised-hover);
     --tw-shadow: 0 2px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.12)), …;
     box-shadow: …stack;
   }
   ```
-- With the key removed and only `shadow-hover` in use, no `@property --tw-*` registrations
+- With the key removed and only `shadow-raised-hover` in use, no `@property --tw-*` registrations
   are emitted at all. Compare (a) alone, which emits all 14. Without them,
   `var(--tw-inset-shadow)` has no value, and the whole `box-shadow` is invalid at
   computed-value time
   ([CSS Variables 1 §3.1](https://www.w3.org/TR/css-variables-1/#invalid-at-computed-value-time)).
-- `shadow-hover/50` generates nothing.
+- `shadow-raised-hover/50` generates nothing.
 
 **(e) `dark:` at call sites:** this needs a second theme key per role
-(`--shadow-hover-dark`).
+(`--shadow-raised-hover-dark`).
 
 ```css
-@media (prefers-color-scheme: dark) { .dark\:shadow-hover-dark:not(.light, .light *) { --tw-shadow: 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.6)); … } }
-.dark\:shadow-hover-dark:is(.dark, .dark *) { --tw-shadow: 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.6)); … }
+@media (prefers-color-scheme: dark) { .dark\:shadow-raised-hover-dark:not(.light, .light *) { --tw-shadow: 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.6)); … } }
+.dark\:shadow-raised-hover-dark:is(.dark, .dark *) { --tw-shadow: 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.6)); … }
 ```
 
 The class branch matches a `.light` element nested inside `.dark`, because `.dark *` sees
@@ -222,7 +222,7 @@ this.
 
 ### 3. Trade-offs
 
-| Option                | Theme-aware at any depth (ADR-0001) | Dark geometry differs | `shadow-hover/50`                   | `shadow-<color>` | Shared box-shadow stack (`ring`, `inset-*`)          | `@apply` in theme.css          | Fits ADR-0002/0006                                               |
+| Option                | Theme-aware at any depth (ADR-0001) | Dark geometry differs | `shadow-raised-hover/50`            | `shadow-<color>` | Shared box-shadow stack (`ring`, `inset-*`)          | `@apply` in theme.css          | Fits ADR-0002/0006                                               |
 | --------------------- | ----------------------------------- | --------------------- | ----------------------------------- | ---------------- | ---------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------- |
 | Baseline              | No                                  | —                     | Yes                                 | Yes              | Yes                                                  | Yes, but light only            | Dead overrides                                                   |
 | (a) `var(--pp-*)`     | Yes                                 | Yes                   | Compiles, alpha ignored             | Ignored          | Yes                                                  | Yes, follows theme             | Yes, same as colors                                              |
@@ -239,7 +239,7 @@ ADR-0002's naming pattern, which already lists `shadow` and `inset-shadow` among
 `--pp-{…}-{role}` shared tokens.
 
 - In `@theme`, keep each role registered for its one utility kind:
-  `--shadow-control: var(--pp-shadow-control);` through
+  `--shadow-raised: var(--pp-shadow-raised);` through
   `--inset-shadow-recessed-press: var(--pp-inset-shadow-recessed-press);`.
 - In all three theme blocks, replace the dead `--shadow-*` and `--inset-shadow-*`
   declarations with `--pp-shadow-*` and `--pp-inset-shadow-*`, keeping today's values.
@@ -253,8 +253,8 @@ Tests to add to `src/theme.compile.test.ts`. These replace the current "declares
 roles with darker, tighter values" test, which passes against the bug because it only
 checks that the blocks exist.
 
-1. Each role utility reads its shared token. `build(['shadow-control', 'shadow-popover', 'shadow-dialog', 'shadow-hover', 'inset-shadow-recessed', 'inset-shadow-recessed-press'])`
-   contains `--tw-shadow: var(--pp-shadow-hover);` and
+1. Each role utility reads its shared token. `build(['shadow-raised', 'shadow-popover', 'shadow-dialog', 'shadow-raised-hover', 'inset-shadow-recessed', 'inset-shadow-recessed-press'])`
+   contains `--tw-shadow: var(--pp-shadow-raised-hover);` and
    `--tw-inset-shadow: var(--pp-inset-shadow-recessed);`, and so on for each role.
 2. No role utility bakes in a color: the output does not match
    `/--tw-(inset-)?shadow: [^;]*rgb\(/`. This pins the exact regression.
@@ -262,9 +262,9 @@ checks that the blocks exist.
    `box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);`.
 4. `@apply` paths follow the theme. `build(['checkbox-input', 'range-input'])` contains
    `--tw-inset-shadow: var(--pp-inset-shadow-recessed-press);` and
-   `--tw-shadow: var(--pp-shadow-hover);`.
+   `--tw-shadow: var(--pp-shadow-raised-hover);`.
 5. Dark values are declared and differ: extract the `.dark {…}` and `:root, .light {…}`
-   blocks and assert their `--pp-shadow-hover:` values differ.
+   blocks and assert their `--pp-shadow-raised-hover:` values differ.
 6. No dead overrides: the `.dark {…}` block contains no `--shadow-` or `--inset-shadow-`
    declarations.
 

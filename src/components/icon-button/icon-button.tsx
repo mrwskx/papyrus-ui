@@ -75,7 +75,7 @@ const baseStyles = [
   'border border-solid',
   'enabled:cursor-pointer',
   'transition active:duration-0',
-  'hover:shadow-hover active:shadow-none',
+  'hover:shadow-raised-hover active:shadow-none',
   'focus:outline-none',
 ];
 
@@ -85,7 +85,7 @@ const variantStyles = {
     'border-transparent',
     'text-on-emphasis',
     'bg-primary-strong',
-    'shadow-control',
+    'shadow-raised',
     'hover:bg-primary-strong-hover',
     'active:bg-primary-strong-press',
     'disabled:bg-disabled disabled:text-disabled',
@@ -95,8 +95,8 @@ const variantStyles = {
     'border-primary-muted',
     'text-primary',
     'bg-transparent',
-    'hover:bg-secondary-hover',
-    'active:bg-secondary-press',
+    'hover:bg-outline-hover',
+    'active:bg-outline-press',
     'disabled:opacity-disabled disabled:border-control disabled:bg-transparent disabled:text-muted',
     'focus-visible:ring focus-visible:ring-focus',
   ],
@@ -120,8 +120,8 @@ const variantStyles = {
   ghost: [
     'border-transparent',
     'text-on-emphasis',
-    'hover:bg-on-emphasis-hover',
-    'active:bg-on-emphasis-press',
+    'hover:bg-layer-on-emphasis-hover',
+    'active:bg-layer-on-emphasis-press',
     'disabled:opacity-disabled disabled:bg-transparent',
     'focus-visible:ring focus-visible:ring-current',
   ],
@@ -132,7 +132,7 @@ const avatarStyles = 'relative bg-surface border-default';
 // The avatar covers the button's own fill, so the layer states go on an
 // overlay above it.
 const avatarInteractiveStyles = [
-  'hover:shadow-hover active:shadow-none',
+  'hover:shadow-raised-hover active:shadow-none',
   'after:absolute after:inset-0 after:rounded-pill after:transition active:after:duration-0',
   'hover:after:bg-layer-hover active:after:bg-layer-press',
 ];

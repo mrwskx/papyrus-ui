@@ -12,7 +12,7 @@ values after them can be tuned without a new ADR as long as every rule still hol
    hover, rely on.
 2. **Every control is raised, recessed or fill-less**, by what it is, not how it looks
    today:
-   - A **raised control** sits above the surface and is pushed. Hover adds `shadow-hover`;
+   - A **raised control** sits above the surface and is pushed. Hover adds `shadow-raised-hover`;
      press drops all shadows. Nothing moves: one that rests on a shadow reads as
      pressed when that shadow goes.
    - A **recessed control** is set into the surface and filled in. It rests on
@@ -46,7 +46,7 @@ values after them can be tuned without a new ADR as long as every rule still hol
 - Two-step mixes use 30%.
 - Release eases over 150ms.
 - The first families are strong, the primary mix, muted, control, sunken, layer,
-  on-emphasis, secondary and primary text.
+  layer-on-emphasis, outline and primary text.
 
 ## Applying this to a new component
 

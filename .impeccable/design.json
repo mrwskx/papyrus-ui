@@ -589,13 +589,13 @@
     },
     "shadows": [
       {
-        "name": "shadow-control",
+        "name": "shadow-raised",
         "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
         "dark": "0 1px 2px 0 rgb(0 0 0 / 0.5)",
         "purpose": "Resting shadow of a raised control with a solid fill."
       },
       {
-        "name": "shadow-hover",
+        "name": "shadow-raised-hover",
         "value": "0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)",
         "dark": "0 2px 4px 0 rgb(0 0 0 / 0.6)",
         "purpose": "Added to any raised control under the pointer; dropped on press."
@@ -663,7 +663,7 @@
       "refersTo": "button-primary",
       "description": "Main action. Raised: lifts on hover, sinks and drops its shadow on press.",
       "html": "<button class=\"ds-btn-primary\">Save changes</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--pp-bg-primary-strong, #21599c); color: var(--pp-fg-on-emphasis, #fff); box-shadow: var(--pp-shadow-control, 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)); } .ds-btn-primary:hover { background: var(--pp-bg-primary-strong-hover, #326eb7); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-primary:active { background: var(--pp-bg-primary-strong-press, #144680); box-shadow: none; transition-duration: 0ms; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--pp-bg-primary-strong, #21599c); color: var(--pp-fg-on-emphasis, #fff); box-shadow: var(--pp-shadow-raised, 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)); } .ds-btn-primary:hover { background: var(--pp-bg-primary-strong-hover, #326eb7); box-shadow: var(--pp-shadow-raised-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-primary:active { background: var(--pp-bg-primary-strong-press, #144680); box-shadow: none; transition-duration: 0ms; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
     },
     {
       "name": "Secondary Button",
@@ -671,7 +671,7 @@
       "refersTo": "button-secondary",
       "description": "Alternative action. Outlined in muted cobalt with cobalt text.",
       "html": "<button class=\"ds-btn-secondary\">Preview</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: transparent; border-color: var(--pp-border-primary-muted, #96c1f8); color: var(--pp-fg-primary, #326eb7); } .ds-btn-secondary:hover { background: var(--pp-bg-secondary-hover, rgb(255 255 255 / 0.7)); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-secondary:active { background: var(--pp-bg-secondary-press, #eff6ff); box-shadow: none; transition-duration: 0ms; } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: transparent; border-color: var(--pp-border-primary-muted, #96c1f8); color: var(--pp-fg-primary, #326eb7); } .ds-btn-secondary:hover { background: var(--pp-bg-outline-hover, rgb(255 255 255 / 0.7)); box-shadow: var(--pp-shadow-raised-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-secondary:active { background: var(--pp-bg-outline-press, #eff6ff); box-shadow: none; transition-duration: 0ms; } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
     },
     {
       "name": "Tertiary Button",
@@ -679,7 +679,7 @@
       "refersTo": "button-tertiary",
       "description": "Neutral action on a slate control fill.",
       "html": "<button class=\"ds-btn-tertiary\">Cancel</button>",
-      "css": ".ds-btn-tertiary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--pp-bg-control, #eef2f6); border-color: var(--pp-border-neutral-muted, #b6bbc2); color: var(--pp-fg-default, #131920); } .ds-btn-tertiary:hover { background: var(--pp-bg-control-hover, #fff); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-tertiary:active { background: var(--pp-bg-control-press, #e0e4e9); box-shadow: none; transition-duration: 0ms; } .ds-btn-tertiary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
+      "css": ".ds-btn-tertiary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 6rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 0.375rem; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.024em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--pp-bg-control, #eef2f6); border-color: var(--pp-border-neutral-muted, #b6bbc2); color: var(--pp-fg-default, #131920); } .ds-btn-tertiary:hover { background: var(--pp-bg-control-hover, #fff); box-shadow: var(--pp-shadow-raised-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-btn-tertiary:active { background: var(--pp-bg-control-press, #e0e4e9); box-shadow: none; transition-duration: 0ms; } .ds-btn-tertiary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); }"
     },
     {
       "name": "Text Input",
@@ -703,7 +703,7 @@
       "refersTo": "menu-item",
       "description": "Sidebar row: fill-less at rest, a translucent layer on hover, cobalt pill indicator when selected.",
       "html": "<nav class=\"ds-menu\"><a class=\"ds-menu-item\" href=\"#\">Overview</a><a class=\"ds-menu-item ds-menu-item-selected\" href=\"#\" aria-current=\"page\">Components</a><a class=\"ds-menu-item\" href=\"#\">Tokens</a></nav>",
-      "css": ".ds-menu { display: flex; flex-direction: column; gap: 0.25rem; width: 14rem; padding-left: 0.5rem; } .ds-menu-item { position: relative; display: flex; align-items: center; padding: 0.375rem 0.75rem; border-radius: 0.375rem; color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.012em; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-menu-item:hover { background: var(--pp-bg-layer-hover, rgb(255 255 255 / 0.3)); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-menu-item:active { background: var(--pp-bg-layer-press, rgb(0 0 0 / 0.05)); box-shadow: none; transition-duration: 0ms; } .ds-menu-item:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); } .ds-menu-item-selected::before { content: ''; position: absolute; top: 0.25rem; bottom: 0.25rem; left: -0.5rem; width: 0.25rem; border-radius: 9999px; background: var(--pp-bg-primary, #326eb7); }"
+      "css": ".ds-menu { display: flex; flex-direction: column; gap: 0.25rem; width: 14rem; padding-left: 0.5rem; } .ds-menu-item { position: relative; display: flex; align-items: center; padding: 0.375rem 0.75rem; border-radius: 0.375rem; color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.012em; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-menu-item:hover { background: var(--pp-bg-layer-hover, rgb(255 255 255 / 0.3)); box-shadow: var(--pp-shadow-raised-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); } .ds-menu-item:active { background: var(--pp-bg-layer-press, rgb(0 0 0 / 0.05)); box-shadow: none; transition-duration: 0ms; } .ds-menu-item:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--pp-ring-focus, rgb(50 110 183 / 0.8)); } .ds-menu-item-selected::before { content: ''; position: absolute; top: 0.25rem; bottom: 0.25rem; left: -0.5rem; width: 0.25rem; border-radius: 9999px; background: var(--pp-bg-primary, #326eb7); }"
     },
     {
       "name": "Checkbox",
@@ -719,7 +719,7 @@
       "refersTo": "listbox",
       "description": "Floating surface for options and menus: 12px corners, popover shadow.",
       "html": "<div class=\"ds-listbox\" role=\"listbox\"><div class=\"ds-option\" role=\"option\">Light</div><div class=\"ds-option ds-option-active\" role=\"option\" aria-selected=\"true\">Dark</div><div class=\"ds-option\" role=\"option\">System</div></div>",
-      "css": ".ds-listbox { display: flex; flex-direction: column; gap: 0.25rem; width: 12rem; padding: 0.375rem; background: var(--pp-bg-surface, #fff); border: 1px solid var(--pp-border-default, #e0e4e9); border-radius: 0.75rem; box-shadow: var(--pp-shadow-popover, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)); color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; } .ds-option { padding: 0.375rem 0.75rem; border-radius: 0.375rem; font-size: 1rem; font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-option:hover, .ds-option-active { background: var(--pp-bg-layer-hover, rgb(255 255 255 / 0.3)); box-shadow: var(--pp-shadow-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); }"
+      "css": ".ds-listbox { display: flex; flex-direction: column; gap: 0.25rem; width: 12rem; padding: 0.375rem; background: var(--pp-bg-surface, #fff); border: 1px solid var(--pp-border-default, #e0e4e9); border-radius: 0.75rem; box-shadow: var(--pp-shadow-popover, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)); color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; } .ds-option { padding: 0.375rem 0.75rem; border-radius: 0.375rem; font-size: 1rem; font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-option:hover, .ds-option-active { background: var(--pp-bg-layer-hover, rgb(255 255 255 / 0.3)); box-shadow: var(--pp-shadow-raised-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); }"
     }
   ],
   "narrative": {
@@ -766,7 +766,7 @@
     ],
     "dos": [
       "**Do** classify every new control as raised, recessed or fill-less, and take the existing state family whose resting style it shares.",
-      "**Do** read shared tokens (`bg-primary-strong`, `border-control`, `shadow-hover`) for every color, radius and shadow.",
+      "**Do** read shared tokens (`bg-primary-strong`, `border-control`, `shadow-raised-hover`) for every color, radius and shadow.",
       "**Do** check every new state in both themes against 4.5:1 for text and 3:1 for edges, marks and the focus ring.",
       "**Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.",
       "**Do** let press apply instantly (`active:duration-0`) and ease the release."

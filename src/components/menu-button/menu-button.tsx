@@ -61,24 +61,24 @@ const linkCollapsedClasses =
 // family (ADR-0007); hover and press step from it.
 const linkFamilyClasses = {
   layer: {
-    rest: 'hover:bg-layer-hover hover:shadow-hover active:bg-layer-press active:shadow-none',
+    rest: 'hover:bg-layer-hover hover:shadow-raised-hover active:bg-layer-press active:shadow-none',
     hover:
-      'bg-layer-hover shadow-hover active:bg-layer-press active:shadow-none',
+      'bg-layer-hover shadow-raised-hover active:bg-layer-press active:shadow-none',
   },
   muted: {
-    rest: 'bg-primary-muted hover:bg-primary-muted-hover hover:shadow-hover active:bg-primary-muted-press active:shadow-none',
+    rest: 'bg-primary-muted hover:bg-primary-muted-hover hover:shadow-raised-hover active:bg-primary-muted-press active:shadow-none',
     hover:
-      'bg-primary-muted-hover shadow-hover active:bg-primary-muted-press active:shadow-none',
+      'bg-primary-muted-hover shadow-raised-hover active:bg-primary-muted-press active:shadow-none',
   },
   onEmphasis: {
-    rest: 'hover:bg-on-emphasis-hover hover:shadow-hover active:bg-on-emphasis-press active:shadow-none',
+    rest: 'hover:bg-layer-on-emphasis-hover hover:shadow-raised-hover active:bg-layer-on-emphasis-press active:shadow-none',
     hover:
-      'bg-on-emphasis-hover shadow-hover active:bg-on-emphasis-press active:shadow-none',
+      'bg-layer-on-emphasis-hover shadow-raised-hover active:bg-layer-on-emphasis-press active:shadow-none',
   },
   strong: {
-    rest: 'bg-primary-strong shadow-control hover:bg-primary-strong-hover hover:shadow-hover active:bg-primary-strong-press active:shadow-none',
+    rest: 'bg-primary-strong shadow-raised hover:bg-primary-strong-hover hover:shadow-raised-hover active:bg-primary-strong-press active:shadow-none',
     hover:
-      'bg-primary-strong-hover shadow-hover active:bg-primary-strong-press active:shadow-none',
+      'bg-primary-strong-hover shadow-raised-hover active:bg-primary-strong-press active:shadow-none',
   },
 };
 

@@ -285,14 +285,14 @@ Layout is mobile-first on Tailwind's default breakpoints. Dialogs fill the scree
 
 ## Elevation & Depth
 
-Depth is structural. A shadow says what a control is and what state it is in; it is never atmosphere. Raised controls rest on a small drop shadow, gain `shadow-hover` on hover and lose every shadow on press. Recessed controls rest on an inset shadow that deepens on press, and never cast a drop shadow. Nothing translates or scales: only fill and shadow change. Floating containers use the popover and dialog roles only.
+Depth is structural. A shadow says what a control is and what state it is in; it is never atmosphere. Raised controls rest on a small drop shadow, gain `shadow-raised-hover` on hover and lose every shadow on press. Recessed controls rest on an inset shadow that deepens on press, and never cast a drop shadow. Nothing translates or scales: only fill and shadow change. Floating containers use the popover and dialog roles only.
 
 In dark mode, depth comes from a lighter surface plus a border rather than a cast shadow, so the same roles resolve darker and tighter.
 
 ### Shadow Vocabulary
 
-- **Control** (`shadow-control`): the resting shadow of a raised control with a solid fill.
-- **Hover** (`shadow-hover`): added to any raised control under the pointer.
+- **Raised** (`shadow-raised`): the resting shadow of a raised control with a solid fill.
+- **Raised hover** (`shadow-raised-hover`): added to any raised control under the pointer.
 - **Popover** (`shadow-popover`): listboxes, menus, popovers and snackbars.
 - **Dialog** (`shadow-dialog`): dialogs.
 - **Recessed** (`inset-shadow-recessed`): the resting well of inputs, checkboxes, radios and slider tracks.
@@ -319,7 +319,7 @@ Borders are 1px. A control's edge uses `border-control` to meet 3:1; containers 
 Crisp, solid and predictable. A raised control in every variant.
 
 - **Shape:** gently rounded (6px), or a pill with `rounded`.
-- **Primary:** cobalt strong fill with white label text, resting on `shadow-control`. Hover lifts to cobalt and adds `shadow-hover`; press sinks to cobalt deep and drops the shadow.
+- **Primary:** cobalt strong fill with white label text, resting on `shadow-raised`. Hover lifts to cobalt and adds `shadow-raised-hover`; press sinks to cobalt deep and drops the shadow.
 - **Status variants (info, success, warning, danger):** the same structure on each status hue's strong fill.
 - **Secondary:** transparent with a muted cobalt border and cobalt text, gaining a pale wash on hover.
 - **Tertiary:** slate control fill with a neutral border and default text.
@@ -346,7 +346,7 @@ Recessed 1rem wells (4px corners or a full circle) that fill solid cobalt when c
 
 ### Navigation (Menu and Menu Bar)
 
-- **Items:** fill-less rows with a 6px radius and bold body text; a translucent layer lifts them on hover, with `shadow-hover`.
+- **Items:** fill-less rows with a 6px radius and bold body text; a translucent layer lifts them on hover, with `shadow-raised-hover`.
 - **Selected:** a 4px cobalt pill indicator (brick on a danger item) sits on the leading edge in a vertical sidebar menu and under the item in a horizontal menu bar.
 - **Variants:** primary keeps a selected row fill-less, with only the indicator; secondary gives it a muted cobalt tint with deep cobalt text; ghost, for emphasis fills, gives it the strong cobalt fill.
 - **Keyboard:** the row the keyboard has reached looks like hover.
@@ -369,7 +369,7 @@ Fill-less. Cobalt text that steps darker on press and underlines on hover in lig
 ### Do:
 
 - **Do** classify every new control as raised, recessed or fill-less, and take the existing state family whose resting style it shares.
-- **Do** read shared tokens (`bg-primary-strong`, `border-control`, `shadow-hover`) for every color, radius and shadow.
+- **Do** read shared tokens (`bg-primary-strong`, `border-control`, `shadow-raised-hover`) for every color, radius and shadow.
 - **Do** check every new state in both themes against 4.5:1 for text and 3:1 for edges, marks and the focus ring.
 - **Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.
 - **Do** let press apply instantly (`active:duration-0`) and ease the release.

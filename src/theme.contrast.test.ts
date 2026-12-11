@@ -277,9 +277,9 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
     })),
     ...['hover', 'press'].flatMap(state =>
       SURFACES.map(under => ({
-        label: `primary text on secondary ${state} over ${under}`,
+        label: `primary text on outline ${state} over ${under}`,
         fg: resolveToken('--pp-fg-primary'),
-        bg: resolveOver(`--pp-bg-secondary-${state}`, `--pp-bg-${under}`),
+        bg: resolveOver(`--pp-bg-outline-${state}`, `--pp-bg-${under}`),
         minRatio: 4.5,
       })),
     ),
@@ -298,7 +298,10 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       {
         label: `Tag remove icon on ${state} on-emphasis over primary fill`,
         fg: resolveToken('--pp-fg-on-emphasis'),
-        bg: resolveLayerOver(`--pp-bg-on-emphasis-${state}`, '--pp-bg-primary'),
+        bg: resolveLayerOver(
+          `--pp-bg-layer-on-emphasis-${state}`,
+          '--pp-bg-primary',
+        ),
         minRatio: 3,
       },
       {
@@ -380,7 +383,7 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
         label: `on-emphasis text on ${state} layer over ${role} strong fill`,
         fg: resolveToken('--pp-fg-on-emphasis'),
         bg: resolveLayerOver(
-          `--pp-bg-on-emphasis-${state}`,
+          `--pp-bg-layer-on-emphasis-${state}`,
           `--pp-bg-${role}-strong`,
         ),
         minRatio: 4.5,
@@ -393,7 +396,10 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       bg:
         state === 'rest'
           ? resolveToken('--pp-cobalt-800')
-          : resolveLayerOver(`--pp-bg-on-emphasis-${state}`, '--pp-cobalt-800'),
+          : resolveLayerOver(
+              `--pp-bg-layer-on-emphasis-${state}`,
+              '--pp-cobalt-800',
+            ),
       minRatio: 4.5,
     })),
     ...['--pp-border-primary', '--pp-border-danger'].map(token => ({
