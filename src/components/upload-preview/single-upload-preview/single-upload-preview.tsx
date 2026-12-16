@@ -24,7 +24,6 @@ const rootBaseClasses = [
   'flex flex-col items-center justify-center',
   'border',
   'bg-sunken',
-  'leading-none',
   'transition-all',
   'overflow-hidden',
   'focus:outline-none',
@@ -210,7 +209,7 @@ export const SingleUploadPreview = forwardRef<
           >
             {loading ? (
               <>
-                <Loader className="text-lg" />
+                <Loader className="size-4.5" />
                 <Caption className="mt-1 text-center truncate">
                   {loadingText}
                 </Caption>
@@ -219,10 +218,10 @@ export const SingleUploadPreview = forwardRef<
               <>
                 {isValidElement<IconBaseProps>(icon) ? (
                   cloneElement(icon, {
-                    className: 'text-lg',
+                    className: 'size-4.5',
                   })
                 ) : (
-                  <Icon className="text-lg">
+                  <Icon className="size-4.5">
                     <BiUpload />
                   </Icon>
                 )}

@@ -50,6 +50,27 @@ describe('Avatar', () => {
     });
   });
 
+  describe('Given a placeholder and no image or icon', () => {
+    describe('When the component is rendered', () => {
+      it('Then the avatar should be an image named by the full placeholder', () => {
+        const { getByRole } = render(<Avatar placeholder="Peter Griffin" />);
+        expect(getByRole('img', { name: 'Peter Griffin' })).toBeInTheDocument();
+      });
+    });
+
+    describe('When the component is rendered at the xs or sm size', () => {
+      it.each(['xs', 'sm'] as const)(
+        'Then the %s avatar should show only the first initial',
+        size => {
+          const { getByText } = render(
+            <Avatar placeholder="Peter Griffin" size={size} />,
+          );
+          expect(getByText('P')).toBeInTheDocument();
+        },
+      );
+    });
+  });
+
   describe('Given both an image (children) and a placeholder as props', () => {
     describe('When the component is rendered', () => {
       it('Then it should render the image element', () => {

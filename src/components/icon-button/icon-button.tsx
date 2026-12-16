@@ -63,10 +63,10 @@ const sizeMap: Record<IconButtonSize, string> = {
 };
 
 const iconSizeMap: Record<IconButtonSize, string> = {
-  xs: 'text-sm',
-  sm: 'text-base',
-  md: 'text-xl',
-  lg: 'text-2xl',
+  xs: 'size-3.5',
+  sm: 'size-4',
+  md: 'size-5',
+  lg: 'size-6',
 };
 
 // Base styles that are always applied

@@ -13,14 +13,25 @@ export interface CaptionProps extends Omit<
    * @default 'span'
    */
   as?: ElementType;
+
+  /**
+   * Applies bold styling to the caption.
+   *
+   * @default false
+   */
+  bold?: boolean;
 }
 
 export const Caption = forwardRef<HTMLElement, CaptionProps>(
-  ({ as: Element = 'p', className, children, ...props }, ref) => (
+  ({ as: Element = 'p', bold = false, className, children, ...props }, ref) => (
     <Element
       {...props}
       ref={ref}
-      className={cn('font-sans', 'text-caption', className)}
+      className={cn(
+        'font-sans',
+        bold ? 'text-caption-bold' : 'text-caption',
+        className,
+      )}
     >
       {children}
     </Element>

@@ -11,7 +11,7 @@ const meta: Meta<LoaderProps> = {
   component: Loader,
   args: {
     'aria-label': 'Loading',
-    className: 'text-3xl',
+    className: 'size-7.5',
     role: 'status',
   },
 };
@@ -25,7 +25,7 @@ export const Basic = Template.bind({});
 export function Sizes(args: LoaderProps) {
   return (
     <div className="flex items-center gap-4">
-      {['text-md', 'text-xl', 'text-3xl', 'text-5xl'].map(size => (
+      {['size-4', 'size-5', 'size-7.5', 'size-12'].map(size => (
         <Loader key={size} {...args} className={size} />
       ))}
     </div>
@@ -37,7 +37,7 @@ export function Colors(args: LoaderProps) {
     <div className="flex items-center gap-4">
       {['text-default', 'text-muted', 'text-primary', 'text-danger'].map(
         color => (
-          <Loader key={color} {...args} className={cn('text-3xl', color)} />
+          <Loader key={color} {...args} className={cn('size-7.5', color)} />
         ),
       )}
     </div>

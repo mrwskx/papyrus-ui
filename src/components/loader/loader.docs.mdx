@@ -5,7 +5,7 @@ import Loader, { Basic, Sizes, Colors, WithText } from './loader.stories';
 
 # Loader
 
-A spinning icon that shows that something is in progress. It is sized by the font size and colored by the text color around it, so it fits inline next to text or inside a button.
+A spinning icon that shows that something is in progress. It is `1em` by default and colored by the text color around it, so it fits inline next to text or inside a button.
 
 ## When to Use
 
@@ -19,7 +19,7 @@ Use a Loader for an action or process whose result is pending and whose layout i
 
 ### Sizes
 
-The Loader is `1em` wide, so a text size utility on `className` sets its size.
+The Loader is `1em` wide by default, so inline it matches the text around it. Set another size with a `size-*` utility on `className`, never a font size.
 
 <Canvas of={Sizes} />
 

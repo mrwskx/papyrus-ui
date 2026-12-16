@@ -215,7 +215,7 @@ export const SnackbarItem = forwardRef<
           >
             <div className="flex items-center space-x-4">
               {icon ?? (
-                <Icon className="text-2xl">
+                <Icon className="size-6">
                   <IconComponent />
                 </Icon>
               )}

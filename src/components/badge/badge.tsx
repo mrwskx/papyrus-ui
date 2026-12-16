@@ -147,7 +147,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
           (badgeContent !== 0 || showZero) && (
             <span
               className={cn(
-                'flex items-center justify-center min-w-5 h-5 rounded-pill text-on-emphasis whitespace-nowrap px-1 overflow-hidden font-sans text-xs font-medium',
+                'flex items-center justify-center min-w-5 h-5 rounded-pill text-on-emphasis whitespace-nowrap px-1 overflow-hidden font-sans text-caption-bold',
                 className?.includes('bg-') ? '' : 'bg-primary',
                 className,
               )}

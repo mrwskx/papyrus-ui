@@ -106,7 +106,7 @@ function linkTextClass(
   return collapsed ? 'text-muted' : 'text-default';
 }
 
-const iconDefaultClasses = 'text-lg';
+const iconDefaultClasses = 'size-4.5';
 
 const iconDefaultVariantClasses = {
   primary: 'text-subtle',
@@ -132,7 +132,7 @@ const iconDefaultDangerSelectedVariantClasses = {
   ghost: 'text-on-emphasis',
 };
 
-const iconCollapsedClasses = 'text-xl my-0.5';
+const iconCollapsedClasses = 'size-5 my-0.5';
 
 const iconCollapsedVariantClasses = {
   primary: 'text-subtle',
@@ -294,7 +294,7 @@ export const MenuButton = forwardRef<HTMLAnchorElement, MenuButtonProps>(
           )}
         </span>
 
-        {!collapsed && endIcon && <Icon className="text-lg">{endIcon}</Icon>}
+        {!collapsed && endIcon && <Icon className="size-4.5">{endIcon}</Icon>}
 
         {variant === 'primary' && !disabled && (
           <span

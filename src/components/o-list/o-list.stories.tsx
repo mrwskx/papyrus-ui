@@ -26,7 +26,7 @@ export function WithCustomNumbering(args: OListProps) {
   return (
     <div className="min-w-0 sm:min-w-96 space-y-4">
       <div>
-        <p className="text-sm font-semibold mb-2">Decimal (default)</p>
+        <p className="text-body-sm-primary-bold mb-2">Decimal (default)</p>
         <OList {...args} className="list-decimal">
           <li>Item 1</li>
           <li>Item 2</li>
@@ -34,7 +34,7 @@ export function WithCustomNumbering(args: OListProps) {
         </OList>
       </div>
       <div>
-        <p className="text-sm font-semibold mb-2">Lowercase Roman</p>
+        <p className="text-body-sm-primary-bold mb-2">Lowercase Roman</p>
         <OList {...args} className="list-[lower-roman]">
           <li>Item 1</li>
           <li>Item 2</li>
@@ -42,7 +42,7 @@ export function WithCustomNumbering(args: OListProps) {
         </OList>
       </div>
       <div>
-        <p className="text-sm font-semibold mb-2">Lowercase Alpha</p>
+        <p className="text-body-sm-primary-bold mb-2">Lowercase Alpha</p>
         <OList {...args} className="list-[lower-alpha]">
           <li>Item 1</li>
           <li>Item 2</li>
@@ -50,7 +50,7 @@ export function WithCustomNumbering(args: OListProps) {
         </OList>
       </div>
       <div>
-        <p className="text-sm font-semibold mb-2">No Numbers</p>
+        <p className="text-body-sm-primary-bold mb-2">No Numbers</p>
         <OList {...args} className="list-none">
           <li>Item 1</li>
           <li>Item 2</li>

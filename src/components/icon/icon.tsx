@@ -12,11 +12,20 @@ export interface IconProps extends Omit<
   children: ReactNode;
 }
 
+/**
+ * Renders at `1em`, so an inline icon follows its text role. A `size-*` class
+ * on `className` sizes the box, and the SVG fills it.
+ */
 export const Icon = forwardRef<HTMLElement, IconProps>(
   ({ className, children, ...props }, ref) => (
     <span
       ref={ref}
-      className={cn('inline-block leading-none align-[-0.125em]', className)}
+      // The default sits in `:where()`, zero specificity, so a caller's
+      // `size-*` wins whichever order Tailwind emits them in.
+      className={cn(
+        'inline-flex align-[-0.125em] [:where(&)]:size-(--pp-icon-size) [&>svg]:size-full',
+        className,
+      )}
       {...props}
     >
       {children}
