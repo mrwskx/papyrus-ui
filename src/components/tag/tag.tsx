@@ -75,13 +75,13 @@ const variantStyles = {
 const interactiveStyles = [
   'cursor-pointer',
   'transition active:duration-0',
-  'hover:shadow-hover active:shadow-none',
+  'hover:shadow-raised-hover active:shadow-none',
   'focus:outline-none',
 ];
 
 const interactiveVariantStyles = {
   primary: [
-    'bg-primary-strong shadow-control',
+    'bg-primary-strong shadow-raised',
     'hover:bg-primary-strong-hover',
     'active:bg-primary-strong-press',
     'focus-visible:ring focus-visible:ring-focus',
@@ -117,22 +117,22 @@ const interactiveVariantStyles = {
     'focus-visible:ring focus-visible:ring-focus',
   ],
   ghost: [
-    'hover:bg-on-emphasis-hover',
-    'active:bg-on-emphasis-press',
+    'hover:bg-layer-on-emphasis-hover',
+    'active:bg-layer-on-emphasis-press',
     'focus-visible:ring focus-visible:ring-current',
   ],
 };
 
 // The remove icon takes the state family of the fill it sits on (ADR-0007).
 const removeVariantStyles = {
-  primary: 'hover:bg-on-emphasis-hover active:bg-on-emphasis-press',
+  primary: 'hover:bg-layer-on-emphasis-hover active:bg-layer-on-emphasis-press',
   secondary: 'hover:bg-primary-muted-hover active:bg-primary-muted-press',
   tertiary: 'hover:bg-layer-hover active:bg-layer-press',
   info: 'hover:bg-info-muted-hover active:bg-info-muted-press',
   success: 'hover:bg-success-muted-hover active:bg-success-muted-press',
   warning: 'hover:bg-warning-muted-hover active:bg-warning-muted-press',
   danger: 'hover:bg-danger-muted-hover active:bg-danger-muted-press',
-  ghost: 'hover:bg-on-emphasis-hover active:bg-on-emphasis-press',
+  ghost: 'hover:bg-layer-on-emphasis-hover active:bg-layer-on-emphasis-press',
 };
 
 // Label styles
@@ -217,7 +217,7 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
         {!disabled && onRemove && (
           <Icon
             className={cn(
-              'text-sm cursor-pointer transition active:duration-0 hover:shadow-hover active:shadow-none',
+              'text-sm cursor-pointer transition active:duration-0 hover:shadow-raised-hover active:shadow-none',
               rounded ? 'rounded-pill' : 'rounded-control',
               removeVariantStyles[variant],
             )}

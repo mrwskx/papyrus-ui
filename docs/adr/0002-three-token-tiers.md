@@ -9,7 +9,9 @@ Tailwind's own palette for everything else. Shared tokens follow the pattern
 the deeper fill that a pressable component with on-emphasis text rests on
 ([ADR-0007](./0007-interaction-states-lift-and-sink.md)). `on-emphasis` marks a token made
 to sit on an emphasis fill (`fg-danger-on-emphasis`). Interaction states are named by
-state (`bg-primary-strong-hover`, `bg-layer-press`), never by strength. Component tokens
+state (`bg-primary-strong-hover`, `bg-layer-press`), never by strength: the Secondary
+button's border fill is the `outline` role, not the button variant it happens to sit on
+(`bg-outline-hover`, `bg-outline-press`). Component tokens
 follow `--pp-{component}[-{variant|part}]-{property}[-{state}]`. Both point at base
 tokens, with different values per theme — except radius and other size tokens
 (`max-width`, `width`, spacing, containers), which don't vary per theme and are declared
@@ -67,10 +69,11 @@ tokens the component reads, not a new token.
 - Tints and interaction states are their own tokens, tuned per theme, so components use no
   opacity modifiers.
 - Shadow roles point at per-theme `--pp-shadow-*` and `--pp-inset-shadow-*` tokens, because
-  Tailwind copies a literal shadow into its utility. Their utilities therefore take no
-  opacity or color modifier (`shadow-hover/50`, `shadow-black`), and an app restyles one by
-  overriding the `--pp-` token. Tailwind made shadows literal on purpose, so that
-  `shadow-<color>` works (tailwindlabs/tailwindcss#13449).
+  Tailwind copies a literal shadow into its utility: `raised` and `raised-hover` for a cast
+  shadow, `recessed` and `recessed-press` for an inset one. Their utilities therefore take
+  no opacity or color modifier (`shadow-raised-hover/50`, `shadow-black`), and an app
+  restyles one by overriding the `--pp-` token. Tailwind made shadows literal on purpose,
+  so that `shadow-<color>` works (tailwindlabs/tailwindcss#13449).
 - Removing `rounded-alert`, `rounded-codeblock`, `rounded-dialog`, `rounded-listbox` and
   `rounded-checkbox` in favor of the radius roles, and renaming the tooltip's per-instance
   max-width override from `[--container-tooltip:…]` to `[--pp-tooltip-max-width:…]`, are
