@@ -232,11 +232,10 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       bg: resolveToken('--pp-bg-surface'),
       minRatio: 3,
     },
-    // Rings are translucent: flattened over each surface they can sit on.
     ...['focus', 'danger'].flatMap(ring =>
       SURFACES.map(under => ({
         label: `${ring} ring on ${under}`,
-        fg: resolveLayerOver(`--pp-ring-${ring}`, `--pp-bg-${under}`),
+        fg: resolveToken(`--pp-ring-${ring}`),
         bg: resolveToken(`--pp-bg-${under}`),
         minRatio: 3,
       })),

@@ -56,7 +56,7 @@ Completion criterion: `ISSUE` noted (may be empty); with `ISSUE` set, every crit
 
 ### 3. Read commitlint rules
 
-Read `.commitlintrc.mjs` from the project root. It defines custom rules beyond Conventional Commits defaults — read the rule implementations directly to learn their intent; don't rely on a fixed list here, since the file is the source of truth and can change independently of this skill.
+Read `.commitlintrc.js` from the project root. It defines custom rules beyond Conventional Commits defaults — read the rule implementations directly to learn their intent; don't rely on a fixed list here, since the file is the source of truth and can change independently of this skill.
 
 Completion criterion: custom rules understood; if the file is absent, skip this step and skip lint validation in step 5.
 
@@ -72,7 +72,7 @@ Keep it caveman-terse:
 If `ISSUE` is set, `CLOSES` from step 2 decides the footer. A closing keyword claims that merging this commit finishes the issue, so it rides the commit that settles the last criterion — not the slices before it.
 
 - **`CLOSES` set** — the message ends with a closing footer. Keep one the draft already carries (`Closes #N` / `Fixes #N` / `Resolves #N`); otherwise append `Closes #<ISSUE>` as the last footer line, separated from the rest by a blank line if no footer exists yet.
-- **`CLOSES` unset** — the message carries no closing keyword, so merging leaves the issue open for the commit, or the person, that settles what is left. Drop a closing footer the draft invented. Substituting `Refs #<ISSUE>` is not the fallback: `.commitlintrc.mjs`'s `footer-no-bare-refs` rejects a footer `#N` that no closing keyword precedes, and the PR overview already carries a non-closing `Refs #<ISSUE>`, so the issue cross-references this work either way.
+- **`CLOSES` unset** — the message carries no closing keyword, so merging leaves the issue open for the commit, or the person, that settles what is left. Drop a closing footer the draft invented. Substituting `Refs #<ISSUE>` is not the fallback: `.commitlintrc.js`'s `footer-no-bare-refs` rejects a footer `#N` that no closing keyword precedes, and the PR overview already carries a non-closing `Refs #<ISSUE>`, so the issue cross-references this work either way.
 
 Footer lines must not end with a period.
 

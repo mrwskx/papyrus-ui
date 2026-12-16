@@ -92,7 +92,7 @@ const variantStyles = {
     'focus-visible:ring focus-visible:ring-focus',
   ],
   secondary: [
-    'border-primary-muted',
+    'border-primary',
     'text-primary',
     'bg-transparent',
     'hover:bg-outline-hover',
@@ -127,7 +127,10 @@ const variantStyles = {
   ],
 };
 
-const avatarStyles = 'relative bg-surface border-default';
+const avatarStyles = [
+  'relative bg-surface border-default',
+  'focus-visible:ring focus-visible:ring-focus',
+];
 
 // The avatar covers the button's own fill, so the layer states go on an
 // overlay above it.

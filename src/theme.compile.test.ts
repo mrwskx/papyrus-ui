@@ -217,3 +217,65 @@ describe('shadow roles on tailwindcss 4', () => {
     });
   });
 });
+
+// Component tokens (ADR-0002, #270): the first tokens read by exactly one
+// component each. Each points at a shared token, not a base one, and is
+// declared in all three theme blocks since a token that points at another
+// resolves where it is declared.
+describe('component tokens on tailwindcss 4', () => {
+  async function build(candidates: string[]) {
+    const result = await compile(
+      '@import "tailwindcss";\n@import "./theme.css";',
+      { base: SRC_DIR, onDependency: () => {} },
+    );
+
+    return result.build(candidates);
+  }
+
+  it('still generates bg-skeleton, through the shared background-color namespace', async () => {
+    const css = await build(['bg-skeleton']);
+
+    expect(css).toContain(
+      'background-color: var(--background-color-skeleton);',
+    );
+  });
+
+  it('reads the scrollbar thumb token for scrollbar-color and the webkit thumb', async () => {
+    const css = await build(['scrollbar']);
+
+    expect(css).toContain('scrollbar-color: var(--pp-scrollbar-thumb-bg)');
+    expect(css).toContain('background-color: var(--pp-scrollbar-thumb-bg);');
+  });
+
+  describe('Given the theme blocks', () => {
+    const themeCss = fs.readFileSync(path.join(SRC_DIR, 'theme.css'), 'utf-8');
+    const block = (selector: string) => {
+      const start = themeCss.indexOf(selector);
+
+      return themeCss.slice(start, themeCss.indexOf('\n}', start));
+    };
+    const BLOCKS = [':root,\n.light {', ':root:not(.light)', '.dark {'];
+
+    it('no longer declares the old component variables', () => {
+      expect(themeCss).not.toContain('--pp-bg-skeleton:');
+      expect(themeCss).not.toContain('--pp-bg-scrollbar-thumb:');
+    });
+
+    it('declares both component tokens in all three theme blocks, pointing at shared tokens', () => {
+      BLOCKS.forEach(selector => {
+        const css = block(selector);
+
+        expect(css).toMatch(/--pp-skeleton-bg:\s*var\(--pp-border-default\);/);
+        expect(css).toMatch(
+          /--pp-scrollbar-thumb-bg:\s*var\(--pp-border-neutral-muted\);/,
+        );
+      });
+    });
+
+    it('registers bg-skeleton through the component token', () => {
+      expect(themeCss).toContain(
+        '--background-color-skeleton: var(--pp-skeleton-bg);',
+      );
+    });
+  });
+});

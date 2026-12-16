@@ -74,7 +74,7 @@ describe('Tooltip', () => {
       it('Then the class should be on the tooltip element', () => {
         render(
           <Tooltip
-            className="[--container-tooltip:24rem]"
+            className="[--pp-tooltip-max-width:24rem]"
             defaultIsOpen
             title="This is a tooltip"
           >
@@ -83,7 +83,7 @@ describe('Tooltip', () => {
         );
 
         expect(screen.getByRole('tooltip')).toHaveClass(
-          '[--container-tooltip:24rem]',
+          '[--pp-tooltip-max-width:24rem]',
         );
       });
     });

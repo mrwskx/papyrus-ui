@@ -22,7 +22,7 @@ const ARROW_HEIGHT = 6;
 
 // Popover.Content is unstyled: callers give it a surface with tokens.
 const contentClasses =
-  'w-max max-w-64 rounded-dialog border border-default bg-surface p-3 text-default shadow-popover';
+  'w-max max-w-64 rounded-floating border border-default bg-surface p-3 text-default shadow-popover';
 
 const Template: StoryFn<PopoverProps> = function Template(args) {
   return (

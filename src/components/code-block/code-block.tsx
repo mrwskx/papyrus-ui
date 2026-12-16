@@ -81,7 +81,7 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(
         <pre
           ref={ref}
           className={cn(
-            'rounded-codeblock border border-default bg-sunken font-mono text-default ps-4 pe-8 py-4',
+            'rounded-block border border-default bg-sunken font-mono text-default ps-4 pe-8 py-4',
             size === 'sm' && 'text-code-sm',
             size === 'md' && 'text-code-md',
             wrap && 'overflow-x-hidden whitespace-pre-wrap break-words',

@@ -93,7 +93,7 @@
   --background-color-inverse: var(--pp-bg-inverse);
   --background-color-backdrop: var(--pp-bg-backdrop);
   --background-color-control: var(--pp-bg-control);
-  --background-color-skeleton: var(--pp-bg-skeleton);
+  --background-color-skeleton: var(--pp-skeleton-bg);
   --background-color-control-hover: var(--pp-bg-control-hover);
   --background-color-control-press: var(--pp-bg-control-press);
   --background-color-sunken-hover: var(--pp-bg-sunken-hover);
@@ -343,21 +343,19 @@
   --text-code-md--font-weight: 400;
   --text-code-md--letter-spacing: 0;
 
-  --radius-control: 0.375rem;
-  --radius-tag: 0.375rem;
-  --radius-dialog: 0.75rem;
-  --radius-listbox: 0.75rem;
-  --radius-alert: 0.5rem;
-  --radius-codeblock: 0.5rem;
-  --radius-tooltip: 0.375rem;
-  --radius-snackbar: 0.5rem;
-  --radius-skeleton: 0.25rem;
-  --radius-code: 0.375rem;
-  --radius-checkbox: 0.25rem;
-  --radius-pill: calc(infinity * 1px);
+  --radius-control: var(--pp-radius-control);
+  --radius-block: var(--pp-radius-block);
+  --radius-floating: var(--pp-radius-floating);
+  --radius-mark: var(--pp-radius-mark);
+  --radius-pill: var(--pp-radius-pill);
+  --radius-tag: var(--pp-tag-radius);
+  --radius-tooltip: var(--pp-tooltip-radius);
+  --radius-code: var(--pp-code-radius);
+  --radius-snackbar: var(--pp-snackbar-radius);
+  --radius-skeleton: var(--pp-skeleton-radius);
 
-  /* The size of max-w-2xs. A theme variable, so one tooltip can override it. */
-  --container-tooltip: 18rem;
+  /* A theme variable, so one tooltip can override it. */
+  --container-tooltip: var(--pp-tooltip-max-width);
 
   --opacity-disabled: 0.4;
 
@@ -455,16 +453,44 @@
   --pp-brick-800: #7a2520;
   --pp-brick-900: #5c1a16;
   --pp-brick-950: #410f0d;
+
+  /*
+   * Shared radius roles (ADR-0002). Unlike color and shadow, radius doesn't
+   * vary per theme, so each role is declared once here rather than per theme
+   * block.
+   */
+  --pp-radius-control: 0.375rem;
+  --pp-radius-block: 0.5rem;
+  --pp-radius-floating: 0.75rem;
+  --pp-radius-mark: 0.25rem;
+  --pp-radius-pill: calc(infinity * 1px);
+
+  /*
+   * Component tokens that borrow a radius role's value without being that
+   * kind of element: a change to the role must not move them. Tag is the
+   * exception (ADR-0002's sharing rule): apps restyle tags everywhere.
+   */
+  --pp-tag-radius: var(--pp-radius-control);
+  --pp-tooltip-radius: var(--pp-radius-control);
+  --pp-code-radius: var(--pp-radius-control);
+  --pp-snackbar-radius: var(--pp-radius-block);
+  --pp-skeleton-radius: var(--pp-radius-mark);
+
+  /*
+   * No shared role tier covers max-width, so this component token defaults
+   * to Tailwind's own size variable with a literal fallback (ADR-0002).
+   */
+  --pp-tooltip-max-width: var(--container-2xs, 18rem);
 }
 
 /*
  * Shared color tokens (ADR-0002), declared in all three theme blocks from
  * ADR-0001, each setting `color-scheme`. A token that points at another
  * resolves where it is declared, so every shared token is redeclared here
- * per theme rather than aliased once. Radius roles don't vary per theme, so
- * they are declared once above, in @theme. Shadow roles do: dark mode gets
- * depth from a lighter surface plus a border rather than a cast shadow, so
- * its shadows read darker and tighter.
+ * per theme rather than aliased once. Radius and size tokens don't vary per
+ * theme, so they are declared once above, in `:root`. Shadow roles do: dark
+ * mode gets depth from a lighter surface plus a border rather than a cast
+ * shadow, so its shadows read darker and tighter.
  */
 :root,
 .light {
@@ -476,14 +502,12 @@
   --pp-bg-inverse: var(--pp-slate-900);
   --pp-bg-backdrop: color-mix(in srgb, var(--pp-slate-975) 60%, transparent);
   --pp-bg-control: var(--pp-slate-100);
-  --pp-bg-skeleton: var(--pp-slate-200);
   --pp-bg-control-hover: white;
   --pp-bg-control-press: var(--pp-slate-200);
   --pp-bg-sunken-hover: white;
   --pp-bg-sunken-press: var(--pp-slate-100);
   --pp-bg-outline-hover: color-mix(in srgb, white 70%, transparent);
   --pp-bg-outline-press: var(--pp-cobalt-50);
-  --pp-bg-scrollbar-thumb: var(--pp-slate-300);
   --pp-bg-disabled: var(--pp-slate-300);
   /* Neutral white and black, so the layer keeps the hue of any fill under it. */
   --pp-bg-layer-hover: color-mix(in srgb, white 30%, transparent);
@@ -503,11 +527,12 @@
   --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
   /*
-   * Translucent so the ring takes the hue of what it sits on, as far as the 3:1
-   * focus-indicator floor allows: about 3.4:1 here, as opaque 500 was.
+   * Opaque at the scale's chroma peak (500), so the ring reads as lit on white
+   * as cobalt 400 does on the dark page; 600 would merge with checked fills.
+   * Inputs keep their border on focus: the ring alone marks it.
    */
-  --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-600) 80%, transparent);
-  --pp-ring-danger: color-mix(in srgb, var(--pp-brick-600) 80%, transparent);
+  --pp-ring-focus: var(--pp-cobalt-500);
+  --pp-ring-danger: var(--pp-brick-500);
 
   --pp-bg-primary: var(--pp-cobalt-600);
   /* One line each: the contrast test reads a two-step mix only unwrapped. */
@@ -526,7 +551,8 @@
   /* prettier-ignore */
   --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-700));
   --pp-fg-primary-muted: var(--pp-cobalt-800);
-  --pp-border-primary: var(--pp-cobalt-500);
+  /* One step darker than the focus ring, so the ring reads as a lighter halo. */
+  --pp-border-primary: var(--pp-cobalt-600);
   --pp-border-primary-muted: var(--pp-cobalt-300);
 
   --pp-bg-info: var(--pp-steel-600);
@@ -587,6 +613,10 @@
     var(--pp-slate-400)
   );
 
+  /* Component tokens (ADR-0002): point at a shared token, not a base one. */
+  --pp-skeleton-bg: var(--pp-border-default);
+  --pp-scrollbar-thumb-bg: var(--pp-border-neutral-muted);
+
   --pp-shadow-raised:
     0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   --pp-shadow-popover:
@@ -609,14 +639,12 @@
     --pp-bg-inverse: var(--pp-slate-200);
     --pp-bg-backdrop: color-mix(in srgb, black 60%, transparent);
     --pp-bg-control: var(--pp-slate-900);
-    --pp-bg-skeleton: var(--pp-slate-800);
     --pp-bg-control-hover: var(--pp-slate-800);
     --pp-bg-control-press: var(--pp-slate-950);
     --pp-bg-sunken-hover: var(--pp-slate-900);
     --pp-bg-sunken-press: var(--pp-slate-975);
     --pp-bg-outline-hover: var(--pp-cobalt-950);
     --pp-bg-outline-press: color-mix(in srgb, black 30%, transparent);
-    --pp-bg-scrollbar-thumb: var(--pp-slate-700);
     --pp-bg-disabled: var(--pp-slate-700);
     --pp-bg-layer-hover: color-mix(in srgb, white 6%, transparent);
     --pp-bg-layer-press: color-mix(in srgb, black 30%, transparent);
@@ -634,8 +662,8 @@
     --pp-border-control: var(--pp-slate-500);
     --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
-    --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-400) 60%, transparent);
-    --pp-ring-danger: color-mix(in srgb, var(--pp-brick-400) 60%, transparent);
+    --pp-ring-focus: var(--pp-cobalt-400);
+    --pp-ring-danger: var(--pp-brick-400);
 
     --pp-bg-primary: var(--pp-cobalt-600);
     /* prettier-ignore */
@@ -655,7 +683,7 @@
     /* prettier-ignore */
     --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-400) 70%, var(--pp-cobalt-500));
     --pp-fg-primary-muted: var(--pp-cobalt-200);
-    --pp-border-primary: var(--pp-cobalt-400);
+    --pp-border-primary: var(--pp-cobalt-500);
     --pp-border-primary-muted: var(--pp-cobalt-800);
 
     --pp-bg-info: var(--pp-steel-600);
@@ -714,6 +742,9 @@
     --pp-fg-neutral-muted: var(--pp-slate-200);
     --pp-border-neutral-muted: var(--pp-slate-700);
 
+    --pp-skeleton-bg: var(--pp-border-default);
+    --pp-scrollbar-thumb-bg: var(--pp-border-neutral-muted);
+
     --pp-shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.5);
     --pp-shadow-popover:
       0 4px 6px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5);
@@ -734,14 +765,12 @@
   --pp-bg-inverse: var(--pp-slate-200);
   --pp-bg-backdrop: color-mix(in srgb, black 60%, transparent);
   --pp-bg-control: var(--pp-slate-900);
-  --pp-bg-skeleton: var(--pp-slate-800);
   --pp-bg-control-hover: var(--pp-slate-800);
   --pp-bg-control-press: var(--pp-slate-950);
   --pp-bg-sunken-hover: var(--pp-slate-900);
   --pp-bg-sunken-press: var(--pp-slate-975);
   --pp-bg-outline-hover: var(--pp-cobalt-950);
   --pp-bg-outline-press: color-mix(in srgb, black 30%, transparent);
-  --pp-bg-scrollbar-thumb: var(--pp-slate-700);
   --pp-bg-disabled: var(--pp-slate-700);
   --pp-bg-layer-hover: color-mix(in srgb, white 6%, transparent);
   --pp-bg-layer-press: color-mix(in srgb, black 30%, transparent);
@@ -759,8 +788,8 @@
   --pp-border-control: var(--pp-slate-500);
   --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
-  --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-400) 60%, transparent);
-  --pp-ring-danger: color-mix(in srgb, var(--pp-brick-400) 60%, transparent);
+  --pp-ring-focus: var(--pp-cobalt-400);
+  --pp-ring-danger: var(--pp-brick-400);
 
   --pp-bg-primary: var(--pp-cobalt-600);
   /* prettier-ignore */
@@ -780,7 +809,7 @@
   /* prettier-ignore */
   --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-400) 70%, var(--pp-cobalt-500));
   --pp-fg-primary-muted: var(--pp-cobalt-200);
-  --pp-border-primary: var(--pp-cobalt-400);
+  --pp-border-primary: var(--pp-cobalt-500);
   --pp-border-primary-muted: var(--pp-cobalt-800);
 
   --pp-bg-info: var(--pp-steel-600);
@@ -838,6 +867,9 @@
   --pp-fg-neutral: var(--pp-slate-400);
   --pp-fg-neutral-muted: var(--pp-slate-200);
   --pp-border-neutral-muted: var(--pp-slate-700);
+
+  --pp-skeleton-bg: var(--pp-border-default);
+  --pp-scrollbar-thumb-bg: var(--pp-border-neutral-muted);
 
   --pp-shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.5);
   --pp-shadow-popover:
@@ -950,7 +982,7 @@
 }
 
 @utility checkbox-input {
-  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-checkbox;
+  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-mark;
   -webkit-appearance: none;
   -moz-appearance: none;
   vertical-align: -0.125em;
@@ -1508,7 +1540,7 @@
 
 @utility scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: var(--pp-bg-scrollbar-thumb) var(--pp-bg-control);
+  scrollbar-color: var(--pp-scrollbar-thumb-bg) var(--pp-bg-control);
 
   &::-webkit-scrollbar {
     width: 8px;
@@ -1521,7 +1553,7 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: var(--pp-bg-scrollbar-thumb);
+    background-color: var(--pp-scrollbar-thumb-bg);
     border-radius: 4px;
     border: 1px solid var(--pp-bg-control);
 
