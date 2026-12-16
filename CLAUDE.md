@@ -65,3 +65,5 @@ Match user's request to skill and invoke.
 **Domain docs** — Single-context: `CONTEXT.md` at repo root, `docs/adr/` for past decisions. See `docs/agents/domain.md`.
 
 **Code style** — Conventions tooling can't enforce, across all code. See `docs/agents/code-style.md`.
+
+**Design sync** — When `DESIGN.md` and `.impeccable/design.json` must follow a code change, and the CI check that enforces it. See `docs/agents/design-sync.md`.

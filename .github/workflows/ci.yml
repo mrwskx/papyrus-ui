@@ -51,6 +51,11 @@ jobs:
       - name: Validate skills
         run: pnpm validate-skills
 
+      # Only a pull request has a base to diff against.
+      - name: Check design sync
+        if: github.event_name == 'pull_request'
+        run: pnpm tsx scripts/check-design-sync/index.ts origin/main
+
       - name: Run unit tests
         run: pnpm vitest run --coverage
 

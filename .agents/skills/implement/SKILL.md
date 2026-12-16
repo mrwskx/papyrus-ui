@@ -57,7 +57,7 @@ git branch --list "*<number>-*" --all
 
 ## Step 4 — Implement
 
-Read `docs/agents/code-style.md` before writing code.
+Read `docs/agents/code-style.md` before writing code. When the change touches `src/theme.css` or how a component looks, also read `docs/agents/design-sync.md`: it says when the design files must follow the code.
 
 Invoke `/ponytail` before writing any code — stop at the first rung that holds.
 
@@ -69,7 +69,7 @@ Run typechecking and single test files regularly throughout. Run the full test s
 
 **Unattended only:** invoke `/commit-changes` after each vertical slice, as soon as its tests pass. An unattended run can be cut short by a turn cap or a job timeout at any point — committing per slice means what it finished so far survives as a reviewable branch instead of being discarded with the runner.
 
-**Completion criterion:** the issue's acceptance criteria are met, all existing tests pass, and every line written traces to a line of the issue.
+**Completion criterion:** the issue's acceptance criteria are met, all existing tests pass, `pnpm tsx scripts/check-design-sync/index.ts origin/main` reports no errors, and every line written traces to a line of the issue or to a design-file update that check requires.
 
 ## Step 5 — Review
 

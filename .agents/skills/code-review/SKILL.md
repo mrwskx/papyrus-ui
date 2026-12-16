@@ -19,7 +19,7 @@ The issue tracker should have been provided to you — check `docs/agents/issue-
 
 Whatever the user said is the fixed point — a commit SHA, branch name, tag, `main`, `HEAD~5`, etc. If they didn't specify one, ask for it.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`, and run `pnpm tsx scripts/check-design-sync/index.ts <fixed-point>` once, keeping its output for the Spec sub-agent.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here — not inside three parallel sub-agents.
 
@@ -34,7 +34,7 @@ Look for the originating spec, in this order:
 
 ### 3. Identify the standards sources
 
-Anything in the repo that documents how code should be written, such as `docs/agents/code-style.md`, `eslint.config.mjs`, `.prettierrc.json`, or `tsconfig.json`.
+Anything in the repo that documents how code should be written, such as `docs/agents/code-style.md`, `docs/agents/design-sync.md`, `eslint.config.mjs`, `.prettierrc.json`, or `tsconfig.json`.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below — a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
@@ -70,6 +70,7 @@ Send a single message with three `Agent` tool calls. Use the `general-purpose` s
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.
+- The design sync check's output from step 1. A change that causes truth drift must update `DESIGN.md` and `.impeccable/design.json` (`docs/agents/design-sync.md`), so those updates are in scope even when the spec doesn't name them, and each error the check reports is a missing requirement.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.

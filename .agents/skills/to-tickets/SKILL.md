@@ -117,4 +117,6 @@ The end-to-end behaviour this ticket makes work, from the user's perspective —
 
 </issue-template>
 
+A ticket that adds, renames or removes a token, or adds a convention for building components, carries one more criterion: "`DESIGN.md` and `.impeccable/design.json` describe the change." See `docs/agents/design-sync.md`.
+
 In either form, avoid specific file paths or code snippets — they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
