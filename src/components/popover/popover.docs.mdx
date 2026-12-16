@@ -21,7 +21,7 @@ Use a Popover for content that relates to one element and does not need the user
 
 ### Basic
 
-A Popover is made of three parts: `Popover.Trigger` wraps the element that opens it, `Popover.Content` holds the panel, and the optional `Popover.Arrow` points from the panel to the trigger. `Popover.Content` has no styles of its own, so give it a surface with `className`. This example uses the surface, default border and popover shadow tokens. Pair a `max-w-*` with `w-max` so the panel takes the width of its content: otherwise it shrinks to its longest word.
+A Popover is made of three parts: `Popover.Trigger` wraps the element that opens it, `Popover.Content` holds the panel, and the optional `Popover.Arrow` points from the panel to the trigger. `Popover.Content` has no styles of its own, so give it a surface with `className`. This example uses the overlay, default border and popover shadow tokens. Pair a `max-w-*` with `w-max` so the panel takes the width of its content: otherwise it shrinks to its longest word.
 
 <Canvas of={Basic} />
 
@@ -52,7 +52,7 @@ Add `Popover.Arrow` inside `Popover.Content` and give it the same fill as the pa
 ## Guidelines
 
 - **Valid children:** The children of `Popover` are `Popover.Trigger` and `Popover.Content`. `Popover.Trigger` takes a single element that can hold a ref, such as a `Button`.
-- **Style the panel with tokens:** Use the surface and border tokens for panels with content, so the Popover follows the theme. Keep the arrow's fill in step with the panel's background.
+- **Style the panel with tokens:** Use the overlay and border tokens for panels with content, so the Popover follows the theme. Keep the arrow's fill in step with the panel's background.
 - **Keep the content focused:** A Popover is for content about its trigger. Move longer flows into a Dialog.
 - **Use `modal` to keep focus in the panel:** With `modal`, focus is trapped in the panel until it closes. Without it, Tab can move focus out of the panel, which suits panels that users read and leave.
 

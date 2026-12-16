@@ -153,7 +153,7 @@ interface Pairing {
   minRatio: number;
 }
 
-const SURFACES = ['canvas', 'surface', 'sunken'];
+const SURFACES = ['canvas', 'sunken', 'raised', 'overlay'];
 
 function pairingsFor(theme: Map<string, string>): Pairing[] {
   const resolveToken = (name: string) => resolve(name, theme, baseTokens);
@@ -166,72 +166,26 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       : resolveToken(name);
 
   const pairings: Pairing[] = [
-    {
-      label: 'text default on canvas',
-      fg: resolveToken('--pp-fg-default'),
-      bg: resolveToken('--pp-bg-canvas'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text default on surface',
-      fg: resolveToken('--pp-fg-default'),
-      bg: resolveToken('--pp-bg-surface'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text default on sunken',
-      fg: resolveToken('--pp-fg-default'),
-      bg: resolveToken('--pp-bg-sunken'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text muted on canvas',
-      fg: resolveToken('--pp-fg-muted'),
-      bg: resolveToken('--pp-bg-canvas'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text muted on surface',
-      fg: resolveToken('--pp-fg-muted'),
-      bg: resolveToken('--pp-bg-surface'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text muted on sunken',
-      fg: resolveToken('--pp-fg-muted'),
-      bg: resolveToken('--pp-bg-sunken'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text subtle on canvas',
-      fg: resolveToken('--pp-fg-subtle'),
-      bg: resolveToken('--pp-bg-canvas'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text subtle on surface',
-      fg: resolveToken('--pp-fg-subtle'),
-      bg: resolveToken('--pp-bg-surface'),
-      minRatio: 4.5,
-    },
-    {
-      label: 'text subtle on sunken',
-      fg: resolveToken('--pp-fg-subtle'),
-      bg: resolveToken('--pp-bg-sunken'),
-      minRatio: 4.5,
-    },
+    ...['default', 'muted', 'subtle'].flatMap(fg =>
+      SURFACES.map(under => ({
+        label: `text ${fg} on ${under}`,
+        fg: resolveToken(`--pp-fg-${fg}`),
+        bg: resolveToken(`--pp-bg-${under}`),
+        minRatio: 4.5,
+      })),
+    ),
     {
       label: 'inverse text on inverse background',
       fg: resolveToken('--pp-fg-inverse'),
       bg: resolveToken('--pp-bg-inverse'),
       minRatio: 4.5,
     },
-    {
-      label: 'control border on surface',
+    ...SURFACES.map(under => ({
+      label: `control border on ${under}`,
       fg: resolveToken('--pp-border-control'),
-      bg: resolveToken('--pp-bg-surface'),
+      bg: resolveToken(`--pp-bg-${under}`),
       minRatio: 3,
-    },
+    })),
     ...['focus', 'danger'].flatMap(ring =>
       SURFACES.map(under => ({
         label: `${ring} ring on ${under}`,
@@ -240,12 +194,6 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
         minRatio: 3,
       })),
     ),
-    {
-      label: 'checked control (primary fill) on surface',
-      fg: resolveToken('--pp-bg-primary'),
-      bg: resolveToken('--pp-bg-surface'),
-      minRatio: 3,
-    },
     // Inputs, checkboxes and radios are recessed (ADR-0007). Only the
     // checkbox and radio, which hold no text, take the sunken press.
     ...['default', 'subtle'].map(fg => ({
@@ -352,7 +300,7 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
       })),
     ),
     ...['default', 'muted', 'danger'].flatMap(fg =>
-      ['canvas', 'surface', 'sunken'].flatMap(under =>
+      SURFACES.flatMap(under =>
         ['hover', 'press'].map(state => ({
           label: `--pp-fg-${fg} on ${state} layer over ${under}`,
           fg: resolveToken(`--pp-fg-${fg}`),
@@ -388,19 +336,28 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
         minRatio: 4.5,
       })),
     ),
-    // A ghost menu's danger rows reach AA only on cobalt-800 or deeper.
-    ...['rest', 'hover', 'press'].map(state => ({
-      label: `danger on-emphasis text at ${state} over cobalt-800`,
-      fg: resolveToken('--pp-fg-danger-on-emphasis'),
-      bg:
-        state === 'rest'
-          ? resolveToken('--pp-cobalt-800')
-          : resolveLayerOver(
-              `--pp-bg-layer-on-emphasis-${state}`,
-              '--pp-cobalt-800',
-            ),
-      minRatio: 4.5,
-    })),
+    // Ghost controls in an Emphasis region (ADR-0009): every on-emphasis
+    // token, at rest and through the on-emphasis hover and press layers.
+    ...['on-emphasis', 'danger-on-emphasis'].flatMap(fg =>
+      ['rest', 'hover', 'press'].map(state => ({
+        label: `--pp-fg-${fg} at ${state} on emphasis`,
+        fg: resolveToken(`--pp-fg-${fg}`),
+        bg:
+          state === 'rest'
+            ? resolveToken('--pp-bg-emphasis')
+            : resolveLayerOver(
+                `--pp-bg-layer-on-emphasis-${state}`,
+                '--pp-bg-emphasis',
+              ),
+        minRatio: 4.5,
+      })),
+    ),
+    {
+      label: '--pp-border-on-emphasis on emphasis',
+      fg: resolveLayerOver('--pp-border-on-emphasis', '--pp-bg-emphasis'),
+      bg: resolveToken('--pp-bg-emphasis'),
+      minRatio: 3,
+    },
     ...['--pp-border-primary', '--pp-border-danger'].map(token => ({
       label: `${token} on sunken`,
       fg: resolveToken(token),
@@ -417,18 +374,12 @@ function pairingsFor(theme: Map<string, string>): Pairing[] {
         bg: resolveToken(`--pp-bg-${role}`),
         minRatio: 4.5,
       },
-      {
-        label: `${role} text on canvas`,
+      ...SURFACES.map(under => ({
+        label: `${role} text on ${under}`,
         fg: resolveToken(`--pp-fg-${role}`),
-        bg: resolveToken('--pp-bg-canvas'),
+        bg: resolveToken(`--pp-bg-${under}`),
         minRatio: 4.5,
-      },
-      {
-        label: `${role} text on surface`,
-        fg: resolveToken(`--pp-fg-${role}`),
-        bg: resolveToken('--pp-bg-surface'),
-        minRatio: 4.5,
-      },
+      })),
       {
         label: `${role} muted text on ${role} muted background`,
         fg: resolveToken(`--pp-fg-${role}-muted`),
@@ -465,6 +416,25 @@ describe('theme.css color tokens', () => {
         });
       },
     );
+  });
+
+  // Dark mode separates layers by fill (ADR-0009): each role lighter than
+  // the one under it. Contrast against black orders them by luminance.
+  describe('Given the dark theme block', () => {
+    describe('When the surface roles are ordered by lightness', () => {
+      it('Then sunken < canvas < raised < overlay', () => {
+        const order = ['sunken', 'canvas', 'raised', 'overlay'];
+        const lightness = order.map(role =>
+          contrastRatio(
+            BLACK,
+            resolve(`--pp-bg-${role}`, darkClassTokens, baseTokens),
+          ),
+        );
+
+        expect(lightness).toEqual([...lightness].sort((a, b) => a - b));
+        expect(new Set(lightness).size).toBe(order.length);
+      });
+    });
   });
 
   describe('Given the dark theme is declared via both the media query and the class', () => {

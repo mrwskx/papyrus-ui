@@ -88,8 +88,10 @@
    * where it is declared, so the values live there, not here.
    */
   --background-color-canvas: var(--pp-bg-canvas);
-  --background-color-surface: var(--pp-bg-surface);
   --background-color-sunken: var(--pp-bg-sunken);
+  --background-color-raised: var(--pp-bg-raised);
+  --background-color-overlay: var(--pp-bg-overlay);
+  --background-color-emphasis: var(--pp-bg-emphasis);
   --background-color-inverse: var(--pp-bg-inverse);
   --background-color-backdrop: var(--pp-bg-backdrop);
   --background-color-control: var(--pp-bg-control);
@@ -510,7 +512,7 @@
  * resolves where it is declared, so every shared token is redeclared here
  * per theme rather than aliased once. Radius and size tokens don't vary per
  * theme, so they are declared once above, in `:root`. Shadow roles do: dark
- * mode gets depth from a lighter surface plus a border rather than a cast
+ * mode gets depth from fill plus a border rather than a cast
  * shadow, so its shadows read darker and tighter.
  */
 :root,
@@ -518,8 +520,10 @@
   color-scheme: light;
 
   --pp-bg-canvas: white;
-  --pp-bg-surface: white;
   --pp-bg-sunken: var(--pp-slate-50);
+  --pp-bg-raised: white;
+  --pp-bg-overlay: white;
+  --pp-bg-emphasis: var(--pp-cobalt-800);
   --pp-bg-inverse: var(--pp-slate-900);
   --pp-bg-backdrop: color-mix(in srgb, var(--pp-slate-975) 60%, transparent);
   --pp-bg-control: var(--pp-slate-100);
@@ -618,7 +622,6 @@
   --pp-bg-danger-muted-press: var(--pp-brick-100);
   --pp-fg-danger: var(--pp-brick-600);
   --pp-fg-danger-muted: var(--pp-brick-800);
-  /* AA only on cobalt-800 or deeper, through ghost hover and press. */
   --pp-fg-danger-on-emphasis: var(--pp-brick-200);
   --pp-border-danger: var(--pp-brick-500);
   --pp-border-danger-muted: var(--pp-brick-300);
@@ -655,15 +658,19 @@
     color-scheme: dark;
 
     --pp-bg-canvas: var(--pp-slate-975);
-    --pp-bg-surface: var(--pp-slate-950);
-    --pp-bg-sunken: var(--pp-slate-950);
+    --pp-bg-sunken: color-mix(in srgb, var(--pp-slate-975) 70%, black);
+    --pp-bg-raised: var(--pp-slate-950);
+    /* Short of slate-900, where a checked box falls under 3:1 (ADR-0009). */
+    /* prettier-ignore */
+    --pp-bg-overlay: color-mix(in srgb, var(--pp-slate-950) 70%, var(--pp-slate-900));
+    --pp-bg-emphasis: var(--pp-cobalt-900);
     --pp-bg-inverse: var(--pp-slate-200);
     --pp-bg-backdrop: color-mix(in srgb, black 60%, transparent);
     --pp-bg-control: var(--pp-slate-900);
     --pp-bg-control-hover: var(--pp-slate-800);
     --pp-bg-control-press: var(--pp-slate-950);
     --pp-bg-sunken-hover: var(--pp-slate-900);
-    --pp-bg-sunken-press: var(--pp-slate-975);
+    --pp-bg-sunken-press: color-mix(in srgb, var(--pp-slate-975) 40%, black);
     --pp-bg-outline-hover: var(--pp-cobalt-950);
     --pp-bg-outline-press: color-mix(in srgb, black 30%, transparent);
     --pp-bg-disabled: var(--pp-slate-700);
@@ -781,15 +788,18 @@
   color-scheme: dark;
 
   --pp-bg-canvas: var(--pp-slate-975);
-  --pp-bg-surface: var(--pp-slate-950);
-  --pp-bg-sunken: var(--pp-slate-950);
+  --pp-bg-sunken: color-mix(in srgb, var(--pp-slate-975) 70%, black);
+  --pp-bg-raised: var(--pp-slate-950);
+  /* prettier-ignore */
+  --pp-bg-overlay: color-mix(in srgb, var(--pp-slate-950) 70%, var(--pp-slate-900));
+  --pp-bg-emphasis: var(--pp-cobalt-900);
   --pp-bg-inverse: var(--pp-slate-200);
   --pp-bg-backdrop: color-mix(in srgb, black 60%, transparent);
   --pp-bg-control: var(--pp-slate-900);
   --pp-bg-control-hover: var(--pp-slate-800);
   --pp-bg-control-press: var(--pp-slate-950);
   --pp-bg-sunken-hover: var(--pp-slate-900);
-  --pp-bg-sunken-press: var(--pp-slate-975);
+  --pp-bg-sunken-press: color-mix(in srgb, var(--pp-slate-975) 40%, black);
   --pp-bg-outline-hover: var(--pp-cobalt-950);
   --pp-bg-outline-press: color-mix(in srgb, black 30%, transparent);
   --pp-bg-disabled: var(--pp-slate-700);
