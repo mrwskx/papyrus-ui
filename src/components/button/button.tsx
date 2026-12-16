@@ -119,7 +119,7 @@ const variantStyles = {
     'focus-visible:ring focus-visible:ring-focus',
   ],
   secondary: [
-    'border-primary-muted',
+    'border-primary',
     'text-primary',
     'bg-transparent',
     'hover:bg-secondary-hover',

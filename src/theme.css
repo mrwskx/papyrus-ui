@@ -525,11 +525,12 @@
   --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
   /*
-   * Translucent so the ring takes the hue of what it sits on, as far as the 3:1
-   * focus-indicator floor allows: about 3.4:1 here, as opaque 500 was.
+   * Opaque at the scale's chroma peak (500), so the ring reads as lit on white
+   * as cobalt 400 does on the dark page; 600 would merge with checked fills.
+   * Inputs keep their border on focus: the ring alone marks it.
    */
-  --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-600) 80%, transparent);
-  --pp-ring-danger: color-mix(in srgb, var(--pp-brick-600) 80%, transparent);
+  --pp-ring-focus: var(--pp-cobalt-500);
+  --pp-ring-danger: var(--pp-brick-500);
 
   --pp-bg-primary: var(--pp-cobalt-600);
   /* One line each: the contrast test reads a two-step mix only unwrapped. */
@@ -548,7 +549,8 @@
   /* prettier-ignore */
   --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-600) 70%, var(--pp-cobalt-700));
   --pp-fg-primary-muted: var(--pp-cobalt-800);
-  --pp-border-primary: var(--pp-cobalt-500);
+  /* One step darker than the focus ring, so the ring reads as a lighter halo. */
+  --pp-border-primary: var(--pp-cobalt-600);
   --pp-border-primary-muted: var(--pp-cobalt-300);
 
   --pp-bg-info: var(--pp-steel-600);
@@ -656,8 +658,8 @@
     --pp-border-control: var(--pp-slate-500);
     --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
-    --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-400) 60%, transparent);
-    --pp-ring-danger: color-mix(in srgb, var(--pp-brick-400) 60%, transparent);
+    --pp-ring-focus: var(--pp-cobalt-400);
+    --pp-ring-danger: var(--pp-brick-400);
 
     --pp-bg-primary: var(--pp-cobalt-600);
     /* prettier-ignore */
@@ -677,7 +679,7 @@
     /* prettier-ignore */
     --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-400) 70%, var(--pp-cobalt-500));
     --pp-fg-primary-muted: var(--pp-cobalt-200);
-    --pp-border-primary: var(--pp-cobalt-400);
+    --pp-border-primary: var(--pp-cobalt-500);
     --pp-border-primary-muted: var(--pp-cobalt-800);
 
     --pp-bg-info: var(--pp-steel-600);
@@ -781,8 +783,8 @@
   --pp-border-control: var(--pp-slate-500);
   --pp-border-on-emphasis: color-mix(in srgb, white 80%, transparent);
 
-  --pp-ring-focus: color-mix(in srgb, var(--pp-cobalt-400) 60%, transparent);
-  --pp-ring-danger: color-mix(in srgb, var(--pp-brick-400) 60%, transparent);
+  --pp-ring-focus: var(--pp-cobalt-400);
+  --pp-ring-danger: var(--pp-brick-400);
 
   --pp-bg-primary: var(--pp-cobalt-600);
   /* prettier-ignore */
@@ -802,7 +804,7 @@
   /* prettier-ignore */
   --pp-fg-primary-press: color-mix(in srgb, var(--pp-cobalt-400) 70%, var(--pp-cobalt-500));
   --pp-fg-primary-muted: var(--pp-cobalt-200);
-  --pp-border-primary: var(--pp-cobalt-400);
+  --pp-border-primary: var(--pp-cobalt-500);
   --pp-border-primary-muted: var(--pp-cobalt-800);
 
   --pp-bg-info: var(--pp-steel-600);
