@@ -101,9 +101,7 @@ export function Variant(args: MenuProps) {
       {variants.map(variant => (
         <div
           key={variant}
-          className={
-            variant === 'ghost' ? 'bg-(--pp-cobalt-800) px-2 py-4' : 'px-2'
-          }
+          className={variant === 'ghost' ? 'bg-emphasis px-2 py-4' : 'px-2'}
         >
           <Heading
             className={variant === 'ghost' ? 'text-on-emphasis mb-3' : 'mb-3'}

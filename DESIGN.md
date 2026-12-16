@@ -18,6 +18,7 @@ colors:
   danger-muted: '#fff2f0'
   canvas: '#ffffff'
   sunken: '#f6f9fd'
+  emphasis: '#144680'
   control: '#eef2f6'
   control-press: '#e0e4e9'
   inverse: '#1e252b'
@@ -29,7 +30,10 @@ colors:
   border-control: '#6a7178'
   disabled: '#cdd2d8'
   canvas-dark: '#0a1017'
-  surface-dark: '#131920'
+  sunken-dark: '#070b10'
+  raised-dark: '#131920'
+  overlay-dark: '#161d23'
+  emphasis-dark: '#0d3461'
   control-dark: '#1e252b'
   control-hover-dark: '#2f353c'
   border-default-dark: '#2f353c'
@@ -236,6 +240,7 @@ A muted, cool palette: cobalt ink on slate paper, with four earthy status hues h
 - **Cobalt, strong** (`primary-strong`): the resting fill of solid buttons and tags carrying white text. It rests one step deeper than `primary`, so hover can lighten without dropping the label below AA.
 - **Cobalt, deep** (`primary-deep`): press on a strong fill, and muted text on cobalt tints.
 - **Cobalt, muted** (`primary-muted`, `primary-muted-border`, `primary-muted-text`): the tint, border and text of secondary tags, selected menu rows and other quiet primary surfaces.
+- **Cobalt, emphasis** (`emphasis`, `bg-emphasis`): the fill of an Emphasis region, such as an accent sidebar or top bar. Controls inside it use their ghost variant, and every on-emphasis token meets AA on it.
 
 ### Secondary
 
@@ -248,12 +253,12 @@ Each status hue follows the same structure as cobalt: a solid fill (600), a stro
 
 ### Neutral
 
-- **Slate, canvas and sunken** (`canvas`, `sunken`): white for the page and surfaces; slate 50 for wells that recessed controls are set into.
+- **Slate, surface roles** (`canvas`, `sunken`): white for the page, for in-flow cards and panels (`bg-raised`) and for floating layers (`bg-overlay`), which light mode tells apart by shadow; slate 50 for wells that recessed controls are set into.
 - **Slate, control** (`control`, `control-press`): the fill of tertiary buttons and tags (slate 100), pressing to slate 200. Hover goes to white.
 - **Slate, text** (`text-default`, `text-muted`, `text-subtle`): slate 950 for body text, 600 for secondary text, 500 for placeholders and hints.
 - **Slate, borders** (`border-default`, `border-control`): slate 200 for dividers and container edges; slate 500 for control edges, which must meet 3:1.
 - **Slate, inverse** (`inverse`): tooltips and other inverted surfaces.
-- **Dark theme** (`canvas-dark`, `surface-dark`, `control-dark`, `control-hover-dark`, `border-default-dark`, `text-default-dark`, `text-muted-dark`): the page sits on slate 975 and surfaces on slate 950, controls lighten from slate 900 to 800 on hover, and text inverts to slate 50 and 300.
+- **Dark theme** (`canvas-dark`, `sunken-dark`, `raised-dark`, `overlay-dark`, `emphasis-dark`, `control-dark`, `control-hover-dark`, `border-default-dark`, `text-default-dark`, `text-muted-dark`): the page sits on slate 975, wells sink below it, cards rise to slate 950 and floating layers a little past that, the Emphasis region deepens to cobalt 900, controls lighten from slate 900 to 800 on hover, and text inverts to slate 50 and 300.
 
 ### Named Rules
 
@@ -299,7 +304,7 @@ Layout is mobile-first on Tailwind's default breakpoints. Dialogs fill the scree
 
 Depth is structural. A shadow says what a control is and what state it is in; it is never atmosphere. Raised controls rest on a small drop shadow, gain `shadow-raised-hover` on hover and lose every shadow on press. Recessed controls rest on an inset shadow that deepens on press, and never cast a drop shadow. Nothing translates or scales: only fill and shadow change. Floating containers use the popover and dialog roles only.
 
-In dark mode, depth comes from a lighter surface plus a border rather than a cast shadow, so the same roles resolve darker and tighter.
+In dark mode, depth comes from fill plus a border rather than a cast shadow: `sunken` < `canvas` < `raised` < `overlay` in lightness, and the same shadow roles resolve darker and tighter.
 
 ### Shadow Vocabulary
 
@@ -366,11 +371,11 @@ Recessed 1rem wells (4px corners or a full circle) that fill solid cobalt when c
 
 ### Listboxes and Popovers
 
-White surface, 12px radius, default border, `shadow-popover`, 0.375rem padding, with options spaced 0.25rem apart.
+`bg-overlay` fill, 12px radius, default border, `shadow-popover`, 0.375rem padding, with options spaced 0.25rem apart.
 
 ### Dialogs
 
-White surface, 12px radius from `sm` up, `shadow-dialog`, over a 60% slate backdrop. Fullscreen on mobile.
+`bg-overlay` fill, 12px radius from `sm` up, `shadow-dialog`, over a 60% slate backdrop. Fullscreen on mobile.
 
 ### Links
 
@@ -386,6 +391,7 @@ Fill-less. Cobalt text that steps darker on press and underlines on hover in lig
 - **Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.
 - **Do** let press apply instantly (`active:duration-0`) and ease the release.
 - **Do** size icons and avatars with `size-*`. An inline icon stays at `1em` and follows its text role.
+- **Do** rest ghost controls on `bg-emphasis`, the fill every on-emphasis token is tested on, and floating layers on `bg-overlay`.
 
 ### Don't:
 

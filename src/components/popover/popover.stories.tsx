@@ -20,9 +20,9 @@ const meta: Meta<PopoverProps> = {
 const ARROW_WIDTH = 12;
 const ARROW_HEIGHT = 6;
 
-// Popover.Content is unstyled: callers give it a surface with tokens.
+// Popover.Content is unstyled: callers give it the overlay role with tokens.
 const contentClasses =
-  'w-max max-w-64 rounded-floating border border-default bg-surface p-3 text-default shadow-popover';
+  'w-max max-w-64 rounded-floating border border-default bg-overlay p-3 text-default shadow-popover';
 
 const Template: StoryFn<PopoverProps> = function Template(args) {
   return (

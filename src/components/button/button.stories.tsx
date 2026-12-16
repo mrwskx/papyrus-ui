@@ -48,7 +48,7 @@ export function Variants(args: ButtonProps) {
             </div>
           ))}
       </div>
-      <div className="bg-gradient-to-br from-primary-800 to-primary-900 py-2">
+      <div className="bg-emphasis py-2">
         <div className="flex flex-wrap justify-center -mt-4 -mx-2">
           {variants
             .filter(variant => variant === 'ghost')

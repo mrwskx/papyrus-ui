@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T19:02:32Z",
+  "generatedAt": "2026-12-16T18:33:59Z",
   "title": "Design System: Papyrus UI",
   "extensions": {
     "colorMeta": {
@@ -260,6 +260,22 @@
         ],
         "token": "--pp-bg-sunken"
       },
+      "emphasis": {
+        "role": "primary",
+        "displayName": "Emphasis",
+        "scaleStep": "cobalt-800",
+        "tonalRamp": [
+          "#062344",
+          "#0d3461",
+          "#144680",
+          "#21599c",
+          "#326eb7",
+          "#71a6e9",
+          "#bbd9ff",
+          "#eff6ff"
+        ],
+        "token": "--pp-bg-emphasis"
+      },
       "control": {
         "role": "neutral",
         "displayName": "Control",
@@ -436,9 +452,25 @@
         ],
         "token": "--pp-bg-canvas"
       },
-      "surface-dark": {
+      "sunken-dark": {
         "role": "neutral",
-        "displayName": "Surface (dark)",
+        "displayName": "Sunken (dark)",
+        "scaleStep": "slate-975 mixed 70% with black",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-sunken"
+      },
+      "raised-dark": {
+        "role": "neutral",
+        "displayName": "Raised (dark)",
         "scaleStep": "slate-950",
         "tonalRamp": [
           "#131920",
@@ -450,7 +482,39 @@
           "#e0e4e9",
           "#f6f9fd"
         ],
-        "token": "--pp-bg-surface"
+        "token": "--pp-bg-raised"
+      },
+      "overlay-dark": {
+        "role": "neutral",
+        "displayName": "Overlay (dark)",
+        "scaleStep": "slate-950 mixed 30% toward slate-900",
+        "tonalRamp": [
+          "#131920",
+          "#1e252b",
+          "#2f353c",
+          "#42484f",
+          "#585e65",
+          "#9fa5ac",
+          "#e0e4e9",
+          "#f6f9fd"
+        ],
+        "token": "--pp-bg-overlay"
+      },
+      "emphasis-dark": {
+        "role": "primary",
+        "displayName": "Emphasis (dark)",
+        "scaleStep": "cobalt-900",
+        "tonalRamp": [
+          "#062344",
+          "#0d3461",
+          "#144680",
+          "#21599c",
+          "#326eb7",
+          "#71a6e9",
+          "#bbd9ff",
+          "#eff6ff"
+        ],
+        "token": "--pp-bg-emphasis"
       },
       "control-dark": {
         "role": "neutral",
@@ -725,9 +789,9 @@
       "name": "Listbox",
       "kind": "card",
       "refersTo": "listbox",
-      "description": "Floating surface for options and menus: 12px corners, popover shadow.",
+      "description": "Floating overlay for options and menus: 12px corners, popover shadow.",
       "html": "<div class=\"ds-listbox\" role=\"listbox\"><div class=\"ds-option\" role=\"option\">Light</div><div class=\"ds-option ds-option-active\" role=\"option\" aria-selected=\"true\">Dark</div><div class=\"ds-option\" role=\"option\">System</div></div>",
-      "css": ".ds-listbox { display: flex; flex-direction: column; gap: 0.25rem; width: 12rem; padding: 0.375rem; background: var(--pp-bg-surface, #fff); border: 1px solid var(--pp-border-default, #e0e4e9); border-radius: var(--pp-radius-floating, 0.75rem); box-shadow: var(--pp-shadow-popover, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)); color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; } .ds-option { padding: 0.375rem 0.75rem; border-radius: var(--pp-radius-control, 0.375rem); font-size: 1rem; font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-option:hover, .ds-option-active { background: var(--pp-bg-layer-hover, rgb(255 255 255 / 0.3)); box-shadow: var(--pp-shadow-raised-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); }"
+      "css": ".ds-listbox { display: flex; flex-direction: column; gap: 0.25rem; width: 12rem; padding: 0.375rem; background: var(--pp-bg-overlay, #fff); border: 1px solid var(--pp-border-default, #e0e4e9); border-radius: var(--pp-radius-floating, 0.75rem); box-shadow: var(--pp-shadow-popover, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)); color: var(--pp-fg-default, #131920); font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; } .ds-option { padding: 0.375rem 0.75rem; border-radius: var(--pp-radius-control, 0.375rem); font-size: 1rem; font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-option:hover, .ds-option-active { background: var(--pp-bg-layer-hover, rgb(255 255 255 / 0.3)); box-shadow: var(--pp-shadow-raised-hover, 0 2px 6px -1px rgb(0 0 0 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.08)); }"
     }
   ],
   "narrative": {
@@ -778,7 +842,8 @@
       "**Do** check every new state in both themes against 4.5:1 for text and 3:1 for edges, marks and the focus ring.",
       "**Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.",
       "**Do** let press apply instantly (`active:duration-0`) and ease the release.",
-      "**Do** size icons and avatars with `size-*`. An inline icon stays at `1em` and follows its text role."
+      "**Do** size icons and avatars with `size-*`. An inline icon stays at `1em` and follows its text role.",
+      "**Do** rest ghost controls on `bg-emphasis`, the fill every on-emphasis token is tested on, and floating layers on `bg-overlay`."
     ],
     "donts": [
       "**Don't** hard-code hex values, opacity-modifier states, legacy scale utilities or one-off radii in a component.",

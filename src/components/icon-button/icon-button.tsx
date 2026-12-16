@@ -128,7 +128,7 @@ const variantStyles = {
 };
 
 const avatarStyles = [
-  'relative bg-surface border-default',
+  'relative bg-raised border-default',
   'focus-visible:ring focus-visible:ring-focus',
 ];
 

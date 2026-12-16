@@ -77,7 +77,7 @@ export function DialogContent({
                 aria-describedby={descriptionId}
                 aria-labelledby={labelId}
                 className={cn(
-                  'bg-surface flex flex-col w-full shadow-dialog overflow-hidden',
+                  'bg-overlay flex flex-col w-full shadow-dialog overflow-hidden',
                   size === 'sm' &&
                     'relative flex-none max-w-sm max-h-full rounded-floating ',
                   size === 'md' &&

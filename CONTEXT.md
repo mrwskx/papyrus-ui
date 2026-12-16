@@ -31,6 +31,28 @@ _Avoid_: color mode, skin
 The part of a page that renders in one theme: the whole page, which follows the system setting, or any element marked light or dark, together with its contents.
 _Avoid_: theme wrapper, theme provider
 
+## Surfaces
+
+**Canvas**:
+The surface of the page itself, under everything else.
+_Avoid_: background, page color
+
+**Sunken**:
+A surface set below the canvas, such as a well, a code block or a recessed side region. Recessed controls are filled with it.
+_Avoid_: inset, recessed surface, well color
+
+**Raised**:
+A surface that sits in the flow above the canvas, such as a card or a panel.
+_Avoid_: surface, card color, elevated
+
+**Overlay**:
+A surface that floats above the page, such as a dialog, a listbox or a popover.
+_Avoid_: surface, popup, floating surface
+
+**Emphasis region**:
+A part of the layout filled with the emphasis color, such as an accent sidebar or top bar, where controls use their ghost variant.
+_Avoid_: accent surface, accent area, dark section
+
 ## Interaction
 
 **Raised control**:

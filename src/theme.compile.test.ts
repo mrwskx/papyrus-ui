@@ -65,9 +65,19 @@ describe('shared color tokens on tailwindcss 4', () => {
       '@import "tailwindcss";\n@import "./theme.css";',
       { base: SRC_DIR, onDependency: () => {} },
     );
-    const css = result.build(['bg-canvas', 'text-muted', 'border-control']);
+    const css = result.build([
+      'bg-canvas',
+      'bg-raised',
+      'bg-overlay',
+      'bg-emphasis',
+      'text-muted',
+      'border-control',
+    ]);
 
     expect(css).toContain('.bg-canvas');
+    expect(css).toContain('.bg-raised');
+    expect(css).toContain('.bg-overlay');
+    expect(css).toContain('.bg-emphasis');
     expect(css).toContain('.text-muted');
     expect(css).toContain('.border-control');
   });
@@ -77,9 +87,15 @@ describe('shared color tokens on tailwindcss 4', () => {
       '@import "tailwindcss";\n@import "./theme.css";',
       { base: SRC_DIR, onDependency: () => {} },
     );
-    const css = result.build(['bg-muted', 'text-canvas', 'bg-default']);
+    const css = result.build([
+      'bg-muted',
+      'text-canvas',
+      'bg-default',
+      'bg-surface',
+    ]);
 
     expect(css).not.toContain('.bg-muted');
+    expect(css).not.toContain('.bg-surface');
     expect(css).not.toContain('.text-canvas');
     expect(css).not.toContain('.bg-default');
   });
