@@ -1,0 +1,40 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import Icon, { Basic, Sizes, Inline } from './icon.stories';
+
+<Meta of={Icon} />
+
+# Icon
+
+A box for an SVG icon, such as one from `react-icons`. The SVG fills the box, and it takes the text color around it.
+
+## Examples
+
+### Basic
+
+<Canvas of={Basic} />
+
+### Sizes
+
+Size an icon with a `size-*` utility on `className`. The SVG fills the box, so the class sets the size of the glyph.
+
+<Canvas of={Sizes} />
+
+### Inline
+
+Without a `size-*` class, the Icon is `1em`, so next to text it follows that text's role. The default comes from the `--pp-icon-size` component token: set it on a container to size every Icon inside that has no `size-*` class of its own.
+
+<Canvas of={Inline} />
+
+## Guidelines
+
+- **Size with `size-*`, never font size:** A font size class still scales a `1em` icon, but it is not a text role. Use `size-*` for a fixed size, or leave the Icon at `1em` to follow the text.
+- **Color with a text color:** The SVG uses the current text color. Set it with a text color class, or let it inherit.
+
+## Accessibility
+
+- **Hide decorative icons:** An icon next to a visible label repeats it. Pass `aria-hidden="true"`.
+- **Name an icon that stands alone:** When an icon is the only content, pass `role="img"` and an `aria-label`, or name the control around it.
+
+## Component API
+
+<ArgTypes of={Icon} />

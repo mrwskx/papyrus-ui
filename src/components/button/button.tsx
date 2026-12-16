@@ -196,10 +196,10 @@ const variantStyles = {
 
 // Icons step down with the button; xs is the only size below 16px.
 const iconSizeStyles: Record<ButtonSize, string> = {
-  xs: 'text-sm',
-  sm: 'text-base',
-  md: 'text-base',
-  lg: 'text-base',
+  xs: 'size-3.5',
+  sm: 'size-4',
+  md: 'size-4',
+  lg: 'size-4',
 };
 
 // Label styles

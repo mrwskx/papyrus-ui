@@ -208,7 +208,7 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
         onKeyDown={handleKeyDown}
         {...props}
       >
-        {icon && <Icon className="text-sm">{icon}</Icon>}
+        {icon && <Icon className="size-3.5">{icon}</Icon>}
 
         <span className={cn(labelStyles, labelSizeStyles[size])}>
           {children}
@@ -217,7 +217,7 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
         {!disabled && onRemove && (
           <Icon
             className={cn(
-              'text-sm cursor-pointer transition active:duration-0 hover:shadow-raised-hover active:shadow-none',
+              'size-3.5 cursor-pointer transition active:duration-0 hover:shadow-raised-hover active:shadow-none',
               rounded ? 'rounded-pill' : 'rounded-control',
               removeVariantStyles[variant],
             )}

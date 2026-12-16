@@ -35,7 +35,7 @@ function InPlace({ children }: { children: ReactNode }) {
 }
 
 const BELL_ICON = (
-  <Icon className="text-3xl">
+  <Icon className="size-7.5">
     <BiBell />
   </Icon>
 );

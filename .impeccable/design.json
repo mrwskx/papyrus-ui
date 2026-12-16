@@ -582,6 +582,14 @@
         "displayName": "Caption",
         "purpose": "Captions, hints and tag text."
       },
+      "caption-bold": {
+        "displayName": "Caption, bold",
+        "purpose": "Badge text and short labels at caption size."
+      },
+      "initials": {
+        "displayName": "Initials",
+        "purpose": "Avatar initials, sized from the avatar box (44%, 0.75rem floor)."
+      },
       "code-md": {
         "displayName": "Code",
         "purpose": "Inline code and code blocks (code-sm is 0.75rem)."
@@ -769,13 +777,15 @@
       "**Do** read shared tokens (`bg-primary-strong`, `border-control`, `shadow-raised-hover`) for every color, radius and shadow.",
       "**Do** check every new state in both themes against 4.5:1 for text and 3:1 for edges, marks and the focus ring.",
       "**Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.",
-      "**Do** let press apply instantly (`active:duration-0`) and ease the release."
+      "**Do** let press apply instantly (`active:duration-0`) and ease the release.",
+      "**Do** size icons and avatars with `size-*`. An inline icon stays at `1em` and follows its text role."
     ],
     "donts": [
       "**Don't** hard-code hex values, opacity-modifier states, legacy scale utilities or one-off radii in a component.",
       "**Don't** use steel, moss, ochre or brick for anything other than info, success, warning and danger.",
       "**Don't** add a second accent color to any component in the kit.",
-      "**Don't** reuse a hover or press token to show a selected, checked or open state."
+      "**Don't** reuse a hover or press token to show a selected, checked or open state.",
+      "**Don't** size an icon or avatar with a font size (`text-lg`, `text-2xl`)."
     ]
   }
 }

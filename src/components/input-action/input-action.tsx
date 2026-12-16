@@ -11,7 +11,7 @@ export const InputAction = forwardRef<HTMLDivElement, InputActionProps>(
     <div
       ref={ref}
       className={cn(
-        'flex items-center justify-center min-w-6 text-lg',
+        'flex items-center justify-center min-w-6 [--pp-icon-size:--spacing(4.5)] [:where(&>svg)]:size-(--pp-icon-size)',
         className,
       )}
       {...props}

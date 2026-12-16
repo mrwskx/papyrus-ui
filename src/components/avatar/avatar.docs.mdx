@@ -23,7 +23,7 @@ A small image or icon, used to symbolize users or entities in user interfaces.
 
 ### Sizes
 
-Use the `size` prop to change the size of the avatar. Available sizes are `xs`, `sm`, `md`, `lg`, and `xl`.
+Use the `size` prop to change the size of the avatar. Available sizes are `xs`, `sm`, `md`, `lg`, `xl` and `2xl`. Initials scale with the box at weight 600, with 12px as the floor. At `xs` and `sm` the avatar shows only the first initial, because two wide capitals do not fit a 20–24px circle at a readable size.
 
 <Canvas of={Sizes} />
 
@@ -37,8 +37,8 @@ Use the `rounded` prop to change the shape of the avatar to a circle.
 
 - Provide `img` tag as children to display an image in the avatar.
 
-- Use `placeholder` prop to display a placeholder text when no image is provided. If multiple words are
-  provided, the first letter of each word will be used to create the placeholder text.
+- Use `placeholder` prop to display a placeholder text when no image is provided. The first letters of the
+  first two words become the initials, or only the first letter at the `xs` and `sm` sizes.
 
 - Use Icon component as the `icon` prop to display an icon in the avatar when no image is provided.
 
@@ -46,6 +46,9 @@ Use the `rounded` prop to change the shape of the avatar to a circle.
 
 Provide a descriptive `alt` attribute for avatar images to ensure they are accessible to screen readers and other
 assistive technologies.
+
+An avatar that shows initials has `role="img"` and takes the full `placeholder` as its accessible name, so a
+screen reader announces "Walter Mitty" rather than "W M".
 
 ## API
 

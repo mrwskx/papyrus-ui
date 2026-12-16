@@ -230,7 +230,9 @@ export function AllInteractiveCombinations(args: TagProps) {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-sm font-medium mb-2">Basic Interactive Tags</h3>
+        <h3 className="text-body-sm-primary-bold mb-2">
+          Basic Interactive Tags
+        </h3>
         <div className="flex flex-wrap gap-2">
           <Tag
             {...args}
@@ -263,7 +265,7 @@ export function AllInteractiveCombinations(args: TagProps) {
       </div>
 
       <div>
-        <h3 className="text-sm font-medium mb-2">With Icons</h3>
+        <h3 className="text-body-sm-primary-bold mb-2">With Icons</h3>
         <div className="flex flex-wrap gap-2">
           <Tag
             {...args}
@@ -299,7 +301,7 @@ export function AllInteractiveCombinations(args: TagProps) {
       </div>
 
       <div>
-        <h3 className="text-sm font-medium mb-2">Different Variants</h3>
+        <h3 className="text-body-sm-primary-bold mb-2">Different Variants</h3>
         <div className="flex flex-wrap gap-2">
           <Tag
             {...args}

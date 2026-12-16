@@ -327,6 +327,20 @@
   --text-caption--font-weight: 400;
   --text-caption--letter-spacing: 0.024em;
 
+  --text-caption-bold: 0.75rem;
+  --text-caption-bold--line-height: 1.2;
+  --text-caption-bold--font-weight: 600;
+  --text-caption-bold--letter-spacing: 0.024em;
+
+  /*
+   * Avatar initials scale with the avatar box (its query container), with
+   * the caption size as a floor, so any box size gets matching text.
+   */
+  --text-initials: max(0.75rem, 44cqi);
+  --text-initials--line-height: 1;
+  --text-initials--font-weight: 600;
+  --text-initials--letter-spacing: 0.012em;
+
   --text-label: 1rem;
   --text-label--line-height: 1.2;
   --text-label--font-weight: 600;
@@ -481,6 +495,13 @@
    * to Tailwind's own size variable with a literal fallback (ADR-0002).
    */
   --pp-tooltip-max-width: var(--container-2xs, 18rem);
+
+  /*
+   * Icon's default size (#274). `1em` resolves where Icon reads it, so an
+   * inline icon follows its text. A container that sizes icons it does not
+   * render, such as InputAction, sets it.
+   */
+  --pp-icon-size: 1em;
 }
 
 /*
@@ -982,7 +1003,7 @@
 }
 
 @utility checkbox-input {
-  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-mark;
+  @apply appearance-none relative inline-block w-4 h-4 border border-control bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-mark;
   -webkit-appearance: none;
   -moz-appearance: none;
   vertical-align: -0.125em;
@@ -1042,7 +1063,7 @@
 }
 
 @utility radio-input {
-  @apply appearance-none relative inline-block w-4 h-4 border border-control leading-none bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-pill;
+  @apply appearance-none relative inline-block w-4 h-4 border border-control bg-sunken inset-shadow-recessed transition select-none cursor-pointer rounded-pill;
   -webkit-appearance: none;
   -moz-appearance: none;
   vertical-align: -0.125em;

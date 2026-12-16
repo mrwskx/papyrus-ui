@@ -82,7 +82,11 @@ export function Alert({
       )}
       role={role}
     >
-      <Icon className={cn('text-2xl', iconVariantClasses[variant])}>
+      {/* A minimum, not a fixed size, so a larger custom icon such as an
+          Avatar keeps its own size. */}
+      <Icon
+        className={cn('size-auto min-w-6 min-h-6', iconVariantClasses[variant])}
+      >
         {icon ?? <IconComponent size="1em" />}
       </Icon>
 

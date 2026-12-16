@@ -82,12 +82,12 @@ export const CustomContent = Template.bind({});
 
 CustomContent.args = {
   content: (
-    <Icon className="text-danger text-lg">
+    <Icon className="text-danger size-4.5">
       <BiSolidError />
     </Icon>
   ),
   children: (
-    <IconButton title="Notifications">
+    <IconButton title="Notifications" variant="tertiary">
       <BiBell />
     </IconButton>
   ),

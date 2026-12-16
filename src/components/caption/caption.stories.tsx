@@ -18,4 +18,11 @@ Basic.args = {
   children: 'This is a caption',
 };
 
+export const Bold = Template.bind({});
+
+Bold.args = {
+  children: 'This is a bold caption',
+  bold: true,
+};
+
 export default meta;

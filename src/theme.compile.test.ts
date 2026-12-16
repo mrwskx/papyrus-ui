@@ -5,8 +5,10 @@ import path from 'node:path';
 // A theme utility (typography size), a theme color with an opacity modifier,
 // a component class built with `@apply`, and the focus ring — see #221.
 // A shared radius role, a shared shadow role and the inset shadow role — see #227.
+// The caption bold role — see #274.
 const CANDIDATES = [
   'text-h1-sans',
+  'text-caption-bold',
   'bg-primary-500/50',
   'input-base',
   'ring-focus',
@@ -29,6 +31,7 @@ describe('theme.css on tailwindcss 4', () => {
     const css = result.build(CANDIDATES);
 
     expect(css).toContain('.text-h1-sans');
+    expect(css).toContain('.text-caption-bold');
     expect(css).toContain('.bg-primary-500\\/50');
     expect(css).toContain('.input-base');
     expect(css).toContain('.ring-focus');

@@ -108,6 +108,18 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: '0.024em'
+  caption-bold:
+    fontFamily: "'DM Sans', ui-sans-serif, system-ui, sans-serif"
+    fontSize: '0.75rem'
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: '0.024em'
+  initials:
+    fontFamily: "'DM Sans', ui-sans-serif, system-ui, sans-serif"
+    fontSize: 'max(0.75rem, 44cqi)'
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: '0.012em'
   code-md:
     fontFamily: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: '0.875rem'
@@ -269,6 +281,8 @@ Each status hue follows the same structure as cobalt: a solid fill (600), a stro
 - **Button** (600, 0.875rem, 1.2, 0.024em): button and menu labels.
 - **Label** (600, 1rem, 1.2, 0.024em): form field labels.
 - **Caption** (400, 0.75rem, 1.2, 0.024em): captions, hints and tag text.
+- **Caption bold** (600, 0.75rem, 1.2, 0.024em): badge text and short labels at caption size.
+- **Initials** (600, 44% of the avatar's width with a 0.75rem floor, 1, 0.012em): avatar initials. The size comes from the avatar box, so every avatar size gets matching text.
 - **Code** (400, 0.75rem or 0.875rem, 1.6, no tracking): inline code and code blocks.
 
 ### Named Rules
@@ -371,6 +385,7 @@ Fill-less. Cobalt text that steps darker on press and underlines on hover in lig
 - **Do** check every new state in both themes against 4.5:1 for text and 3:1 for edges, marks and the focus ring.
 - **Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.
 - **Do** let press apply instantly (`active:duration-0`) and ease the release.
+- **Do** size icons and avatars with `size-*`. An inline icon stays at `1em` and follows its text role.
 
 ### Don't:
 
@@ -378,4 +393,5 @@ Fill-less. Cobalt text that steps darker on press and underlines on hover in lig
 - **Don't** use steel, moss, ochre or brick for anything other than info, success, warning and danger.
 - **Don't** add a second accent color to any component in the kit.
 - **Don't** reuse a hover or press token to show a selected, checked or open state.
+- **Don't** size an icon or avatar with a font size (`text-lg`, `text-2xl`).
 - **Don't** change a control's border on focus. The ring alone marks focus, so it never merges with the edge.
