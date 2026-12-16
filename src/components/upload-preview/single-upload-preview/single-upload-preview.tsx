@@ -33,7 +33,6 @@ const rootBaseClasses = [
 ];
 
 const rootValidClasses = [
-  'focus-visible:border-primary',
   'focus-visible:text-primary',
   'focus-visible:ring-focus',
 ];

@@ -65,14 +65,14 @@ const interactiveStyles = [
   'border-control',
   'cursor-text',
   'hover:bg-sunken-hover',
-  'focus-within:border-primary focus-within:ring-4 focus-within:ring-focus',
+  'focus-within:ring focus-within:ring-focus',
 ];
 
 const invalidStyles = [
   'border-danger',
   'cursor-text',
   'hover:bg-sunken-hover',
-  'focus-within:ring-4 focus-within:ring-danger',
+  'focus-within:ring focus-within:ring-danger',
 ];
 
 const disabledStyles = ['border-default', 'cursor-default'];

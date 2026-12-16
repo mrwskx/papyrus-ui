@@ -115,17 +115,15 @@ typography:
     lineHeight: 1.6
     letterSpacing: '0em'
 rounded:
-  checkbox: '0.25rem'
+  mark: '0.25rem'
   skeleton: '0.25rem'
   control: '0.375rem'
   tag: '0.375rem'
   tooltip: '0.375rem'
   code: '0.375rem'
-  alert: '0.5rem'
+  block: '0.5rem'
   snackbar: '0.5rem'
-  codeblock: '0.5rem'
-  dialog: '0.75rem'
-  listbox: '0.75rem'
+  floating: '0.75rem'
   pill: '9999px'
 spacing:
   '1': '0.25rem'
@@ -187,12 +185,12 @@ components:
   listbox:
     backgroundColor: '{colors.canvas}'
     textColor: '{colors.text-default}'
-    rounded: '{rounded.listbox}'
+    rounded: '{rounded.floating}'
     padding: '0.375rem'
   checkbox-checked:
     backgroundColor: '{colors.primary}'
     textColor: '{colors.text-on-emphasis}'
-    rounded: '{rounded.checkbox}'
+    rounded: '{rounded.mark}'
     size: '1rem'
 ---
 
@@ -232,7 +230,7 @@ A muted, cool palette: cobalt ink on slate paper, with four earthy status hues h
 - **Steel** (`info`, `info-muted`): information.
 - **Moss** (`success`, `success-muted`): success.
 - **Ochre** (`warning`, `warning-muted`): warning.
-- **Brick** (`danger`, `danger-muted`): danger, errors and destructive actions. In light mode the danger focus ring is brick at 80% opacity.
+- **Brick** (`danger`, `danger-muted`): danger, errors and destructive actions, and the focus ring of an invalid field.
 
 Each status hue follows the same structure as cobalt: a solid fill (600), a strong fill (700, hovering to 600, pressing to 800), a muted tint (50, pressing to 100), muted text (800) and a muted border (300).
 
@@ -308,9 +306,9 @@ Exact values for both themes are in `.impeccable/design.json`.
 
 ## Shapes
 
-Corners are small and functional. Controls, tags, tooltips and inline code use a 6px radius (`rounded.control`). Alerts, snackbars and code blocks use 8px. Floating containers (dialogs and listboxes) use 12px, so a container's corner always reads softer than the controls inside it. Checkboxes and skeletons use 4px. Buttons and inputs offer a pill option (`rounded` prop), which radios and slider thumbs always use.
+Corners are small and functional. Controls, tags, tooltips and inline code use a 6px radius (`rounded.control`). Alerts, snackbars and code blocks use 8px (`rounded.block`). Floating containers (dialogs, listboxes and popovers) use 12px (`rounded.floating`), so a container's corner always reads softer than the controls inside it. Checkboxes and skeletons use 4px (`rounded.mark`). Buttons and inputs offer a pill option (`rounded` prop), which radios and slider thumbs always use.
 
-Borders are 1px. A control's edge uses `border-control` to meet 3:1; containers and dividers use the quieter `border-default`. Focus is a 3px ring of translucent cobalt (4px around inputs), so the ring picks up the hue of what it sits on while staying above 3:1.
+Borders are 1px. A control's edge uses `border-control` to meet 3:1; containers and dividers use the quieter `border-default`. Focus is a 3px opaque ring, the same on every control: cobalt 500 in light, the scale's most saturated step, and cobalt 400 in dark. It meets 3:1 on every surface. The ring is always one step lighter than the cobalt border it can sit next to.
 
 ## Components
 
@@ -321,12 +319,12 @@ Crisp, solid and predictable. A raised control in every variant.
 - **Shape:** gently rounded (6px), or a pill with `rounded`.
 - **Primary:** cobalt strong fill with white label text, resting on `shadow-control`. Hover lifts to cobalt and adds `shadow-hover`; press sinks to cobalt deep and drops the shadow.
 - **Status variants (info, success, warning, danger):** the same structure on each status hue's strong fill.
-- **Secondary:** transparent with a muted cobalt border and cobalt text, gaining a pale wash on hover.
+- **Secondary:** transparent with a cobalt border and cobalt text, gaining a pale wash on hover. The border (`border-primary`: cobalt 600 in light, 500 in dark) sits one step darker than the focus ring, so on focus the ring reads as a lighter halo around a firm edge.
 - **Tertiary:** slate control fill with a neutral border and default text.
 - **Plain:** no fill or border; a translucent layer appears on hover and press.
 - **Ghost:** for use on emphasis fills; white border and text with translucent white and black layers.
 - **Disabled:** solid variants switch to the disabled fill; outlined variants drop to 40% opacity.
-- **Focus:** 3px translucent cobalt ring on `focus-visible` only.
+- **Focus:** 3px cobalt ring on `focus-visible` only.
 
 ### Tags
 
@@ -336,8 +334,8 @@ The button's quieter sibling: the same variants, as muted tints with matching bo
 
 - **Style:** recessed. A slate 50 well with an inset shadow and a 1px slate 500 edge, 6px radius.
 - **Hover:** the well lightens to white.
-- **Focus:** the edge turns cobalt and a 4px translucent cobalt ring appears around the whole field.
-- **Error:** brick edge, and a brick ring on focus.
+- **Focus:** the edge stays slate and the 3px focus ring appears around the whole field. The slate hairline keeps the ring distinct from the well; a cobalt edge would merge with the ring into one band.
+- **Error:** brick edge, and a brick ring on focus, so the error stays visible while the field is being fixed.
 - **Disabled:** quiet default border, with text and placeholder at 40% opacity.
 
 ### Checkboxes and Radios
@@ -380,3 +378,4 @@ Fill-less. Cobalt text that steps darker on press and underlines on hover in lig
 - **Don't** use steel, moss, ochre or brick for anything other than info, success, warning and danger.
 - **Don't** add a second accent color to any component in the kit.
 - **Don't** reuse a hover or press token to show a selected, checked or open state.
+- **Don't** change a control's border on focus. The ring alone marks focus, so it never merges with the edge.

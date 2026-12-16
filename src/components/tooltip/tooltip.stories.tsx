@@ -55,7 +55,7 @@ export const CustomMaxWidth = Template.bind({});
 
 CustomMaxWidth.args = {
   title: LONG_TITLE,
-  className: '[--container-tooltip:24rem]',
+  className: '[--pp-tooltip-max-width:24rem]',
   isOpen: true,
 };
 

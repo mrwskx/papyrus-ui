@@ -57,6 +57,24 @@ describe('IconButton', () => {
 
         expect(screen.getByTestId(testId)).toBeInTheDocument();
       });
+
+      it('Then it should show the focus ring on keyboard focus', () => {
+        render(
+          <IconButton
+            aria-label="Profile"
+            avatar={
+              <Avatar>
+                <img alt="Profile" src="https://i.pravatar.cc/300" />
+              </Avatar>
+            }
+          />,
+        );
+
+        expect(screen.getByRole('button', { name: 'Profile' })).toHaveClass(
+          'focus-visible:ring',
+          'focus-visible:ring-focus',
+        );
+      });
     });
   });
 
