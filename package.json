@@ -23,7 +23,11 @@
       "import": "./dist/es/index.js",
       "default": "./dist/es/index.js"
     },
-    "./theme.css": "./dist/theme.css"
+    "./theme.css": "./dist/theme.css",
+    "./eslint": {
+      "types": "./dist/eslint.d.ts",
+      "default": "./dist/eslint.js"
+    }
   },
   "publishConfig": {
     "access": "public"
@@ -48,9 +52,19 @@
     "validate-skills": "tsx scripts/validate-skills/index.ts"
   },
   "peerDependencies": {
+    "eslint": ">=9",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
     "react": ">=18.2.0",
     "react-dom": ">=18.2.0",
     "tailwindcss": "^4"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "eslint-plugin-better-tailwindcss": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.7",
@@ -89,6 +103,7 @@
     "eslint": "^10.8.1",
     "eslint-config-airbnb-extended": "^3.2.0",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-storybook": "^10.6.7",
     "globals": "^15.0.0",
     "husky": "^9.1.7",

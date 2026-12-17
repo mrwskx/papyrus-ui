@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T18:33:59Z",
+  "generatedAt": "2026-12-17T15:32:19Z",
   "title": "Design System: Papyrus UI",
   "extensions": {
     "colorMeta": {
@@ -817,7 +817,7 @@
       },
       {
         "name": "The Token-Only Rule",
-        "body": "Components read shared and component tokens, never a hex value, a base palette step, an opacity modifier or a one-off value. The legacy numeric scale utilities (`bg-primary-500` and the like) exist only until they are removed and must not be used.",
+        "body": "Components read shared and component tokens, never a hex value, a base palette step, an opacity modifier or a one-off value. The numeric scale utilities (`bg-primary-500` and the like) are gone, and the `papyrus-ui/eslint` preset rejects Tailwind's palette, radius, shadow and typography scales in class strings.",
         "section": "colors"
       },
       {

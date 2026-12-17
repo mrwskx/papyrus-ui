@@ -5,6 +5,9 @@ import prettier from 'eslint-config-prettier/flat';
 import storybook from 'eslint-plugin-storybook';
 import tseslint from 'typescript-eslint';
 
+// eslint-disable-next-line import-x/extensions -- Node's ESM loader needs the extension on a relative import
+import { papyrus } from './src/eslint.js';
+
 /**
  * ESLint 10 removed `context.getSourceCode()` and `context.getFilename()`.
  * eslint-plugin-react@7.37.5 still calls both — `forward-ref-uses-ref` and
@@ -329,6 +332,12 @@ export default [
     rules: {
       'import-x/no-default-export': 'off',
     },
+  },
+
+  {
+    // The preset apps opt into, on this repo's own components and docs.
+    ...papyrus({ entryPoint: '.storybook/style.css' }),
+    files: ['src/**/*.tsx', '.storybook/**/*.tsx'],
   },
 
   ...storybook.configs['flat/recommended'],

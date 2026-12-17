@@ -78,7 +78,7 @@ const preview: Preview = {
         h2: ({ className, ...props }: ComponentProps<typeof Heading>) => (
           <Heading
             className={cn(
-              'sb-unstyled mt-10 mb-4 pb-1 border-b border-neutral-300 first:mt-0',
+              'sb-unstyled mt-10 mb-4 pb-1 border-b border-default first:mt-0',
               className,
             )}
             level={2}

@@ -20,17 +20,28 @@ const outputSharedOptions = {
   preserveModulesRoot: 'src',
 };
 
-// `./theme.css` ships as a plain asset: no JS import touches it, so it needs
-// its own emit instead of riding along with a lib entry.
-function emitThemeCss(): Plugin {
+// `./theme.css` and `./eslint` ship as plain assets: no JS import touches
+// them, so they need their own emit instead of riding along with a lib entry.
+// The preset also stays out of `dist/es`, which the theme's `@source` scans,
+// so its patterns don't generate classes in apps.
+const ASSETS = ['theme.css', 'eslint.js', 'eslint.d.ts'];
+
+function emitAssets(): Plugin {
   return {
-    name: 'emit-theme-css',
+    name: 'emit-assets',
     async generateBundle() {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'theme.css',
-        source: await readFile(resolve(__dirname, 'src/theme.css'), 'utf-8'),
-      });
+      await Promise.all(
+        ASSETS.map(async fileName => {
+          this.emitFile({
+            type: 'asset',
+            fileName,
+            source: await readFile(
+              resolve(__dirname, 'src', fileName),
+              'utf-8',
+            ),
+          });
+        }),
+      );
     },
   };
 }
@@ -61,7 +72,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    emitThemeCss(),
+    emitAssets(),
     dts({
       outDir: 'dist/types',
       tsconfigPath: './tsconfig.build.json',

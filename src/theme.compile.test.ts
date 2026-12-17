@@ -9,7 +9,7 @@ import path from 'node:path';
 const CANDIDATES = [
   'text-h1-sans',
   'text-caption-bold',
-  'bg-primary-500/50',
+  'bg-primary-muted/50',
   'input-base',
   'ring-focus',
   'rounded-control',
@@ -32,7 +32,7 @@ describe('theme.css on tailwindcss 4', () => {
 
     expect(css).toContain('.text-h1-sans');
     expect(css).toContain('.text-caption-bold');
-    expect(css).toContain('.bg-primary-500\\/50');
+    expect(css).toContain('.bg-primary-muted\\/50');
     expect(css).toContain('.input-base');
     expect(css).toContain('.ring-focus');
     expect(css).toContain('.rounded-control');
@@ -57,8 +57,8 @@ describe('theme.css on tailwindcss 4', () => {
 });
 
 // Shared color tokens (#226): each is registered for exactly one kind of
-// utility, base tokens generate none, the old scale utilities still work,
-// and overrides keep working through opacity modifiers and plain values.
+// utility, base tokens and the old scales (#232) generate none, and overrides
+// keep working through opacity modifiers and plain values.
 describe('shared color tokens on tailwindcss 4', () => {
   it('generates a utility only for the kind of color a shared token is registered for', async () => {
     const result = await compile(
@@ -111,7 +111,7 @@ describe('shared color tokens on tailwindcss 4', () => {
     expect(css).not.toContain('.text-steel-500');
   });
 
-  it('still generates the old scale utilities', async () => {
+  it("generates none of the old scale utilities, nor Tailwind's neutral scale", async () => {
     const result = await compile(
       '@import "tailwindcss";\n@import "./theme.css";',
       { base: SRC_DIR, onDependency: () => {} },
@@ -120,11 +120,27 @@ describe('shared color tokens on tailwindcss 4', () => {
       'bg-primary-600',
       'text-neutral-500',
       'border-danger-400',
+      'bg-info-50',
+      'text-success-700',
+      'ring-warning-300',
     ]);
 
-    expect(css).toContain('.bg-primary-600');
-    expect(css).toContain('.text-neutral-500');
-    expect(css).toContain('.border-danger-400');
+    expect(css).not.toMatch(
+      /\.(bg|text|border|ring)-(primary|neutral|info|success|warning|danger)-\d/,
+    );
+  });
+
+  it('puts body on the canvas with default text', async () => {
+    const result = await compile(
+      '@import "tailwindcss";\n@import "./theme.css";',
+      { base: SRC_DIR, onDependency: () => {} },
+    );
+    const css = result.build([]);
+    const body = /\n\s*body \{([^}]*)\}/.exec(css)?.[1];
+
+    expect(body).toContain('background-color: var(--pp-bg-canvas);');
+    expect(body).toContain('color: var(--pp-fg-default);');
+    expect(body).toContain('font-family: var(--font-sans);');
   });
 
   it('applies an opacity modifier to a shared token', async () => {
@@ -135,18 +151,20 @@ describe('shared color tokens on tailwindcss 4', () => {
     const css = result.build(['bg-primary/50']);
 
     expect(css).toContain(
-      'color-mix(in oklab, var(--background-color-primary) 50%, transparent)',
+      'color-mix(in oklab, var(--pp-bg-primary) 50%, transparent)',
     );
   });
 
-  it('resolves a shared token through a plain var() so overriding it with a hex color takes effect', async () => {
+  // Inline, so the var() resolves on the element: a nested theme scope and an
+  // instance override both reach it (ADR-0008).
+  it('reads the per-theme token on the element itself', async () => {
     const result = await compile(
       '@import "tailwindcss";\n@import "./theme.css";',
       { base: SRC_DIR, onDependency: () => {} },
     );
     const css = result.build(['text-primary']);
 
-    expect(css).toContain('color: var(--text-color-primary);');
+    expect(css).toContain('color: var(--pp-fg-primary);');
   });
 
   it('points the focus ring at the shared focus ring token', async () => {
@@ -156,7 +174,7 @@ describe('shared color tokens on tailwindcss 4', () => {
     );
     const css = result.build(['ring-focus']);
 
-    expect(css).toContain('--tw-ring-color: var(--ring-color-focus);');
+    expect(css).toContain('--tw-ring-color: var(--pp-ring-focus);');
   });
 });
 
@@ -251,12 +269,10 @@ describe('component tokens on tailwindcss 4', () => {
     return result.build(candidates);
   }
 
-  it('still generates bg-skeleton, through the shared background-color namespace', async () => {
+  it('still generates bg-skeleton, through the component token', async () => {
     const css = await build(['bg-skeleton']);
 
-    expect(css).toContain(
-      'background-color: var(--background-color-skeleton);',
-    );
+    expect(css).toContain('background-color: var(--pp-skeleton-bg);');
   });
 
   it('reads the scrollbar thumb token for scrollbar-color and the webkit thumb', async () => {
