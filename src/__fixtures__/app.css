@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import '../theme.css';
+
+@theme inline {
+  --background-color-hero: var(--app-bg-hero);
+}
+
+:root,
+.light {
+  --app-bg-hero: var(--pp-cobalt-100);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --app-bg-hero: var(--pp-cobalt-900);
+  }
+}
+
+.dark {
+  --app-bg-hero: var(--pp-cobalt-900);
+}

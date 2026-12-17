@@ -17,6 +17,10 @@ _Avoid_: semantic token, global token
 A token named after one component, for a value that apps are likely to change for that component everywhere.
 _Avoid_: local token, component variable
 
+**App token**:
+A token an app declares in its own CSS, with a value for each theme, for a color no shared token covers. Base tokens and raw colors appear only in its declaration.
+_Avoid_: custom color, brand color, local token
+
 **Instance override**:
 New values for the tokens a component reads, set on one element so that only that element and its contents change.
 _Avoid_: custom variant, inline theme

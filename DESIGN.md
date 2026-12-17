@@ -266,7 +266,7 @@ Each status hue follows the same structure as cobalt: a solid fill (600), a stro
 
 **The Status Hue Rule.** Steel, moss, ochre and brick appear only to carry info, success, warning and danger meaning. They are never decoration.
 
-**The Token-Only Rule.** Components read shared and component tokens, never a hex value, a base palette step, an opacity modifier or a one-off value. The legacy numeric scale utilities (`bg-primary-500` and the like) exist only until they are removed and must not be used.
+**The Token-Only Rule.** Components read shared and component tokens, never a hex value, a base palette step, an opacity modifier or a one-off value. The numeric scale utilities (`bg-primary-500` and the like) are gone, and the `papyrus-ui/eslint` preset rejects Tailwind's palette, radius, shadow and typography scales in class strings.
 
 ## Typography
 

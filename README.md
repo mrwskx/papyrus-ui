@@ -12,7 +12,7 @@ A modern React UI kit with fundamental components built on Tailwind CSS, designe
 - 🎨 **Design System**: Consistent, accessible components following modern design principles
 - ⚡ **Tailwind CSS**: Built with Tailwind CSS for rapid styling and customization
 - 🎯 **TypeScript**: Full TypeScript support with comprehensive type definitions
-- 🔧 **Customizable**: Easy theming and customization through Tailwind config
+- 🔧 **Customizable**: Theming and customization through CSS tokens
 - 📱 **Responsive**: Mobile-first responsive design out of the box
 
 ## Quick Start
@@ -139,30 +139,159 @@ The library includes a comprehensive set of 40+ components organized into logica
 - **Alert** - Prominent notification for critical messages
 - **Loader** - Loading indicator in various sizes
 
-## Customization
+## Styling your app
 
-### Theme Customization
+Style your own layout with the same shared tokens the components read, so it follows the
+theme with them. `papyrus-ui/theme.css` already puts `body` on `canvas` with the default text
+color and the sans font.
 
-You can customize the design system by extending the theme in your CSS entry point:
+### Surfaces
+
+| Role      | Utility      | For                                                  |
+| --------- | ------------ | ---------------------------------------------------- |
+| `canvas`  | `bg-canvas`  | The page itself                                      |
+| `sunken`  | `bg-sunken`  | Wells, code and recessed side regions                |
+| `raised`  | `bg-raised`  | In-flow cards and panels                             |
+| `overlay` | `bg-overlay` | Floating layers you build yourself, such as a drawer |
+
+Separate neighboring surfaces with `border-default` or a shadow role (`shadow-raised`,
+`shadow-popover`, `shadow-dialog`), never with a fill alone: in light mode `raised` and
+`overlay` may share the canvas fill. A region filled with `bg-emphasis`, such as an accent
+sidebar, holds controls in their `ghost` variant.
+
+```tsx
+import { Menu } from 'papyrus-ui';
+
+function AppShell({ children }) {
+  return (
+    <div className="flex min-h-screen">
+      <nav className="w-64 bg-emphasis p-3">
+        <Menu variant="ghost">
+          <Menu.Item selected>Overview</Menu.Item>
+          <Menu.Item>Reports</Menu.Item>
+          <Menu.Item>Settings</Menu.Item>
+        </Menu>
+      </nav>
+
+      <div className="flex-1">
+        <header className="border-b border-default px-6 py-3">…</header>
+        <main className="p-6">
+          <section className="bg-raised shadow-raised rounded-block p-4">
+            {children}
+          </section>
+        </main>
+      </div>
+    </div>
+  );
+}
+```
+
+### App tokens
+
+A color no shared token covers, such as a hero banner, is an app token: declare it in your
+CSS with a light and a dark value, and use its utility in markup. Base tokens
+(`--pp-cobalt-100`) and raw colors belong in that declaration, never in a class string.
 
 ```css
 @import 'tailwindcss';
 @import 'papyrus-ui/theme.css';
 
-@theme {
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-secondary-50: #f8fafc;
-  --color-secondary-100: #f1f5f9;
-  --color-secondary-500: #64748b;
-  --color-secondary-600: #475569;
-  --color-secondary-700: #334155;
-  --radius-xl: 1rem;
+/* `inline`, so the utility reads the variable on the element and follows nested themes. */
+@theme inline {
+  --background-color-hero: var(--app-bg-hero);
+}
+
+:root,
+.light {
+  --app-bg-hero: var(--pp-cobalt-100);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --app-bg-hero: var(--pp-cobalt-900);
+  }
+}
+
+.dark {
+  --app-bg-hero: var(--pp-cobalt-900);
 }
 ```
+
+```tsx
+<section className="bg-hero p-6">…</section>
+```
+
+### Lint preset
+
+`papyrus-ui/eslint` keeps class strings on tokens. It rejects Tailwind's palette
+(`bg-gray-500`, `text-white`), arbitrary colors (`bg-[#ffdd00]`), base tokens
+(`bg-(--pp-cobalt-800)`), Tailwind's radius, shadow and typography scales (`rounded-lg`,
+`shadow-md`, `text-sm`, `font-medium`, `leading-none`), and arbitrary properties that set a
+color or shadow token (`[--pp-bg-primary:red]`). Spacing, sizing and layout utilities
+(`p-3`, `w-64`) stay allowed. It reads class strings only, never CSS or the `style` prop.
+
+```bash
+npm install -D eslint eslint-plugin-better-tailwindcss
+```
+
+```js
+// eslint.config.js
+import { papyrus } from 'papyrus-ui/eslint';
+
+export default [
+  // …your own config, including a parser for JSX
+  {
+    ...papyrus({ entryPoint: 'src/index.css' }), // the file that imports the theme
+    files: ['src/**/*.{jsx,tsx}'],
+  },
+];
+```
+
+## Customization
+
+### Global overrides
+
+Set the `--pp-*` tokens in your own stylesheet, after the theme import. A token that varies by
+theme (a color or a shadow) takes a value in each theme block, as an app token does; radius
+and size tokens are set once:
+
+```css
+:root {
+  --pp-radius-control: 0.25rem;
+  --pp-tooltip-max-width: 20rem;
+}
+```
+
+### Instance overrides
+
+To restyle one element, such as a one-off "Buy me a coffee" button, write a CSS class that sets
+the tokens the component reads, for every state and both themes, and pass it through
+`className`:
+
+```css
+.coffee-button {
+  --pp-bg-primary-strong: var(--pp-ochre-400);
+  --pp-bg-primary-strong-hover: var(--pp-ochre-300);
+  --pp-bg-primary-strong-press: var(--pp-ochre-500);
+  --pp-fg-on-emphasis: var(--pp-slate-950);
+
+  @variant dark {
+    --pp-bg-primary-strong: var(--pp-ochre-500);
+    --pp-bg-primary-strong-hover: var(--pp-ochre-400);
+    --pp-bg-primary-strong-press: var(--pp-ochre-600);
+  }
+}
+```
+
+```tsx
+<Button className="coffee-button">Buy me a coffee</Button>
+```
+
+A token that doesn't vary by theme, such as a radius or a size, may be set inline with an
+arbitrary property: `<Tooltip className="[--pp-tooltip-max-width:24rem]">`. Use `style` to set
+a `--pp-*` token only for a color known at runtime, such as a user's chosen accent. Overlays
+render in a portal, so set an override on their content through that component's `className`,
+not on a wrapper around the trigger.
 
 ### Component Variants
 
@@ -180,12 +309,17 @@ Most components support multiple variants and sizes:
 <Button size="lg">Large</Button>
 ```
 
+## Dark mode
+
+The theme follows the system setting with no script. Add `.light` or `.dark` to any element,
+`<html>` included, to override it for that element and its contents. The theme stylesheet
+ships a matching `dark` variant, so your own `dark:` utilities and `@variant dark` blocks follow
+the same rule with no setup.
+
 ## Browser Support
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+Papyrus UI supports the browsers Tailwind CSS 4 supports: Safari 16.4+, Chrome 111+ and
+Firefox 128+.
 
 ## License
 

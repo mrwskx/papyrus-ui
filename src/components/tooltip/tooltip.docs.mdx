@@ -62,11 +62,11 @@ The maximum width comes from the `--pp-tooltip-max-width` component token. Set i
 </Tooltip>
 ```
 
-To change every tooltip in your app, set the variable in your own theme:
+To change every tooltip in your app, set the token in your own stylesheet:
 
 ```css
-@theme {
-  --container-tooltip: 20rem;
+:root {
+  --pp-tooltip-max-width: 20rem;
 }
 ```
 

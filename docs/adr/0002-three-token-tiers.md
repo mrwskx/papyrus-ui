@@ -1,5 +1,7 @@
 # Three token tiers; components use only shared and component tokens
 
+Superseded in part by [ADR-0008](./0008-apps-style-their-layouts-with-shared-tokens.md): apps no longer reach base tokens through arbitrary values.
+
 Base tokens are CSS variables named by hue (`--pp-cobalt-600`) and have no Tailwind
 utilities. A component therefore cannot reach them. An app can, through an arbitrary value
 (`bg-(--pp-cobalt-800)`), for a custom surface no shared token covers, and keeps
