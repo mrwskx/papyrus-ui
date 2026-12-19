@@ -449,6 +449,13 @@
    * render, such as InputAction, sets it.
    */
   --pp-icon-size: 1em;
+
+  /*
+   * Bootstrap's pattern: a stripe is this share of the text color, mixed on the
+   * row itself, so it follows every theme scope from one declaration. 7% puts
+   * it near the middle between the surface and the row border in both themes.
+   */
+  --pp-table-stripe-factor: 7%;
 }
 
 /*
@@ -1274,7 +1281,11 @@
 
 @utility table-striped {
   & tr:nth-of-type(2n) {
-    @apply bg-sunken;
+    background-color: color-mix(
+      in srgb,
+      var(--pp-fg-default) var(--pp-table-stripe-factor),
+      transparent
+    );
   }
 }
 

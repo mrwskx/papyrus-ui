@@ -70,6 +70,10 @@ it, no class string stand in.
 
 Older assertion fix on next touch of its file — no sweep.
 
+## Storybook docs
+
+A component's API goes through `<PropsTable>` (`.storybook/PropsTable.tsx`), never Storybook's `<ArgTypes>` or `<Controls>`, and any other table in a docs page is a Papyrus `<Table className="sb-unstyled">` — Storybook's unlayered docs CSS overrides `@layer utilities`, so without `sb-unstyled` it restyles the table. Size and striping follow the Table docs' **Guidelines**.
+
 ## Scripts
 
 One directory per script, named for script. `index.ts` = I/O composition root. Pure logic in `<name>.utils.ts`. Test colocated `<name>.utils.test.ts` — cover `.utils`, not `index.ts`.

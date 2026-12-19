@@ -15,3 +15,9 @@ declare module 'jest-axe' {
 }
 
 declare module 'jest-axe/extend-expect';
+
+// Vite's `?raw` suffix imports a file as a string (used by Storybook docs).
+declare module '*?raw' {
+  const content: string;
+  export default content;
+}

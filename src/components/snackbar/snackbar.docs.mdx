@@ -1,7 +1,9 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Snackbar, { Basic, Placement, Stacked } from './snackbar.stories';
 import * as ItemStories from './snackbar-item/snackbar-item.stories';
 import { SnackbarItem } from './snackbar-item';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Snackbar} />
 
@@ -98,8 +100,8 @@ The message and the description each stay on one line and are cut off with an el
 
 ### Snackbar
 
-<ArgTypes of={Snackbar} />
+<PropsTable of={Snackbar} />
 
 ### Snackbar Item
 
-<ArgTypes of={SnackbarItem} />
+<PropsTable of={SnackbarItem} />

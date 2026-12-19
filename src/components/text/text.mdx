@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Text, {
   Basic,
   SmallText,
@@ -6,6 +6,8 @@ import Text, {
   SecondaryFont,
   BoldText,
 } from './text.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Text} />
 
@@ -67,4 +69,4 @@ Use `bold` property for bold text.
 
 ## API
 
-<ArgTypes />
+<PropsTable />

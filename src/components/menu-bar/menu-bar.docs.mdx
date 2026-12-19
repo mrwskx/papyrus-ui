@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import MenuBar, {
   Basic,
   Size,
@@ -6,6 +6,8 @@ import MenuBar, {
   Collapsed,
   WithDescriptions,
 } from './menu-bar.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={MenuBar} />
 
@@ -63,4 +65,4 @@ See more details at [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/a
 
 ## API
 
-<ArgTypes />
+<PropsTable />

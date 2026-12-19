@@ -16,6 +16,7 @@ describe('parseThemeTokens', () => {
     expect(token).toEqual({
       name: '--pp-cobalt-600',
       tier: 'base',
+      group: 'cobalt',
       light: '#326eb7',
       dark: '#326eb7',
     });
@@ -28,6 +29,7 @@ describe('parseThemeTokens', () => {
     expect(token).toEqual({
       name: '--pp-fg-default',
       tier: 'shared',
+      group: 'fg',
       light: 'var(--pp-slate-950)',
       dark: 'var(--pp-slate-50)',
     });
@@ -40,6 +42,7 @@ describe('parseThemeTokens', () => {
     expect(token).toEqual({
       name: '--pp-tag-radius',
       tier: 'component',
+      group: 'Tag',
       component: 'Tag',
       light: 'var(--pp-radius-control)',
       dark: 'var(--pp-radius-control)',
@@ -52,6 +55,21 @@ describe('parseThemeTokens', () => {
 
     expect(token?.light).toBe('1em');
     expect(token?.dark).toBe('1em');
+  });
+
+  it('groups a multi-word shared prefix under its whole property', () => {
+    const tokens = parseThemeTokens(THEME_CSS);
+    const token = tokens.find(t => t.name.startsWith('--pp-inset-shadow-'));
+
+    expect(token?.group).toBe('inset-shadow');
+  });
+
+  it('orders a scale by step number, not by string', () => {
+    const steps = parseThemeTokens(THEME_CSS)
+      .filter(t => t.group === 'cobalt')
+      .map(t => t.name);
+
+    expect(steps.slice(0, 2)).toEqual(['--pp-cobalt-50', '--pp-cobalt-100']);
   });
 
   it('never classifies a radius role as a component token', () => {

@@ -7,21 +7,18 @@ import tailwindcss from '@tailwindcss/vite';
 import { mergeConfig } from 'vite';
 import type { UserConfig } from 'vite';
 
-import { parseThemeTokens } from './theme-tokens';
-
 const require = createRequire(import.meta.url);
 
 // A cobalt or slate palette step and its hex value, e.g. `--pp-cobalt-600: #326eb7;`.
 const PALETTE_VARIABLE = /--pp-((?:cobalt|slate)-\d+): (#[\da-f]{6});/g;
 
-async function readThemeCss() {
-  return readFile(new URL('../src/theme.css', import.meta.url), 'utf8');
-}
-
 // Storybook's theme math cannot parse var(), so theme.ts gets the palette's
 // hex values, in the manager and the preview alike.
 async function readPalette() {
-  const css = await readThemeCss();
+  const css = await readFile(
+    new URL('../src/theme.css', import.meta.url),
+    'utf8',
+  );
   return JSON.stringify(
     Object.fromEntries(
       Array.from(css.matchAll(PALETTE_VARIABLE), ([, name, value]) => [
@@ -30,12 +27,6 @@ async function readPalette() {
       ]),
     ),
   );
-}
-
-// The Theming docs page's token reference reads theme.css through this, so
-// it never copies a token's value by hand.
-async function readTokens() {
-  return JSON.stringify(parseThemeTokens(await readThemeCss()));
 }
 
 function getAbsolutePath(value: string): string {
@@ -55,7 +46,6 @@ const config: StorybookConfig = {
     return {
       ...env,
       PAPYRUS_PALETTE: await readPalette(),
-      PAPYRUS_TOKENS: await readTokens(),
     };
   },
   framework: {
@@ -73,7 +63,6 @@ const config: StorybookConfig = {
     return mergeConfig(viteConfig, {
       define: {
         'process.env.PAPYRUS_PALETTE': JSON.stringify(await readPalette()),
-        'process.env.PAPYRUS_TOKENS': JSON.stringify(await readTokens()),
       },
       plugins: [tailwindcss()],
     });

@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 
 import OList, {
   Basic,
@@ -8,6 +8,8 @@ import OList, {
   SmallText,
   WithCustomNumbering,
 } from './o-list.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={OList} />
 
@@ -112,4 +114,4 @@ More info: [https://www.w3.org/WAI/tutorials/page-structure/lists/](https://www.
 
 ## API
 
-<ArgTypes />
+<PropsTable />

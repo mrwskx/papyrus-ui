@@ -1,14 +1,19 @@
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import type { Preview } from '@storybook/react-vite';
 import cn from 'classnames';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
 import { useDarkMode } from 'storybook-dark-mode';
 
-import { Code, Heading, Link, OList, Text, UList } from '../src';
+import { Code, CodeBlock, Heading, Link, OList, Text, UList } from '../src';
 
 import { darkTheme, theme } from './theme';
 
 import './style.css';
+
+interface CodeProps {
+  className?: string;
+  children: string;
+}
 
 function ThemedDocsContainer(props: ComponentProps<typeof DocsContainer>) {
   return <DocsContainer {...props} theme={useDarkMode() ? darkTheme : theme} />;
@@ -48,6 +53,22 @@ const preview: Preview = {
     },
     controls: {
       hideNoControlsWarning: true,
+    },
+    options: {
+      // Onboarding first, in setup order; then components from building blocks
+      // to feedback. Unlisted entries keep their file order.
+      storySort: {
+        order: [
+          'Get started',
+          ['Installation', 'Theming', 'Linting'],
+          'Typography',
+          'Layout',
+          'Inputs',
+          'Navigation',
+          'Data Display',
+          'Feedback',
+        ],
+      },
     },
     docs: {
       container: ThemedDocsContainer,
@@ -99,6 +120,17 @@ const preview: Preview = {
         ),
         code: (props: ComponentProps<typeof Code>) => (
           <Code size="sm" {...props} />
+        ),
+        // A fenced block arrives as <pre><code class="language-x">; without
+        // this, the `code` mapping above renders it as inline code.
+        pre: ({ children }: { children: ReactElement<CodeProps> }) => (
+          <CodeBlock
+            className="sb-unstyled my-4 first:mt-0 last:mb-0"
+            language={children.props.className?.replace('language-', '')}
+            size="sm"
+          >
+            {children.props.children.trimEnd()}
+          </CodeBlock>
         ),
       },
     },

@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 
 import Button, {
   Basic,
@@ -10,6 +10,8 @@ import Button, {
   Rounded,
   AsLink,
 } from './button.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Button} />
 
@@ -97,4 +99,4 @@ More details about accessibility of the Button component can be found [here](htt
 
 ## API
 
-<ArgTypes />
+<PropsTable />

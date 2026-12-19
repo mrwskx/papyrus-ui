@@ -377,6 +377,10 @@ Recessed 1rem wells (4px corners or a full circle) that fill solid cobalt when c
 
 `bg-overlay` fill, 12px radius from `sm` up, `shadow-dialog`, over a 60% slate backdrop. Fullscreen on mobile.
 
+### Tables
+
+Rows divided by default borders. Striped rows follow Bootstrap's pattern: the text color at `--pp-table-stripe-factor` (7%), mixed on the row itself, so a stripe follows every theme scope and sits near the middle between its surface and the row border in both themes. The border always stays the stronger divider. Stripe a table people scan across from about six rows; shorter tables stay plain, and tables stacked into one list share one treatment.
+
 ### Links
 
 Fill-less. Cobalt text that steps darker on press and underlines on hover in light mode.

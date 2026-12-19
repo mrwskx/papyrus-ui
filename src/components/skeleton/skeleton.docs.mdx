@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Skeleton, { Basic } from './skeleton.stories';
 import * as AvatarSkeletonStories from './avatar-skeleton/avatar-skeleton.stories';
 import * as ButtonSkeletonStories from './button-skeleton/button-skeleton.stories';
@@ -12,6 +12,8 @@ import * as ListSkeletonStories from './list-skeleton/list-skeleton.stories';
 import * as RadioSkeletonStories from './radio-skeleton/radio-skeleton.stories';
 import * as RangeSkeletonStories from './range-skeleton/range-skeleton.stories';
 import * as TextSkeletonStories from './text-skeleton/text-skeleton.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Skeleton} />
 
@@ -106,32 +108,32 @@ The control skeletons take the size and radius of the component they stand in fo
 
 ### Skeleton
 
-<ArgTypes of={Skeleton} />
+<PropsTable of={Skeleton} />
 
 ### TextSkeleton
 
-<ArgTypes of={TextSkeletonStories.default} />
+<PropsTable of={TextSkeletonStories.default} />
 
 ### HeadingSkeleton
 
-<ArgTypes of={HeadingSkeletonStories.default} />
+<PropsTable of={HeadingSkeletonStories.default} />
 
 ### ListSkeleton
 
-<ArgTypes of={ListSkeletonStories.default} />
+<PropsTable of={ListSkeletonStories.default} />
 
 ### ButtonSkeleton
 
-<ArgTypes of={ButtonSkeletonStories.default} />
+<PropsTable of={ButtonSkeletonStories.default} />
 
 ### IconButtonSkeleton
 
-<ArgTypes of={IconButtonSkeletonStories.default} />
+<PropsTable of={IconButtonSkeletonStories.default} />
 
 ### InputSkeleton
 
-<ArgTypes of={InputSkeletonStories.default} />
+<PropsTable of={InputSkeletonStories.default} />
 
 ### AvatarSkeleton
 
-<ArgTypes of={AvatarSkeletonStories.default} />
+<PropsTable of={AvatarSkeletonStories.default} />

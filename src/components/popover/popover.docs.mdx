@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Popover, {
   Basic,
   Placement,
@@ -6,6 +6,8 @@ import Popover, {
   OpenControlled,
   WithArrow,
 } from './popover.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Popover} />
 
@@ -65,4 +67,4 @@ Add `Popover.Arrow` inside `Popover.Content` and give it the same fill as the pa
 
 ## Component API
 
-<ArgTypes of={Popover} />
+<PropsTable of={Popover} />

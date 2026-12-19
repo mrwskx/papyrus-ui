@@ -1,5 +1,7 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Icon, { Basic, Sizes, Inline } from './icon.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Icon} />
 
@@ -37,4 +39,4 @@ Without a `size-*` class, the Icon is `1em`, so next to text it follows that tex
 
 ## Component API
 
-<ArgTypes of={Icon} />
+<PropsTable of={Icon} />

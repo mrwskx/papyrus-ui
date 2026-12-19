@@ -1,4 +1,4 @@
-import { Meta, ArgTypes, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import IconButton, {
   Basic,
   Rounded,
@@ -6,6 +6,8 @@ import IconButton, {
   Variants,
   WithAvatar,
 } from './icon-button.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={IconButton} />
 
@@ -73,4 +75,4 @@ See more details in [WAI-ARIA Authoring Practices](https://www.w3.org/TR/wai-ari
 
 ## API
 
-<ArgTypes />
+<PropsTable />

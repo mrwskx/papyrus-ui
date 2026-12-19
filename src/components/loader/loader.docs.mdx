@@ -1,5 +1,7 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Loader, { Basic, Sizes, Colors, WithText } from './loader.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Loader} />
 
@@ -48,4 +50,4 @@ When a visible label explains what is loading, hide the Loader from assistive te
 
 ## Component API
 
-<ArgTypes of={Loader} />
+<PropsTable of={Loader} />

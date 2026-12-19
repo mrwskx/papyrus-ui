@@ -1,4 +1,4 @@
-import { Meta, ArgTypes, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Tag, {
   Basic,
   Sizes,
@@ -13,6 +13,8 @@ import Tag, {
   InteractiveExamples,
   AllInteractiveCombinations,
 } from './tag.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Tag} />
 
@@ -130,4 +132,4 @@ A comprehensive showcase of all possible interactive combinations, including tag
 
 ## API
 
-<ArgTypes />
+<PropsTable />

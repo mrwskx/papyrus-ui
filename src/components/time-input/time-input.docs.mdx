@@ -1,4 +1,4 @@
-import { Meta, ArgTypes, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import TimeInput, {
   Basic,
   Hour12,
@@ -10,6 +10,8 @@ import TimeInput, {
   Invalid,
   Disabled,
 } from './time-input.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={TimeInput} />
 
@@ -96,4 +98,4 @@ For more detailed accessibility guidelines, see [Fluent UI Accessibility Guideli
 
 ## API
 
-<ArgTypes />
+<PropsTable />

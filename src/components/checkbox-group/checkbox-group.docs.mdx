@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import CheckboxGroup, {
   SingleCheckbox,
   Disabled,
@@ -10,6 +10,8 @@ import CheckboxGroup, {
   ColumnLayout,
   Description,
 } from './checkbox-group.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={CheckboxGroup} />
 
@@ -103,4 +105,4 @@ checkboxes while still allowing them to view the selected options.
 
 ## Component API
 
-<ArgTypes />
+<PropsTable />

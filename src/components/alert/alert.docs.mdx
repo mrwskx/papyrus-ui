@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Alert, {
   Basic,
   Variants,
@@ -6,6 +6,8 @@ import Alert, {
   WithCustomIcon,
   WithAvatar,
 } from './alert.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Alert} />
 
@@ -71,4 +73,4 @@ The `icon` can also be an avatar, for example when the message comes from a pers
 
 ## Component API
 
-<ArgTypes of={Alert} />
+<PropsTable of={Alert} />

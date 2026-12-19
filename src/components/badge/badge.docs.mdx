@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Badge, {
   Basic,
   Dot,
@@ -10,6 +10,8 @@ import Badge, {
   CustomContent,
   Standalone,
 } from './badge.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Badge} />
 
@@ -97,4 +99,4 @@ for tooltips.
 
 ## API
 
-<ArgTypes of={Badge} />
+<PropsTable of={Badge} />

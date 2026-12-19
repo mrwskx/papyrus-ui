@@ -3,6 +3,9 @@ export type ThemeTokenTier = 'base' | 'shared' | 'component';
 export interface ThemeToken {
   name: string;
   tier: ThemeTokenTier;
+  // What the token belongs to within its tier: a base token's hue, a shared
+  // token's property (`bg`, `inset-shadow`), a component token's component.
+  group: string;
   component?: string;
   light: string;
   dark: string;
@@ -24,23 +27,26 @@ const SHARED_PREFIXES = [
   'shadow-',
 ];
 
-function classify(name: string): Pick<ThemeToken, 'tier' | 'component'> {
+function classify(
+  name: string,
+): Pick<ThemeToken, 'tier' | 'group' | 'component'> {
   const rest = name.slice('--pp-'.length);
+  const hue = BASE_HUES.find(h => new RegExp(`^${h}-\\d+$`).test(rest));
 
-  if (BASE_HUES.some(hue => new RegExp(`^${hue}-\\d+$`).test(rest))) {
-    return { tier: 'base' };
+  if (hue) {
+    return { tier: 'base', group: hue };
   }
 
-  if (SHARED_PREFIXES.some(prefix => rest.startsWith(prefix))) {
-    return { tier: 'shared' };
+  const prefix = SHARED_PREFIXES.find(p => rest.startsWith(p));
+
+  if (prefix) {
+    return { tier: 'shared', group: prefix.slice(0, -1) };
   }
 
-  const component = rest.split('-')[0];
+  const [first] = rest.split('-');
+  const component = first[0].toUpperCase() + first.slice(1);
 
-  return {
-    tier: 'component',
-    component: component[0].toUpperCase() + component.slice(1),
-  };
+  return { tier: 'component', group: component, component };
 }
 
 // Extracts the declarations between the first top-level `{` at or after
@@ -70,10 +76,20 @@ function extractBlock(css: string, selector: RegExp): string {
   return css.slice(openIndex + 1, closeIndex);
 }
 
+// Prettier wraps a long value across lines; fold it back to one line, as it
+// reads unwrapped: `color-mix(in srgb, …)`.
+function normalize(value: string): string {
+  return value
+    .replace(/\s+/g, ' ')
+    .replace(/\( /g, '(')
+    .replace(/ \)/g, ')')
+    .trim();
+}
+
 function parseDeclarations(block: string): Map<string, string> {
   const matches = Array.from(block.matchAll(/(--pp-[\w-]+):\s*([^;]+);/g));
 
-  return new Map(matches.map(match => [match[1], match[2].trim()]));
+  return new Map(matches.map(match => [match[1], normalize(match[2])]));
 }
 
 // Reads every `--pp-*` token theme.css declares, classified by ADR-0002's
@@ -88,7 +104,7 @@ export function parseThemeTokens(css: string): ThemeToken[] {
   const names = new Set([...root.keys(), ...light.keys(), ...dark.keys()]);
 
   return Array.from(names)
-    .sort()
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
     .map(name => {
       const fallback = root.get(name);
 
