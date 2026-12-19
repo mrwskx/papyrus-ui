@@ -1,0 +1,116 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { TokenReference } from '../../.storybook/TokenReference';
+
+<Meta title="Get started/Theming" />
+
+# Theming
+
+Every color, radius and shadow a component renders comes from a `--pp-*` CSS custom
+property — a token. Restyle a token and every component reading it follows, in both
+themes.
+
+## Token tiers
+
+Tokens come in three tiers:
+
+- **Base token** — a named raw value from the Papyrus palette, such as one step of the
+  cobalt scale. Components never use it directly.
+- **Shared token** — a token named by purpose that several components read, which must
+  stay consistent across them, such as the primary fill or the input radius.
+- **Component token** — a token named after one component, for a value apps are likely
+  to change for that component everywhere.
+
+A base token's value never varies by theme. A shared or component token's value is set
+per theme, so the same token name resolves to a different value in light and dark mode.
+
+## Token reference
+
+The table below is generated from `theme.css` itself, so it's never out of sync with the
+values Papyrus UI ships. Switch the theme with the toolbar above to see each token's
+light and dark value. The Component column names the component a component token
+belongs to.
+
+<TokenReference />
+
+## Dark mode and theme scope
+
+The theme follows the system setting by default, with no script and no flash on a
+statically generated page. Add a `.light` or `.dark` class to any element — `<html>`
+included — to override it for that element and everything inside it: that element and
+its contents become their own **theme scope**, independent of the page around it.
+
+```html
+<html class="dark">
+  …
+</html>
+```
+
+The theme stylesheet ships a matching `dark` variant, so your own `dark:` utilities and
+`@variant dark` blocks follow the same rule with no setup of your own.
+
+CSS can't read `localStorage`, so remembering a user's chosen theme across visits still
+needs a small script. Run it in `<head>`, before the stylesheet paints, so there's no
+flash of the wrong theme:
+
+```html
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme'); // 'light' | 'dark' | null
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.classList.add(saved);
+    }
+  })();
+</script>
+```
+
+## Customization
+
+### Global overrides
+
+Set the `--pp-*` tokens in your own stylesheet, after the theme import. A token that
+varies by theme (a color or a shadow) takes a value in each theme block; radius and size
+tokens are set once:
+
+```css
+:root {
+  --pp-radius-control: 0.25rem;
+  --pp-tooltip-max-width: 20rem;
+}
+```
+
+### Instance overrides
+
+To restyle one element, such as a one-off "Buy me a coffee" button, write a CSS class
+that sets the tokens the component reads, for every state and both themes, and pass it
+through `className`:
+
+```css
+.coffee-button {
+  --pp-bg-primary-strong: var(--pp-ochre-400);
+  --pp-bg-primary-strong-hover: var(--pp-ochre-300);
+  --pp-bg-primary-strong-press: var(--pp-ochre-500);
+  --pp-fg-on-emphasis: var(--pp-slate-950);
+
+  @variant dark {
+    --pp-bg-primary-strong: var(--pp-ochre-500);
+    --pp-bg-primary-strong-hover: var(--pp-ochre-400);
+    --pp-bg-primary-strong-press: var(--pp-ochre-600);
+  }
+}
+```
+
+```tsx
+<Button className="coffee-button">Buy me a coffee</Button>
+```
+
+### Overrides on portaled content
+
+Dialog, Popover, Listbox and other overlays render their content in a portal, away from
+the element that opens them. Set an override on the overlay's own `className` prop —
+the one that reaches its content — not on a wrapper around the trigger, which never
+renders near that content:
+
+```tsx
+<Popover.Content className="coffee-button">…</Popover.Content>
+```

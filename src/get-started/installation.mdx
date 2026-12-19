@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Get started/Installation" />
+
+# Installation
+
+## 1. Install the package
+
+```bash
+npm install tailwindcss papyrus-ui
+```
+
+## 2. Set up Tailwind CSS
+
+Import the theme after Tailwind in your CSS entry point:
+
+```css
+@import 'tailwindcss';
+@import 'papyrus-ui/theme.css';
+```
+
+That's it — no `@plugin`, `@custom-variant` or `@source` line to add. papyrus-ui ships
+ESM only. `import` works everywhere; `require('papyrus-ui')` also works on Node 20.19+
+and 22.12+, which load a synchronous ESM graph unflagged. Jest's CommonJS runtime
+doesn't transform `node_modules` by default, so Jest users should add `papyrus-ui` to
+[`transformIgnorePatterns`](https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+or move to [Vitest](https://vitest.dev).
+
+## 3. Load the fonts
+
+The theme names `DM Sans`, `Vollkorn` and `IBM Plex Mono` as the sans, serif and mono
+font families. The stylesheet only references the names — it does not load the fonts,
+so your app needs to load them itself, by whichever method fits it: `next/font`, a
+`<link>` to Google Fonts, or self-hosted `@font-face` rules.
+
+For example, via Google Fonts:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Vollkorn:wght@500;700&family=IBM+Plex+Mono&display=swap"
+  rel="stylesheet"
+/>
+```
+
+## Browser support
+
+Papyrus UI supports the browsers Tailwind CSS 4 supports: Safari 16.4+, Chrome 111+ and
+Firefox 128+.
