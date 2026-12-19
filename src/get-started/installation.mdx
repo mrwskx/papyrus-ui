@@ -19,9 +19,8 @@ Import the theme after Tailwind in your CSS entry point:
 @import 'papyrus-ui/theme.css';
 ```
 
-That's it — no `@plugin`, `@custom-variant` or `@source` line to add. papyrus-ui ships
-ESM only. `import` works everywhere; `require('papyrus-ui')` also works on Node 20.19+
-and 22.12+, which load a synchronous ESM graph unflagged. Jest's CommonJS runtime
+papyrus-ui ships ESM only. `import` works everywhere; `require('papyrus-ui')` also works on
+Node 20.19+ and 22.12+, which load a synchronous ESM graph unflagged. Jest's CommonJS runtime
 doesn't transform `node_modules` by default, so Jest users should add `papyrus-ui` to
 [`transformIgnorePatterns`](https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
 or move to [Vitest](https://vitest.dev).
