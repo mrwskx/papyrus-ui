@@ -61,20 +61,10 @@ For example, via Google Fonts:
 
 ### 4. Use Components
 
-Start using components in your application:
+Import what you need from the package root:
 
 ```tsx
 import { Button, TextInput, Tag } from 'papyrus-ui';
-
-function App() {
-  return (
-    <div className="p-4">
-      <Button>Click Me!</Button>
-      <TextInput placeholder="Enter text..." />
-      <Tag>Label</Tag>
-    </div>
-  );
-}
 ```
 
 ## Component Library
@@ -306,22 +296,6 @@ not on a wrapper around the trigger:
 
 ```tsx
 <Popover.Content className="coffee-button">…</Popover.Content>
-```
-
-### Component Variants
-
-Most components support multiple variants and sizes:
-
-```tsx
-// Button variants
-<Button variant="primary">Primary</Button>
-<Button variant="secondary">Secondary</Button>
-<Button variant="tertiary">Tertiary</Button>
-
-// Button sizes
-<Button size="sm">Small</Button>
-<Button size="md">Medium</Button>
-<Button size="lg">Large</Button>
 ```
 
 ## Dark mode
