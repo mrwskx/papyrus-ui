@@ -48,22 +48,23 @@ font families. Load them in your app (e.g. via `next/font`, a `<link>` to Google
 or self-hosted `@font-face` rules) — the stylesheet only references the names, it does
 not load the fonts.
 
+For example, via Google Fonts:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Vollkorn:wght@500;700&family=IBM+Plex+Mono&display=swap"
+  rel="stylesheet"
+/>
+```
+
 ### 4. Use Components
 
-Start using components in your application:
+Import what you need from the package root:
 
 ```tsx
 import { Button, TextInput, Tag } from 'papyrus-ui';
-
-function App() {
-  return (
-    <div className="p-4">
-      <Button>Click Me!</Button>
-      <TextInput placeholder="Enter text..." />
-      <Tag>Label</Tag>
-    </div>
-  );
-}
 ```
 
 ## Component Library
@@ -291,30 +292,42 @@ A token that doesn't vary by theme, such as a radius or a size, may be set inlin
 arbitrary property: `<Tooltip className="[--pp-tooltip-max-width:24rem]">`. Use `style` to set
 a `--pp-*` token only for a color known at runtime, such as a user's chosen accent. Overlays
 render in a portal, so set an override on their content through that component's `className`,
-not on a wrapper around the trigger.
-
-### Component Variants
-
-Most components support multiple variants and sizes:
+not on a wrapper around the trigger:
 
 ```tsx
-// Button variants
-<Button variant="primary">Primary</Button>
-<Button variant="secondary">Secondary</Button>
-<Button variant="tertiary">Tertiary</Button>
-
-// Button sizes
-<Button size="sm">Small</Button>
-<Button size="md">Medium</Button>
-<Button size="lg">Large</Button>
+<Popover.Content className="coffee-button">…</Popover.Content>
 ```
 
 ## Dark mode
 
-The theme follows the system setting with no script. Add `.light` or `.dark` to any element,
-`<html>` included, to override it for that element and its contents. The theme stylesheet
-ships a matching `dark` variant, so your own `dark:` utilities and `@variant dark` blocks follow
-the same rule with no setup.
+The theme follows the system setting by default, with no script and no flash on a statically
+generated page. Add a `.light` or `.dark` class to any element — `<html>` included — to
+override it for that element and everything inside it: that element and its contents become
+their own **theme scope**, independent of the page around it.
+
+```html
+<html class="dark">
+  …
+</html>
+```
+
+The theme stylesheet ships a matching `dark` variant, so your own `dark:` utilities and
+`@variant dark` blocks follow the same rule with no setup of your own.
+
+CSS can't read `localStorage`, so remembering a user's chosen theme across visits still needs a
+small script. Run it in `<head>`, before the stylesheet paints, so there's no flash of the wrong
+theme:
+
+```html
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme'); // 'light' | 'dark' | null
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.classList.add(saved);
+    }
+  })();
+</script>
+```
 
 ## Browser Support
 
