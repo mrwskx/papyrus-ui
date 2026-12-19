@@ -1,0 +1,135 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { Table } from '..';
+
+<Meta title="Get started/Linting" />
+
+# Linting
+
+`papyrus-ui/eslint` is an ESLint preset that keeps class strings on Papyrus tokens, so your
+own markup follows the theme the way the components do. It configures the
+`no-restricted-classes` rule of
+[eslint-plugin-better-tailwindcss](https://github.com/schoero/eslint-plugin-better-tailwindcss).
+
+## Set up
+
+The preset needs ESLint 9 or later, with a flat config, and eslint-plugin-better-tailwindcss
+4.12 or later:
+
+```bash
+npm install -D eslint eslint-plugin-better-tailwindcss
+```
+
+```js
+// eslint.config.js
+import { papyrus } from 'papyrus-ui/eslint';
+
+export default [
+  // …your own config, including a parser for JSX
+  {
+    ...papyrus({ entryPoint: 'src/index.css' }), // the file that imports the theme
+    files: ['src/**/*.{jsx,tsx}'],
+  },
+];
+```
+
+The preset reads class strings only, never CSS files or the `style` prop.
+
+## Rejected Tailwind scales
+
+The preset rejects Tailwind's default values in these
+[theme namespaces](https://tailwindcss.com/docs/theme#theme-variable-namespaces), and names the
+Papyrus replacement in its error message:
+
+<Table className="sb-unstyled my-4" size="sm">
+  <thead>
+    <tr>
+      <th>Namespace</th>
+      <th>Rejected</th>
+      <th>Use instead</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`--color-*`</td>
+      <td>`bg-gray-500`, `text-white`, `bg-[#ffdd00]`</td>
+      <td>A shared token (`bg-sunken`, `text-muted`) or an app token</td>
+    </tr>
+    <tr>
+      <td>`--radius-*`</td>
+      <td>`rounded-lg`, `rounded-full`</td>
+      <td>A radius role: `rounded-control`, `rounded-pill`</td>
+    </tr>
+    <tr>
+      <td>`--shadow-*`, `--inset-shadow-*`</td>
+      <td>`shadow-md`, `inset-shadow-sm`</td>
+      <td>
+        A shadow role: `shadow-raised`, `shadow-popover`,
+        `inset-shadow-recessed`
+      </td>
+    </tr>
+    <tr>
+      <td>`--text-*`, `--font-weight-*`, `--leading-*`, `--tracking-*`</td>
+      <td>`text-sm`, `font-medium`, `leading-none`, `tracking-wide`</td>
+      <td>A text role: `text-body-md-primary`</td>
+    </tr>
+  </tbody>
+</Table>
+
+Two more checks apply to Papyrus tokens themselves:
+
+- A base token in a class string, such as `bg-(--pp-cobalt-800)`, is rejected. Declare an app
+  token in CSS instead.
+- An arbitrary property that sets a token varying by theme, such as `[--pp-bg-primary:red]`, is
+  rejected. Set it from a CSS class, for both themes. A token that doesn't vary by theme stays
+  allowed: `[--pp-tooltip-max-width:24rem]`.
+
+## Allowed Tailwind scales
+
+The preset doesn't check the other namespaces, so Tailwind's defaults there stay available:
+
+<Table className="sb-unstyled my-4" size="sm" striped>
+  <thead>
+    <tr>
+      <th>Namespace</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`--spacing`</td>
+      <td>`p-3`, `gap-4`, `w-64`</td>
+    </tr>
+    <tr>
+      <td>`--breakpoint-*`</td>
+      <td>`md:flex`</td>
+    </tr>
+    <tr>
+      <td>`--container-*`</td>
+      <td>`max-w-md`, `@md:grid`</td>
+    </tr>
+    <tr>
+      <td>`--font-*`</td>
+      <td>`font-sans`, `font-serif`, `font-mono`</td>
+    </tr>
+    <tr>
+      <td>`--drop-shadow-*`, `--text-shadow-*`</td>
+      <td>`drop-shadow-md`, `text-shadow-md`</td>
+    </tr>
+    <tr>
+      <td>`--blur-*`</td>
+      <td>`blur-sm`, `backdrop-blur-sm`</td>
+    </tr>
+    <tr>
+      <td>`--perspective-*`, `--aspect-*`</td>
+      <td>`perspective-near`, `aspect-video`</td>
+    </tr>
+    <tr>
+      <td>`--ease-*`, `--animate-*`</td>
+      <td>`ease-in-out`, `animate-spin`</td>
+    </tr>
+  </tbody>
+</Table>
+
+Utilities with no theme namespace, such as `opacity-50`, `z-10` or `rotate-45`, stay allowed
+too.

@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Menu, {
   Basic,
   Size,
@@ -6,6 +6,8 @@ import Menu, {
   Collapsed,
   WithDescriptions,
 } from './menu.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Menu} />
 
@@ -67,4 +69,4 @@ Use `collapsed` property to display the menu collapsed.
 
 ## API
 
-<ArgTypes />
+<PropsTable />

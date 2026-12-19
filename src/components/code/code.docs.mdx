@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Code, {
   Basic,
   SmallSize,
@@ -8,6 +8,8 @@ import Code, {
   FunctionCall,
   LongCode,
 } from './code.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Code} />
 
@@ -84,4 +86,4 @@ The component handles longer inline code snippets:
 
 ## API
 
-<ArgTypes />
+<PropsTable />

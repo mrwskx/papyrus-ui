@@ -1,0 +1,145 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { TokenReference } from '../../.storybook/TokenReference';
+
+<Meta title="Get started/Theming" />
+
+# Theming
+
+Every color, radius and shadow a component renders comes from a `--pp-*` CSS custom
+property — a token. Restyle a token and every component reading it follows.
+
+## Token tiers
+
+Tokens come in three tiers:
+
+- **Base token** — a named raw value from the Papyrus palette, such as one step of the
+  cobalt scale. Components never use it directly.
+- **Shared token** — a token named by purpose that several components read, which must
+  stay consistent across them, such as the primary fill or the input radius.
+- **Component token** — a token named after one component, for a value apps are likely
+  to change for that component everywhere.
+
+A base token's value never varies by theme. A shared or component token's value is set
+per theme, so the same token name resolves to a different value in light and dark mode.
+
+## Token reference
+
+Switch the theme with the toolbar above to see each shared and component token's light
+and dark value.
+
+### Base tokens
+
+<TokenReference tier="base" />
+
+### Shared tokens
+
+<TokenReference tier="shared" />
+
+### Component tokens
+
+<TokenReference tier="component" />
+
+## Dark mode and theme scope
+
+The theme follows the system setting by default. Add a `.light` or `.dark` class to any
+element — `<html>` included — to override it for that element and everything inside it:
+that element and its contents become their own **theme scope**, independent of the page
+around it.
+
+```html
+<html class="dark">
+  …
+</html>
+```
+
+Your own `dark:` utilities and `@variant dark` blocks follow theme scope too.
+
+### Remember the user's choice
+
+To keep a user's chosen theme across visits, run this script in `<head>`, before the
+stylesheet paints:
+
+```html
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme'); // 'light' | 'dark' | null
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.classList.add(saved);
+    }
+  })();
+</script>
+```
+
+## Customization
+
+### Global overrides
+
+Set the `--pp-*` tokens in your own stylesheet, after the theme import. Radius and size
+tokens are set once:
+
+```css
+:root {
+  --pp-radius-control: 0.25rem;
+  --pp-tooltip-max-width: 20rem;
+}
+```
+
+A color or shadow token varies by theme, so set it in each of the theme's blocks:
+
+```css
+:root,
+.light {
+  --pp-bg-canvas: var(--pp-ochre-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --pp-bg-canvas: var(--pp-slate-950);
+  }
+}
+
+.dark {
+  --pp-bg-canvas: var(--pp-slate-950);
+}
+```
+
+### Instance overrides
+
+To restyle one element, such as a one-off "Buy me a coffee" button, write a CSS class
+that sets the tokens the component reads, for every state and both themes, and pass it
+through `className`:
+
+```css
+.coffee-button {
+  --pp-bg-primary-strong: var(--pp-ochre-400);
+  --pp-bg-primary-strong-hover: var(--pp-ochre-300);
+  --pp-bg-primary-strong-press: var(--pp-ochre-500);
+  --pp-fg-on-emphasis: var(--pp-slate-950);
+
+  @variant dark {
+    --pp-bg-primary-strong: var(--pp-ochre-500);
+    --pp-bg-primary-strong-hover: var(--pp-ochre-400);
+    --pp-bg-primary-strong-press: var(--pp-ochre-600);
+  }
+}
+```
+
+```tsx
+<Button className="coffee-button">Buy me a coffee</Button>
+```
+
+### Inline overrides
+
+A token that doesn't vary by theme, such as a radius or a size, may be set inline with an
+arbitrary property: `<Tooltip className="[--pp-tooltip-max-width:24rem]">`. Use `style` to
+set a `--pp-*` token only for a color known at runtime, such as a user's chosen accent.
+
+### Overrides on portaled content
+
+Dialog, Popover, DropdownMenu and MenuBar submenus render their content in a portal. Set an
+override on the content's `className`, not on a wrapper around the trigger:
+
+```tsx
+<Popover.Content className="coffee-button">…</Popover.Content>
+```

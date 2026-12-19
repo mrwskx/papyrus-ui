@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import CodeBlock, {
   Basic,
   SmallSize,
@@ -10,6 +10,8 @@ import CodeBlock, {
   PythonCode,
   EmptyCodeBlock,
 } from './code-block.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={CodeBlock} />
 
@@ -103,4 +105,4 @@ The component handles empty content gracefully:
 
 ## API
 
-<ArgTypes />
+<PropsTable />

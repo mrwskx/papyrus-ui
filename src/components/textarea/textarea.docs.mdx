@@ -1,4 +1,4 @@
-import { Meta, ArgTypes, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Textarea, {
   Basic,
   Invalid,
@@ -8,6 +8,8 @@ import Textarea, {
   WithIcon,
   Message,
 } from './textarea.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Textarea} />
 
@@ -85,4 +87,4 @@ See [Accessibility Guidelines](https://developer.microsoft.com/en-us/fluentui#/c
 
 ## API
 
-<ArgTypes />
+<PropsTable />

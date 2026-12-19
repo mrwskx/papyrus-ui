@@ -7,25 +7,15 @@
 
 A modern React UI kit with fundamental components built on Tailwind CSS, designed for rapid application development with a consistent design system.
 
-## Features
-
-- 🎨 **Design System**: Consistent, accessible components following modern design principles
-- ⚡ **Tailwind CSS**: Built with Tailwind CSS for rapid styling and customization
-- 🎯 **TypeScript**: Full TypeScript support with comprehensive type definitions
-- 🔧 **Customizable**: Theming and customization through CSS tokens
-- 📱 **Responsive**: Mobile-first responsive design out of the box
-
 ## Quick Start
 
-### 1. Installation
-
-Install the package using npm:
+### 1. Install the packages
 
 ```bash
 npm install tailwindcss papyrus-ui
 ```
 
-### 2. Setup Tailwind CSS
+### 2. Import the theme
 
 Import the theme after Tailwind in your CSS entry point:
 
@@ -34,41 +24,32 @@ Import the theme after Tailwind in your CSS entry point:
 @import 'papyrus-ui/theme.css';
 ```
 
-That's it — no `@plugin`, `@custom-variant` or `@source` line to add. papyrus-ui ships
-ESM only. `import` works everywhere; `require('papyrus-ui')` also works on
-Node 20.19+ and 22.12+, which load a synchronous ESM graph unflagged. Jest's CommonJS runtime
-doesn't transform `node_modules` by default, so Jest users should add `papyrus-ui` to
-[`transformIgnorePatterns`](https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
-or move to [Vitest](https://vitest.dev).
-
 ### 3. Load the fonts
 
-The theme names `DM Sans`, `Vollkorn` and `IBM Plex Mono` as the sans, serif and mono
-font families. Load them in your app (e.g. via `next/font`, a `<link>` to Google Fonts,
-or self-hosted `@font-face` rules) — the stylesheet only references the names, it does
-not load the fonts.
+The theme sets `DM Sans`, `Vollkorn` and `IBM Plex Mono` as the sans, serif and mono
+font families but doesn't load them. Load them in your app with `next/font`, a `<link>`
+to Google Fonts, or self-hosted `@font-face` rules.
 
-### 4. Use Components
+For example, via Google Fonts:
 
-Start using components in your application:
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Vollkorn:wght@500;700&family=IBM+Plex+Mono&display=swap"
+  rel="stylesheet"
+/>
+```
+
+### 4. Import components
+
+Import what you need from the package root:
 
 ```tsx
 import { Button, TextInput, Tag } from 'papyrus-ui';
-
-function App() {
-  return (
-    <div className="p-4">
-      <Button>Click Me!</Button>
-      <TextInput placeholder="Enter text..." />
-      <Tag>Label</Tag>
-    </div>
-  );
-}
 ```
 
 ## Component Library
-
-The library includes a comprehensive set of 40+ components organized into logical categories:
 
 ### 🎯 **Core Interactive Elements**
 
@@ -99,9 +80,6 @@ The library includes a comprehensive set of 40+ components organized into logica
 - **Avatar** - User representation with fallback to initials
 - **Skeleton** - Loading placeholder that maintains layout
 - **Icon** - Consistent SVG icon wrapper with uniform sizing
-
-### 📊 **Data Presentation**
-
 - **Table** - Feature-rich table with variants, borders, and striped rows
 
 ### 📝 **Typography**
@@ -130,9 +108,9 @@ The library includes a comprehensive set of 40+ components organized into logica
 
 ### 🍽️ **Navigation & Menus**
 
-- **Menu** - Dropdown navigation with keyboard accessibility
-- **MenuBar** - Horizontal navigation bar for applications
-- **DropdownMenu** - Context-sensitive menu with positioning
+- **Menu** - Vertical menu with collapsible submenus
+- **MenuBar** - Horizontal menu bar with dropdown submenus
+- **DropdownMenu** - Menu of actions or links that opens from a trigger
 
 ### ⚡ **Feedback & States**
 
@@ -223,12 +201,10 @@ CSS with a light and a dark value, and use its utility in markup. Base tokens
 
 ### Lint preset
 
-`papyrus-ui/eslint` keeps class strings on tokens. It rejects Tailwind's palette
-(`bg-gray-500`, `text-white`), arbitrary colors (`bg-[#ffdd00]`), base tokens
-(`bg-(--pp-cobalt-800)`), Tailwind's radius, shadow and typography scales (`rounded-lg`,
-`shadow-md`, `text-sm`, `font-medium`, `leading-none`), and arbitrary properties that set a
-color or shadow token (`[--pp-bg-primary:red]`). Spacing, sizing and layout utilities
-(`p-3`, `w-64`) stay allowed. It reads class strings only, never CSS or the `style` prop.
+`papyrus-ui/eslint` is an ESLint preset that keeps class strings on Papyrus tokens. It
+configures the `no-restricted-classes` rule of
+[eslint-plugin-better-tailwindcss](https://github.com/schoero/eslint-plugin-better-tailwindcss),
+and needs ESLint 9 or later, with a flat config, and that plugin at 4.12 or later:
 
 ```bash
 npm install -D eslint eslint-plugin-better-tailwindcss
@@ -247,13 +223,74 @@ export default [
 ];
 ```
 
+The preset reads class strings only, never CSS files or the `style` prop. It rejects
+Tailwind's default values in these
+[theme namespaces](https://tailwindcss.com/docs/theme#theme-variable-namespaces):
+
+| Namespace                                                    | Rejected                                                  | Use instead                                                               |
+| ------------------------------------------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `--color-*`                                                  | `bg-gray-500`, `text-white`, `bg-[#ffdd00]`               | A shared token (`bg-sunken`, `text-muted`) or an app token                |
+| `--radius-*`                                                 | `rounded-lg`, `rounded-full`                              | A radius role: `rounded-control`, `rounded-pill`                          |
+| `--shadow-*`, `--inset-shadow-*`                             | `shadow-md`, `inset-shadow-sm`                            | A shadow role: `shadow-raised`, `shadow-popover`, `inset-shadow-recessed` |
+| `--text-*`, `--font-weight-*`, `--leading-*`, `--tracking-*` | `text-sm`, `font-medium`, `leading-none`, `tracking-wide` | A text role: `text-body-md-primary`                                       |
+
+It also rejects a base token in a class string (`bg-(--pp-cobalt-800)`) and an arbitrary
+property that sets a token varying by theme (`[--pp-bg-primary:red]`). A token that doesn't
+vary by theme stays allowed: `[--pp-tooltip-max-width:24rem]`.
+
+Tailwind's defaults in every other namespace stay allowed:
+
+| Namespace                            | Example                                |
+| ------------------------------------ | -------------------------------------- |
+| `--spacing`                          | `p-3`, `gap-4`, `w-64`                 |
+| `--breakpoint-*`                     | `md:flex`                              |
+| `--container-*`                      | `max-w-md`, `@md:grid`                 |
+| `--font-*`                           | `font-sans`, `font-serif`, `font-mono` |
+| `--drop-shadow-*`, `--text-shadow-*` | `drop-shadow-md`, `text-shadow-md`     |
+| `--blur-*`                           | `blur-sm`, `backdrop-blur-sm`          |
+| `--perspective-*`, `--aspect-*`      | `perspective-near`, `aspect-video`     |
+| `--ease-*`, `--animate-*`            | `ease-in-out`, `animate-spin`          |
+
+Utilities with no theme namespace, such as `opacity-50`, `z-10` or `rotate-45`, stay allowed
+too.
+
+## Dark mode
+
+The theme follows the system setting by default. Add a `.light` or `.dark` class to any
+element — `<html>` included — to override it for that element and everything inside it:
+that element and its contents become their own **theme scope**, independent of the page
+around it.
+
+```html
+<html class="dark">
+  …
+</html>
+```
+
+Your own `dark:` utilities and `@variant dark` blocks follow theme scope too.
+
+### Remember the user's choice
+
+To keep a user's chosen theme across visits, run this script in `<head>`, before the
+stylesheet paints:
+
+```html
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme'); // 'light' | 'dark' | null
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.classList.add(saved);
+    }
+  })();
+</script>
+```
+
 ## Customization
 
 ### Global overrides
 
-Set the `--pp-*` tokens in your own stylesheet, after the theme import. A token that varies by
-theme (a color or a shadow) takes a value in each theme block, as an app token does; radius
-and size tokens are set once:
+Set the `--pp-*` tokens in your own stylesheet, after the theme import. Radius and size
+tokens are set once:
 
 ```css
 :root {
@@ -262,11 +299,30 @@ and size tokens are set once:
 }
 ```
 
+A color or shadow token varies by theme, so set it in each of the theme's blocks:
+
+```css
+:root,
+.light {
+  --pp-bg-canvas: var(--pp-ochre-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --pp-bg-canvas: var(--pp-slate-950);
+  }
+}
+
+.dark {
+  --pp-bg-canvas: var(--pp-slate-950);
+}
+```
+
 ### Instance overrides
 
-To restyle one element, such as a one-off "Buy me a coffee" button, write a CSS class that sets
-the tokens the component reads, for every state and both themes, and pass it through
-`className`:
+To restyle one element, such as a one-off "Buy me a coffee" button, write a CSS class
+that sets the tokens the component reads, for every state and both themes, and pass it
+through `className`:
 
 ```css
 .coffee-button {
@@ -287,39 +343,38 @@ the tokens the component reads, for every state and both themes, and pass it thr
 <Button className="coffee-button">Buy me a coffee</Button>
 ```
 
+### Inline overrides
+
 A token that doesn't vary by theme, such as a radius or a size, may be set inline with an
-arbitrary property: `<Tooltip className="[--pp-tooltip-max-width:24rem]">`. Use `style` to set
-a `--pp-*` token only for a color known at runtime, such as a user's chosen accent. Overlays
-render in a portal, so set an override on their content through that component's `className`,
-not on a wrapper around the trigger.
+arbitrary property: `<Tooltip className="[--pp-tooltip-max-width:24rem]">`. Use `style` to
+set a `--pp-*` token only for a color known at runtime, such as a user's chosen accent.
 
-### Component Variants
+### Overrides on portaled content
 
-Most components support multiple variants and sizes:
+Dialog, Popover, DropdownMenu and MenuBar submenus render their content in a portal. Set an
+override on the content's `className`, not on a wrapper around the trigger:
 
 ```tsx
-// Button variants
-<Button variant="primary">Primary</Button>
-<Button variant="secondary">Secondary</Button>
-<Button variant="tertiary">Tertiary</Button>
-
-// Button sizes
-<Button size="sm">Small</Button>
-<Button size="md">Medium</Button>
-<Button size="lg">Large</Button>
+<Popover.Content className="coffee-button">…</Popover.Content>
 ```
 
-## Dark mode
+## Browser support
 
-The theme follows the system setting with no script. Add `.light` or `.dark` to any element,
-`<html>` included, to override it for that element and its contents. The theme stylesheet
-ships a matching `dark` variant, so your own `dark:` utilities and `@variant dark` blocks follow
-the same rule with no setup.
+Papyrus UI supports the browsers [Tailwind CSS 4 supports](https://tailwindcss.com/docs/compatibility):
 
-## Browser Support
+| Browser | Minimum version |
+| ------- | --------------- |
+| Chrome  | 111             |
+| Safari  | 16.4            |
+| Firefox | 128             |
 
-Papyrus UI supports the browsers Tailwind CSS 4 supports: Safari 16.4+, Chrome 111+ and
-Firefox 128+.
+## Module format and Jest
+
+papyrus-ui ships ESM only. `import` works everywhere; `require('papyrus-ui')` also works on
+Node 20.19+ and 22.12+, which load a synchronous ESM graph unflagged. Jest's CommonJS runtime
+doesn't transform `node_modules` by default, so Jest users should add `papyrus-ui` to
+[`transformIgnorePatterns`](https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+or move to [Vitest](https://vitest.dev).
 
 ## License
 
@@ -327,31 +382,12 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Contributing
 
-We welcome contributions to enhance Papyrus UI! Here's how you can help:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add some amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
-
-### Development Setup
-
 ```bash
-# Clone the repository
 git clone https://github.com/mrwskx/papyrus-ui.git
-
-# Install dependencies
 cd papyrus-ui
 pnpm install
-
-# Start development
-pnpm storybook
-
-# Run tests
+pnpm storybook  # docs and component dev
 pnpm test
-
-# Build the package
 pnpm build
 ```
 

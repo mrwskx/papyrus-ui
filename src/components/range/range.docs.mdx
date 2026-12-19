@@ -1,4 +1,4 @@
-import { Meta, ArgTypes, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Range, {
   Basic,
   Description,
@@ -6,6 +6,8 @@ import Range, {
   Invalid,
   Message,
 } from './range.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Range} />
 
@@ -51,4 +53,4 @@ Disabled input
 
 ## API
 
-<ArgTypes />
+<PropsTable />

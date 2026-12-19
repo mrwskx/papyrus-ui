@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import ImageInputStories, {
   Basic,
   WithValue,
@@ -13,6 +13,8 @@ import ImageInputStories, {
   AspectRatio,
   Dimensions,
 } from './image-input.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={ImageInputStories} />
 
@@ -93,4 +95,4 @@ Display a circular preview (useful for avatars).
 
 ### Component API
 
-<ArgTypes />
+<PropsTable />

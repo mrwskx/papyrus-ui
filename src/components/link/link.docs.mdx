@@ -1,5 +1,7 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Link, { Basic, AsButton, Disabled } from './link.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Link} />
 
@@ -54,4 +56,4 @@ Set `as="button"` for an action that looks like a link. The button gets `type="b
 
 ## Component API
 
-<ArgTypes of={Link} />
+<PropsTable of={Link} />

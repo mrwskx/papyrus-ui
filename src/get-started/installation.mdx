@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { Table } from '..';
+
+<Meta title="Get started/Installation" />
+
+# Installation
+
+## 1. Install the packages
+
+```bash
+npm install tailwindcss papyrus-ui
+```
+
+## 2. Import the theme
+
+Import the theme after Tailwind in your CSS entry point:
+
+```css
+@import 'tailwindcss';
+@import 'papyrus-ui/theme.css';
+```
+
+## 3. Load the fonts
+
+The theme sets `DM Sans`, `Vollkorn` and `IBM Plex Mono` as the sans, serif and mono
+font families but doesn't load them. Load them in your app with a `<link>`
+to Google Fonts, `next/font`, or self-hosted `@font-face` rules.
+
+Installation via Google Fonts:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Vollkorn:wght@500;700&family=IBM+Plex+Mono&display=swap"
+  rel="stylesheet"
+/>
+```
+
+## Browser support
+
+Papyrus UI supports the browsers [Tailwind CSS 4 supports](https://tailwindcss.com/docs/compatibility):
+
+<Table className="sb-unstyled my-4" size="sm">
+  <thead>
+    <tr>
+      <th>Browser</th>
+      <th>Minimum version</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Chrome</td>
+      <td>111</td>
+    </tr>
+    <tr>
+      <td>Safari</td>
+      <td>16.4</td>
+    </tr>
+    <tr>
+      <td>Firefox</td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</Table>
+
+## Module format and Jest
+
+Papyrus UI ships ESM only. `import` works everywhere; `require('papyrus-ui')` also works on
+Node 20.19+ and 22.12+, which load a synchronous ESM graph unflagged. Jest's CommonJS runtime
+doesn't transform `node_modules` by default, so Jest users should add `papyrus-ui` to
+[`transformIgnorePatterns`](https://jestjs.io/docs/configuration#transformignorepatterns-arraystring)
+or move to [Vitest](https://vitest.dev).

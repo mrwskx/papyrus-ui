@@ -58,6 +58,20 @@ function mixHex(top: string, bottom: string, weight: number): string {
   return `#${channels.join('')}`;
 }
 
+// OKLab lightness, 0–100: equal steps look equally strong in either theme.
+function oklabLightness(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+
+  return 100 * (0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s);
+}
+
 const COLOR = String.raw`(?:var\((--pp-[\w-]+)\)|(black|white))`;
 const MIX = new RegExp(
   String.raw`^color-mix\(in srgb, ${COLOR} (\d+)%, (?:${COLOR}|transparent)\)$`,
@@ -413,6 +427,49 @@ describe('theme.css color tokens', () => {
       ({ fg, bg, minRatio }) => {
         it(`Then the contrast ratio should be at least ${minRatio}:1`, () => {
           expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(minRatio);
+        });
+      },
+    );
+  });
+
+  // A table stripe is the text color at --pp-table-stripe-factor over the
+  // surface (Bootstrap's pattern). On the page it sits near the middle between
+  // the surface and the row border, and on any surface stays below the border.
+  describe.each([
+    ['light', lightTokens],
+    ['dark (media)', darkMediaTokens],
+    ['dark (.dark class)', darkClassTokens],
+  ])('Given the %s theme block', (themeName, theme) => {
+    const factor = parseFloat(baseTokens.get('--pp-table-stripe-factor') ?? '');
+    const ink = resolve('--pp-fg-default', theme, baseTokens);
+    const border = resolve('--pp-border-default', theme, baseTokens);
+    const stepsOn = (surface: string) => {
+      const under = resolve(`--pp-bg-${surface}`, theme, baseTokens);
+      const step = (color: string) =>
+        Math.abs(oklabLightness(color) - oklabLightness(under));
+
+      return {
+        stripe: step(mixHex(ink, under, factor / 100)),
+        border: step(border),
+      };
+    };
+
+    describe('When a table stripe sits on canvas', () => {
+      it('Then it is 40% to 60% of the way to the row border in OKLab lightness', () => {
+        const { stripe, border: borderStep } = stepsOn('canvas');
+
+        expect(stripe / borderStep).toBeGreaterThanOrEqual(0.4);
+        expect(stripe / borderStep).toBeLessThanOrEqual(0.6);
+      });
+    });
+
+    describe.each(['raised', 'overlay'])(
+      'When a table stripe sits on %s',
+      surface => {
+        it('Then the row border still stands out more than the stripe', () => {
+          const { stripe, border: borderStep } = stepsOn(surface);
+
+          expect(stripe).toBeLessThan(borderStep);
         });
       },
     );

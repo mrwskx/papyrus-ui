@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Select, {
   Basic,
   Sizes,
@@ -9,6 +9,8 @@ import Select, {
   WithIcon,
   Message,
 } from './select.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Select} />
 
@@ -83,4 +85,4 @@ Disabled input
 
 ## Component API
 
-<ArgTypes />
+<PropsTable />

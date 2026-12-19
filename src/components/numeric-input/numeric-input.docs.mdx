@@ -1,4 +1,4 @@
-import { Meta, ArgTypes, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import NumericInput, {
   Basic,
   Invalid,
@@ -8,6 +8,8 @@ import NumericInput, {
   Description,
   Message,
 } from './numeric-input.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={NumericInput} />
 
@@ -82,4 +84,4 @@ See [Accessibility Guidelines](https://developer.microsoft.com/en-us/fluentui#/c
 
 ## API
 
-<ArgTypes />
+<PropsTable />

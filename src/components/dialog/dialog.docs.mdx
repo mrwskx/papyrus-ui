@@ -1,9 +1,11 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Dialog, {
   Basic,
   Sizes,
   WithDisabledEscAndOutsideClick,
 } from './dialog.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Dialog} />
 
@@ -65,4 +67,4 @@ This story demonstrates the behavior of the dialog when `closeOnEscClick` and `c
 
 ## Component API
 
-<ArgTypes of={Dialog} />
+<PropsTable of={Dialog} />

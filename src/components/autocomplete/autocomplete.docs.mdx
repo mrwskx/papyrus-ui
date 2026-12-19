@@ -1,4 +1,4 @@
-import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Autocomplete, {
   Basic,
   Sizes,
@@ -9,6 +9,8 @@ import Autocomplete, {
   Description,
   Message,
 } from './autocomplete.stories';
+
+import { PropsTable } from '../../../.storybook/PropsTable';
 
 <Meta of={Autocomplete} />
 
@@ -112,4 +114,4 @@ defined in WAI ARIA Practices.
 
 ## Component API
 
-<ArgTypes />
+<PropsTable />
