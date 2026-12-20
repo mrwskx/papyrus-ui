@@ -52,7 +52,7 @@ function classify(
 // Extracts the declarations between the first top-level `{` at or after
 // `selector` and its matching `}`, so a themed block's tokens can be read
 // without a full CSS parser (mirrors theme.contrast.test.ts).
-function extractBlock(css: string, selector: RegExp): string {
+export function extractBlock(css: string, selector: RegExp): string {
   const selectorMatch = selector.exec(css);
 
   if (!selectorMatch) {

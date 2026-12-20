@@ -1,7 +1,7 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import { useState } from 'react';
 
-import { Button } from '../button';
+import { Button } from '@/components/button';
 
 import { Dialog } from './dialog';
 import type { DialogProps } from './dialog';
@@ -85,30 +85,19 @@ export function Sizes(args: DialogProps) {
 
   return (
     <>
-      <div className="flex">
-        <div className="mr-4">
-          <Button variant="tertiary" onClick={handleOpenSmallDialog}>
-            Open Small Dialog
-          </Button>
-        </div>
-
-        <div className="mr-4">
-          <Button variant="tertiary" onClick={handleOpenMediumDialog}>
-            Open Medium Dialog
-          </Button>
-        </div>
-
-        <div className="mr-4">
-          <Button variant="tertiary" onClick={handleOpenLargeDialog}>
-            Open Large Dialog
-          </Button>
-        </div>
-
-        <div>
-          <Button variant="tertiary" onClick={handleOpenExtraLargeDialog}>
-            Open Extra Large Dialog
-          </Button>
-        </div>
+      <div className="flex gap-4">
+        <Button variant="tertiary" onClick={handleOpenSmallDialog}>
+          Open Small Dialog
+        </Button>
+        <Button variant="tertiary" onClick={handleOpenMediumDialog}>
+          Open Medium Dialog
+        </Button>
+        <Button variant="tertiary" onClick={handleOpenLargeDialog}>
+          Open Large Dialog
+        </Button>
+        <Button variant="tertiary" onClick={handleOpenExtraLargeDialog}>
+          Open Extra Large Dialog
+        </Button>
       </div>
 
       <Dialog
@@ -320,6 +309,9 @@ export function Sizes(args: DialogProps) {
     </>
   );
 }
+
+// The snippet shows the state that opens each dialog.
+Sizes.parameters = { docs: { source: { type: 'code' } } };
 
 export const WithDisabledEscAndOutsideClick = Template.bind({});
 

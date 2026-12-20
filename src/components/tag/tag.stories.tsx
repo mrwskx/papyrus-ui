@@ -2,6 +2,7 @@ import type { StoryFn } from '@storybook/react-vite';
 import { capitalize, toUpper } from 'lodash';
 import { BiCheck, BiStar, BiTag } from 'react-icons/bi';
 
+import { frame } from '../../../.storybook/utils';
 import { Tag } from './tag';
 import type { TagProps, TagSize, TagVariant } from './tag';
 
@@ -35,48 +36,38 @@ export const Basic = Template.bind({});
 
 export function Sizes(args: TagProps) {
   return (
-    <div className="flex items-center -mt-2 -mx-1 flex-wrap">
+    <>
       {sizes.map(size => (
-        <div key={size} className="mt-2 px-1">
-          <Tag {...args} size={size}>
-            {toUpper(size)}
-          </Tag>
-        </div>
+        <Tag key={size} {...args} size={size}>
+          {toUpper(size)}
+        </Tag>
       ))}
-    </div>
+    </>
   );
 }
 
+Sizes.decorators = [frame('flex flex-wrap items-center gap-2')];
+
 export function Variants(args: TagProps) {
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap justify-center -mt-4 -mx-2">
-        {variants
-          .filter(variant => variant !== 'ghost')
-          .map(variant => (
-            <div key={variant} className="mt-2 px-1">
-              <Tag {...args} variant={variant}>
-                {capitalize(variant)}
-              </Tag>
-            </div>
-          ))}
+    <>
+      {variants
+        .filter(variant => variant !== 'ghost')
+        .map(variant => (
+          <Tag key={variant} {...args} variant={variant}>
+            {capitalize(variant)}
+          </Tag>
+        ))}
+      <div className="bg-emphasis p-2">
+        <Tag {...args} variant="ghost">
+          Ghost
+        </Tag>
       </div>
-      <div className="bg-emphasis py-2">
-        <div className="flex flex-wrap justify-center -mt-4 -mx-2">
-          {variants
-            .filter(variant => variant === 'ghost')
-            .map(variant => (
-              <div key={variant} className="mt-4 px-2">
-                <Tag {...args} variant={variant}>
-                  {capitalize(variant)}
-                </Tag>
-              </div>
-            ))}
-        </div>
-      </div>
-    </div>
+    </>
   );
 }
+
+Variants.decorators = [frame('flex flex-wrap items-center gap-2')];
 
 export const Rounded = Template.bind({});
 
@@ -134,48 +125,38 @@ Disabled.args = {
 
 export function AllVariantsWithIcons(args: TagProps) {
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap justify-center -mt-4 -mx-2">
-        {variants
-          .filter(variant => variant !== 'ghost')
-          .map(variant => (
-            <div key={variant} className="mt-2 px-1">
-              <Tag {...args} icon={<BiCheck />} variant={variant}>
-                {toUpper(variant)}
-              </Tag>
-            </div>
-          ))}
+    <>
+      {variants
+        .filter(variant => variant !== 'ghost')
+        .map(variant => (
+          <Tag key={variant} {...args} icon={<BiCheck />} variant={variant}>
+            {toUpper(variant)}
+          </Tag>
+        ))}
+      <div className="bg-emphasis p-2">
+        <Tag {...args} icon={<BiCheck />} variant="ghost">
+          GHOST
+        </Tag>
       </div>
-      <div className="bg-emphasis py-2">
-        <div className="flex flex-wrap justify-center -mt-4 -mx-2">
-          {variants
-            .filter(variant => variant === 'ghost')
-            .map(variant => (
-              <div key={variant} className="mt-4 px-2">
-                <Tag {...args} icon={<BiCheck />} variant={variant}>
-                  {toUpper(variant)}
-                </Tag>
-              </div>
-            ))}
-        </div>
-      </div>
-    </div>
+    </>
   );
 }
 
+AllVariantsWithIcons.decorators = [frame('flex flex-wrap items-center gap-2')];
+
 export function AllSizesWithIcons(args: TagProps) {
   return (
-    <div className="flex items-center -mt-2 -mx-1 flex-wrap">
+    <>
       {sizes.map(size => (
-        <div key={size} className="mt-2 px-1">
-          <Tag {...args} icon={<BiStar />} size={size}>
-            {toUpper(size)}
-          </Tag>
-        </div>
+        <Tag key={size} {...args} icon={<BiStar />} size={size}>
+          {toUpper(size)}
+        </Tag>
       ))}
-    </div>
+    </>
   );
 }
+
+AllSizesWithIcons.decorators = [frame('flex flex-wrap items-center gap-2')];
 
 export const RemovableAndClickable = Template.bind({});
 
@@ -191,7 +172,7 @@ RemovableAndClickable.args = {
 
 export function InteractiveExamples(args: TagProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <>
       <Tag
         {...args}
         icon={<BiCheck />}
@@ -222,128 +203,118 @@ export function InteractiveExamples(args: TagProps) {
       >
         Both
       </Tag>
-    </div>
+    </>
   );
 }
+
+// Handlers render as anonymous functions in a generated snippet.
+InteractiveExamples.parameters = { docs: { source: { type: 'code' } } };
+
+InteractiveExamples.decorators = [frame('flex flex-wrap gap-2')];
 
 export function AllInteractiveCombinations(args: TagProps) {
   return (
-    <div className="space-y-4">
-      <div>
-        <h3 className="text-body-sm-primary-bold mb-2">
-          Basic Interactive Tags
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          <Tag
-            {...args}
-            onClick={() => {
-              alert('Basic click!');
-            }}
-          >
-            Clickable Only
-          </Tag>
-          <Tag
-            {...args}
-            onRemove={() => {
-              alert('Basic remove!');
-            }}
-          >
-            Removable Only
-          </Tag>
-          <Tag
-            {...args}
-            onClick={() => {
-              alert('Click!');
-            }}
-            onRemove={() => {
-              alert('Remove!');
-            }}
-          >
-            Clickable & Removable
-          </Tag>
-        </div>
-      </div>
-
-      <div>
-        <h3 className="text-body-sm-primary-bold mb-2">With Icons</h3>
-        <div className="flex flex-wrap gap-2">
-          <Tag
-            {...args}
-            icon={<BiCheck />}
-            onClick={() => {
-              alert('Icon click!');
-            }}
-          >
-            Clickable with Icon
-          </Tag>
-          <Tag
-            {...args}
-            icon={<BiStar />}
-            onRemove={() => {
-              alert('Icon remove!');
-            }}
-          >
-            Removable with Icon
-          </Tag>
-          <Tag
-            {...args}
-            icon={<BiTag />}
-            onClick={() => {
-              alert('Icon click!');
-            }}
-            onRemove={() => {
-              alert('Icon remove!');
-            }}
-          >
-            Both with Icon
-          </Tag>
-        </div>
-      </div>
-
-      <div>
-        <h3 className="text-body-sm-primary-bold mb-2">Different Variants</h3>
-        <div className="flex flex-wrap gap-2">
-          <Tag
-            {...args}
-            icon={<BiCheck />}
-            variant="success"
-            onClick={() => {
-              alert('Success click!');
-            }}
-            onRemove={() => {
-              alert('Success remove!');
-            }}
-          >
-            Success
-          </Tag>
-          <Tag
-            {...args}
-            icon={<BiStar />}
-            variant="warning"
-            onClick={() => {
-              alert('Warning click!');
-            }}
-            onRemove={() => {
-              alert('Warning remove!');
-            }}
-          >
-            Warning
-          </Tag>
-          <Tag
-            {...args}
-            icon={<BiTag />}
-            variant="danger"
-            onClick={() => {
-              alert('Danger click!');
-            }}
-            onRemove={() => {
-              alert('Danger remove!');
-            }}
-          >
-            Danger
-          </Tag>
-        </div>
-      </div>
-    </div>
+    <>
+      <Tag
+        {...args}
+        onClick={() => {
+          alert('Basic click!');
+        }}
+      >
+        Clickable Only
+      </Tag>
+      <Tag
+        {...args}
+        onRemove={() => {
+          alert('Basic remove!');
+        }}
+      >
+        Removable Only
+      </Tag>
+      <Tag
+        {...args}
+        onClick={() => {
+          alert('Click!');
+        }}
+        onRemove={() => {
+          alert('Remove!');
+        }}
+      >
+        Clickable & Removable
+      </Tag>
+      <Tag
+        {...args}
+        icon={<BiCheck />}
+        onClick={() => {
+          alert('Icon click!');
+        }}
+      >
+        Clickable with Icon
+      </Tag>
+      <Tag
+        {...args}
+        icon={<BiStar />}
+        onRemove={() => {
+          alert('Icon remove!');
+        }}
+      >
+        Removable with Icon
+      </Tag>
+      <Tag
+        {...args}
+        icon={<BiTag />}
+        onClick={() => {
+          alert('Icon click!');
+        }}
+        onRemove={() => {
+          alert('Icon remove!');
+        }}
+      >
+        Both with Icon
+      </Tag>
+      <Tag
+        {...args}
+        icon={<BiCheck />}
+        variant="success"
+        onClick={() => {
+          alert('Success click!');
+        }}
+        onRemove={() => {
+          alert('Success remove!');
+        }}
+      >
+        Success
+      </Tag>
+      <Tag
+        {...args}
+        icon={<BiStar />}
+        variant="warning"
+        onClick={() => {
+          alert('Warning click!');
+        }}
+        onRemove={() => {
+          alert('Warning remove!');
+        }}
+      >
+        Warning
+      </Tag>
+      <Tag
+        {...args}
+        icon={<BiTag />}
+        variant="danger"
+        onClick={() => {
+          alert('Danger click!');
+        }}
+        onRemove={() => {
+          alert('Danger remove!');
+        }}
+      >
+        Danger
+      </Tag>
+    </>
   );
 }
+
+AllInteractiveCombinations.parameters = { docs: { source: { type: 'code' } } };
+
+AllInteractiveCombinations.decorators = [frame('flex flex-wrap gap-2')];

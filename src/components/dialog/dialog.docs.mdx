@@ -1,28 +1,27 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import Dialog, {
+import DialogStories, {
   Basic,
   Sizes,
   WithDisabledEscAndOutsideClick,
 } from './dialog.stories';
+import { Dialog } from './dialog';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
-<Meta of={Dialog} />
+<Meta of={DialogStories} />
 
 # Dialog
 
-A modal dialog component used to display content that requires user interaction. The dialog can be used for alerts, confirmations, forms, or other types of content that need to interrupt the user's workflow.
+A modal window that opens over the page and holds the user's attention until it closes.
+
+`import { Dialog } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/dialog) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
 ## When to Use
 
-The Dialog component is ideal when you need to collect input, confirm actions, or provide important information that requires the user's attention.
-
-### Examples of Use:
-
-- **Confirmation dialogs:** Confirm an action (e.g., delete an item).
-- **Form dialogs:** Collect user input in a modal form.
-- **Alert dialogs:** Display urgent information that requires user action (e.g., error or warning).
-- **Information dialogs:** Provide general information that users should acknowledge.
+Use a Dialog when a task or a message needs the user's full attention before they go on: confirming a destructive action, filling in a short form or acknowledging urgent information. It blocks the rest of the page until it closes. For content that can sit beside the page, use a Popover. For a message that should not interrupt, use an Alert or a Snackbar.
 
 ## Examples
 
@@ -59,12 +58,52 @@ This story demonstrates the behavior of the dialog when `closeOnEscClick` and `c
 - **Use appropriate sizes:** Select the appropriate dialog size (`sm`, `md`, `lg`, `xl`) based on the amount of content and available space.
 - **Ensure accessibility:** Provide the proper roles and ARIA attributes to ensure screen readers and other assistive technologies can interact with the dialog. Use `role="dialog"` for standard dialogs and `role="alertdialog"` for urgent dialogs.
 
+## Customization
+
+To restyle one Dialog without changing the rest of the app, override the tokens it reads in a class passed to the `className` of `Dialog.Content`, which renders in a portal outside the trigger. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="dialog" />
+
 ## Accessibility
 
 - **Esc Key:** Users should be able to dismiss the dialog by pressing the Escape key unless explicitly disabled.
 - **Click Outside:** Allow users to dismiss the dialog by clicking outside of the dialog, unless the dialog content is critical and should not be dismissed in this way.
 - **Role attributes:** Use the `role="dialog"` or `role="alertdialog"` to indicate the dialog type, helping screen readers and assistive technologies understand its purpose.
 
-## Component API
+## API
 
-<PropsTable of={Dialog} />
+### Dialog
+
+<PropsTable of={DialogStories} />
+
+### Dialog.Trigger
+
+<PropsTable of={Dialog.Trigger} />
+
+### Dialog.Content
+
+<PropsTable of={Dialog.Content} />
+
+### Dialog.Header
+
+<PropsTable of={Dialog.Header} />
+
+### Dialog.Title
+
+<PropsTable of={Dialog.Title} />
+
+### Dialog.Description
+
+<PropsTable of={Dialog.Description} />
+
+### Dialog.Body
+
+<PropsTable of={Dialog.Body} />
+
+### Dialog.Footer
+
+<PropsTable of={Dialog.Footer} />
+
+### Dialog.Close
+
+<PropsTable of={Dialog.Close} />

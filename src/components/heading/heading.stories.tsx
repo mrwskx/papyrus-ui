@@ -1,6 +1,7 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import { capitalize } from 'lodash';
 
+import { frame } from '../../../.storybook/utils';
 import { Heading } from './heading';
 import type { HeadingLevel, HeadingProps, HeadingFontVariant } from './heading';
 
@@ -25,32 +26,27 @@ Basic.args = {
 
 export function VariantsAndSizes(args: HeadingProps) {
   return (
-    <div className="flex flex-wrap mt-8 -mx-6">
-      {variants.map(variant => (
-        <div key={variant} className="w-full lg:w-1/2 px-6">
-          <Heading as="h4" className="text-subtle mb-3" level={6}>
-            {capitalize(variant)}
+    <>
+      {variants.map(variant =>
+        levels.map(level => (
+          <Heading
+            key={`${variant}-${level}`}
+            {...args}
+            as="div"
+            className="whitespace-nowrap"
+            fontVariant={variant}
+            level={level}
+          >
+            {capitalize(variant)} H{level}
           </Heading>
-
-          <div className="flex flex-col -mt-4">
-            {levels.map(level => (
-              <div key={level} className="mt-4">
-                <Heading
-                  {...args}
-                  as="div"
-                  className="whitespace-nowrap"
-                  fontVariant={variant}
-                  level={level}
-                >
-                  Heading H{level}
-                </Heading>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
+        )),
+      )}
+    </>
   );
 }
+
+VariantsAndSizes.decorators = [
+  frame('grid gap-x-12 gap-y-4 lg:grid-flow-col lg:grid-rows-6'),
+];
 
 export default meta;

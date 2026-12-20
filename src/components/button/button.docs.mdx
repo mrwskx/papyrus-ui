@@ -11,7 +11,8 @@ import Button, {
   AsLink,
 } from './button.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Button} />
 
@@ -20,16 +21,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 A clickable element designed for user interaction, facilitating actions such as form submissions, navigation, or other
 user-triggered events within the application's interface.
 
-## When to use
+`import { Button } from 'papyrus-ui';`
 
-- Form submission: Use the button component to create a "Submit" button within forms, allowing users to submit input
-  data.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/button) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
 
-- Call-to-Action (CTA): Use the button component to create a CTA button, which is a button that prompts users to take a
-  specific action.
+## When to Use
 
-- Navigation: Utilize the button for navigation purposes, linking to different sections or pages within the application,
-  providing a clear and interactive user interface.
+Use a Button for an action the user takes on the current page: submitting a form, confirming or cancelling a dialog, or starting a task such as an export. Its variant sets how much it stands out, from the main action of a view to quieter secondary ones. To move to another page, use a Link, or render the Button as a link when a prominent call to action navigates.
 
 ## Examples
 
@@ -85,6 +83,12 @@ Use `as` prop to set custom element type.
   inside it.
 
 - Use Icon component to add icons to the button.
+
+## Customization
+
+To restyle one Button without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="button" />
 
 ## Accessibility
 

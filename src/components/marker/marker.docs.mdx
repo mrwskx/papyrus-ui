@@ -2,7 +2,8 @@ import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 
 import Marker, { Basic } from './marker.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Marker} />
 
@@ -10,19 +11,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 Marker component is used for customizing the marker of a list item.
 
-## When to use
+`import { Marker } from 'papyrus-ui';`
 
-- Styled Bullet Points: Customize bullet points or markers for unordered lists (ul) to match the theme or branding
-  of your website or app.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/marker)
 
-- Checklists: Replace standard list markers with custom checkboxes or icons for to-do lists or task lists, providing
-  a more visually engaging way for users to track completion.
+## When to Use
 
-- Icons and Symbols: Use custom icons or symbols as markers to represent specific list items, such as using a star icon
-  to highlight important items in a list.
-
-- Multilevel Lists: Customize markers to indicate hierarchical levels within multilevel lists, helping users understand
-  the list's structure.
+Use a Marker to replace the bullet or number of a list item with an icon or a custom symbol, such as a check in a list of features or a status in a task list.
 
 ## Examples
 
@@ -35,6 +30,12 @@ Marker component is used for customizing the marker of a list item.
 - Marker component can be used only within ListItem component and UList component with `listStyle` set to `none`.
 
 - Use Icon component or custom image as a child of Marker component to specify the marker.
+
+## Customization
+
+To restyle one Marker without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="marker" />
 
 ## Accessibility
 

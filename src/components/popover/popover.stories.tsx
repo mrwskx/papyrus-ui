@@ -1,8 +1,8 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import { useState } from 'react';
 
-import { Button } from '../button';
-import { Text } from '../text';
+import { Button } from '@/components/button';
+import { Text } from '@/components/text';
 
 import { Popover } from './popover';
 import type { PopoverProps } from './popover';
@@ -76,6 +76,9 @@ export function OpenControlled(args: PopoverProps) {
     </Popover>
   );
 }
+
+// The snippet shows the state behind `isOpen`.
+OpenControlled.parameters = { docs: { source: { type: 'code' } } };
 
 export function WithArrow(args: PopoverProps) {
   return (

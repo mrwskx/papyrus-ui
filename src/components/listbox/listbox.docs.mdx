@@ -1,0 +1,48 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import ListboxStories, { Basic } from './listbox.stories';
+
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={ListboxStories} />
+
+# Listbox
+
+The floating panel that holds the rows of DropdownMenu, MenuBar submenus and Autocomplete.
+
+`import { Listbox } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/listbox) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
+
+## When to Use
+
+Use a Listbox for a custom floating list, such as a command palette, so it matches the other menus. For a menu opened from a button, use DropdownMenu.
+
+## Examples
+
+### Basic
+
+Fill it with MenuButton rows. `visible` fades the panel in and out.
+
+<Canvas of={Basic} />
+
+## Guidelines
+
+- **Use MenuButton rows:** They are spaced and styled for the panel.
+- **Cap the height:** Set a `max-h-*` class for long lists. The panel scrolls with its scrollbar hidden.
+
+## Customization
+
+To restyle one Listbox without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="listbox" />
+
+## Accessibility
+
+- **Set the role:** The panel is a `<ul>` with no role of its own. Use `role="menu"` for actions, with MenuButton rows, or `role="listbox"` for choices, with [Option](?path=/docs/inputs-option--docs) rows.
+- **Name it:** Give it an `aria-label`, or `aria-labelledby` pointing at the button that opens it.
+- **Keyboard:** Listbox does not move focus between rows. The component around it has to, as DropdownMenu and Autocomplete do.
+
+## API
+
+<PropsTable of={ListboxStories} />

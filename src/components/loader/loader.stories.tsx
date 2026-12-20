@@ -1,7 +1,8 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import cn from 'classnames';
 
-import { Text } from '../text';
+import { Text } from '@/components/text';
+import { frame } from '../../../.storybook/utils';
 
 import { Loader } from './loader';
 import type { LoaderProps } from './loader';
@@ -24,25 +25,29 @@ export const Basic = Template.bind({});
 
 export function Sizes(args: LoaderProps) {
   return (
-    <div className="flex items-center gap-4">
+    <>
       {['size-4', 'size-5', 'size-7.5', 'size-12'].map(size => (
         <Loader key={size} {...args} className={size} />
       ))}
-    </div>
+    </>
   );
 }
 
+Sizes.decorators = [frame('flex items-center gap-4')];
+
 export function Colors(args: LoaderProps) {
   return (
-    <div className="flex items-center gap-4">
+    <>
       {['text-default', 'text-muted', 'text-primary', 'text-danger'].map(
         color => (
           <Loader key={color} {...args} className={cn('size-7.5', color)} />
         ),
       )}
-    </div>
+    </>
   );
 }
+
+Colors.decorators = [frame('flex items-center gap-4')];
 
 export function WithText() {
   return (

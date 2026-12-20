@@ -1,5 +1,6 @@
 import { BiUser } from 'react-icons/bi';
 
+import { frame } from '../../../.storybook/utils';
 import { Avatar } from './avatar';
 import type { AvatarProps, AvatarSize } from './avatar';
 
@@ -16,48 +17,42 @@ export default {
 
 export function Basic(args: AvatarProps) {
   return (
-    <div className="flex">
-      <div className="mr-2">
-        <Avatar {...args}>
-          <img alt="Profile" src="https://i.pravatar.cc/300" />
-        </Avatar>
-      </div>
+    <>
+      <Avatar {...args}>
+        <img alt="Profile" src="https://i.pravatar.cc/300" />
+      </Avatar>
 
-      <div className="mr-2">
-        <Avatar {...args} className="bg-warning" />
-      </div>
+      <Avatar {...args} className="bg-warning" />
 
-      <div>
-        <Avatar {...args} icon={<BiUser />} />
-      </div>
-    </div>
+      <Avatar {...args} icon={<BiUser />} />
+    </>
   );
 }
+
+Basic.decorators = [frame('flex gap-2')];
 
 export function Sizes(args: AvatarProps) {
   return (
-    <div className="flex items-center">
-      {sizes.map((size, i) => (
-        <div key={size} className={i ? 'ml-2' : ''}>
-          <Avatar {...args} placeholder="Walter Mitty" size={size} />
-        </div>
+    <>
+      {sizes.map(size => (
+        <Avatar key={size} {...args} placeholder="Walter Mitty" size={size} />
       ))}
-    </div>
+    </>
   );
 }
+
+Sizes.decorators = [frame('flex items-center gap-2')];
 
 export function Rounded(args: AvatarProps) {
   return (
-    <div className="flex">
-      <div className="mr-2">
-        <Avatar {...args}>
-          <img alt="Profile" src="https://i.pravatar.cc/300" />
-        </Avatar>
-      </div>
+    <>
+      <Avatar {...args}>
+        <img alt="Profile" src="https://i.pravatar.cc/300" />
+      </Avatar>
 
-      <div>
-        <Avatar {...args} icon={<BiUser />} />
-      </div>
-    </div>
+      <Avatar {...args} icon={<BiUser />} />
+    </>
   );
 }
+
+Rounded.decorators = [frame('flex gap-2')];

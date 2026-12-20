@@ -64,6 +64,9 @@ const config: StorybookConfig = {
       define: {
         'process.env.PAPYRUS_PALETTE': JSON.stringify(await readPalette()),
       },
+      // Snippets name components by their function name, which minifying
+      // would shorten: <nat /> instead of <BiHome />.
+      esbuild: { keepNames: true },
       plugins: [tailwindcss()],
     });
   },

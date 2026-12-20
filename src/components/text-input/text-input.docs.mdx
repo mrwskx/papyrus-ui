@@ -10,7 +10,8 @@ import TextInput, {
   Message,
 } from './text-input.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={TextInput} />
 
@@ -18,9 +19,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 Input component for text values.
 
-## When To Use
+`import { TextInput } from 'papyrus-ui';`
 
-- When you need to collect text input from the user.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/text-input)
+
+## When to Use
+
+Use a TextInput for a single line of free text, such as a name, an email address or a search. For several lines, use a Textarea. For a value from a fixed list, use a Select or an Autocomplete.
 
 ## Examples
 
@@ -68,7 +73,7 @@ Setting the `invalid` property to `true` indicates an error or issue with the in
 
 ### Disabled
 
-Disabled input
+A disabled field can't be edited or focused.
 
 <Canvas of={Disabled} />
 
@@ -87,6 +92,12 @@ Disabled input
 
 - Display helpful hints with the `message` prop or error messages with `invalid` for user guidance, especially in form
   validation scenarios.
+
+## Customization
+
+To restyle one TextInput without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="text-input" />
 
 ## Accessibility
 

@@ -9,45 +9,22 @@ import OList, {
   WithCustomNumbering,
 } from './o-list.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={OList} />
 
 # OList
 
-The OList component is used to create ordered lists. It is a wrapper for the `<ol>` element.
+An ordered list, rendered as an `<ol>`.
 
-## When to use
+`import { OList } from 'papyrus-ui';`
 
-- Step-by-Step Instructions: Ordered lists are often used to present a sequence of steps or instructions, such
-  as cooking recipes or DIY tutorials.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/o-list)
 
-- Procedural Documentation: Technical documentation and user manuals frequently use ordered lists to outline procedures,
-  ensuring users follow a specific sequence of actions.
+## When to Use
 
-- Tutorials and Guides: Educational content, tutorials, and guides often employ ordered lists to structure information
-  in a logical order.
-
-- Table of Contents: In longer documents or books, ordered lists are used to create a table of contents, providing
-  an organized overview of the content's structure.
-
-- Legal Documents: Legal documents, contracts, and agreements may use ordered lists to outline clauses, terms,
-  or articles.
-
-- Reference Lists: Create reference lists, citation lists, or bibliographies that require a specific ordering of sources
-  or references.
-
-- Timelines: Display chronological events or historical timelines using ordered lists with numeric or date-based labels.
-
-- Survey Questions: In questionnaires and surveys, ordered lists can be used to present questions in a structured order.
-
-- Ordered Rankings: Display ranked items, such as top 10 lists, leaderboards, or priority lists, with numeric labels.
-
-- Sequential Data: When presenting sequential data, like numbered sections of a document, ordered lists ensure
-  a consistent numbering scheme.
-
-- Mathematical Sequences: Ordered lists are used to represent mathematical sequences or series, indicating the order
-  of terms.
+Use an OList when the order of the items matters, such as the steps of a procedure, a ranking or a table of contents. When it does not, use a UList.
 
 ## Examples
 
@@ -101,6 +78,12 @@ Use `bold` property for bold text.
 
 - **Nesting**: You can nest ordered lists within other ordered lists or within unordered lists. This is useful
   for representing hierarchies or sub-steps.
+
+## Customization
+
+To restyle one OList without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="o-list" />
 
 ## Accessibility
 

@@ -1,7 +1,7 @@
 import { Markdown, useOf } from '@storybook/addon-docs/blocks';
 import type { ArgTypes } from '@storybook/react-vite';
 
-import { Code, Table } from '../src';
+import { Code, Table, Text } from '../../../src';
 
 type Of = Parameters<typeof useOf>[0];
 
@@ -25,6 +25,17 @@ export function PropsTable({ of }: { of?: Of }) {
   const rows = Object.entries(useArgTypes(of)).filter(
     ([, argType]) => argType.table?.disable !== true,
   );
+
+  // Docgen drops `children` when it narrows an inherited React prop, so a
+  // part such as Dialog.Body has no rows; an empty table would read as
+  // missing docs.
+  if (rows.length === 0) {
+    return (
+      <Text>
+        No props beyond <Code size="sm">children</Code>.
+      </Text>
+    );
+  }
 
   return (
     // Striped from six rows, as the Table guidelines ask.

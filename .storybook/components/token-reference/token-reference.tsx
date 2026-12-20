@@ -1,10 +1,10 @@
 import { useDarkMode } from 'storybook-dark-mode';
 
-import { Code, Heading, Table } from '../src';
-import themeCss from '../src/theme.css?raw';
+import { Code, Heading, Table } from '../../../src';
+import themeCss from '../../../src/theme.css?raw';
 
-import { parseThemeTokens } from './theme-tokens';
-import type { ThemeToken, ThemeTokenTier } from './theme-tokens';
+import { parseThemeTokens } from '../../utils';
+import type { ThemeToken, ThemeTokenTier } from '../../utils';
 
 // Parsed in the browser from theme.css itself, so Vite reloads the tables on
 // every theme.css edit and no value is ever copied by hand.

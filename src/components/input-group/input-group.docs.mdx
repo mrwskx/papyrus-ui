@@ -1,0 +1,48 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import InputGroupStories, { Basic } from './input-group.stories';
+
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={InputGroupStories} />
+
+# InputGroup
+
+Stacks a label, a description, a field and a message, in the layout every input component uses.
+
+`import { InputGroup } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/input-group)
+
+## When to Use
+
+Use an InputGroup to give a custom field, or a group of fields, the same label, help text and message as the input components. The input components already render one, so pass them `label`, `description` and `message` instead.
+
+## Examples
+
+### Basic
+
+Pass the input's `id` as `htmlFor` so the label points at it. Set `invalid` to turn the message into an error.
+
+<Canvas of={Basic} />
+
+## Guidelines
+
+- **Always label the field:** Even when the design shows no label, users of assistive technology need one.
+- **Put limits in the description:** Use `description` for what to enter, before users start, and `message` for feedback after.
+- **Say how to fix an error:** An invalid message should tell users what to change, not only that something is wrong.
+
+## Customization
+
+To restyle one InputGroup without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="input-group" />
+
+## Accessibility
+
+- **Label:** With `htmlFor`, the label renders as a `<label>` that points at the input. Without it, the label is a `<span>` that takes the group's `id`: point the container of the fields at it with `aria-labelledby`, as CheckboxGroup and RadioGroup do.
+- **Description and message:** They are not linked to the input on their own. Link them with `aria-describedby` on the input when users need them read with it.
+
+## API
+
+<PropsTable of={InputGroupStories} />

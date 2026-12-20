@@ -1,11 +1,13 @@
 import type { StoryFn, Meta } from '@storybook/react-vite';
 
+import { frame } from '../../../.storybook/utils';
 import { CodeBlock } from './code-block';
 import type { CodeBlockProps } from './code-block';
 
 const meta: Meta = {
   title: 'Typography/CodeBlock',
   component: CodeBlock,
+  decorators: [frame('w-full max-w-xl')],
   args: {
     children: `function greet(name) {
   console.log("Hello, " + name + "!");
@@ -16,11 +18,7 @@ greet("World");`,
 };
 
 export const Template: StoryFn<CodeBlockProps> = function Template(args) {
-  return (
-    <div className="w-full max-w-xl">
-      <CodeBlock {...args} />
-    </div>
-  );
+  return <CodeBlock {...args} />;
 };
 
 export const Basic = Template.bind({});

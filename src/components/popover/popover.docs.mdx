@@ -1,19 +1,25 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import Popover, {
+import PopoverStories, {
   Basic,
   Placement,
   TriggerOnHover,
   OpenControlled,
   WithArrow,
 } from './popover.stories';
+import { Popover } from './popover';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
-<Meta of={Popover} />
+<Meta of={PopoverStories} />
 
 # Popover
 
-A floating panel anchored to the element that opens it. It handles positioning, opening and dismissal, and leaves the look of the panel to you. Tooltip is built on it.
+A floating panel anchored to the element that opens it, which handles positioning, opening and dismissal and leaves the look of the panel to you.
+
+`import { Popover } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/popover)
 
 ## When to Use
 
@@ -58,6 +64,12 @@ Add `Popover.Arrow` inside `Popover.Content` and give it the same fill as the pa
 - **Keep the content focused:** A Popover is for content about its trigger. Move longer flows into a Dialog.
 - **Use `modal` to keep focus in the panel:** With `modal`, focus is trapped in the panel until it closes. Without it, Tab can move focus out of the panel, which suits panels that users read and leave.
 
+## Customization
+
+To restyle one Popover without changing the rest of the app, override the tokens it reads in a class passed to the `className` of `Popover.Content`, which renders in a portal outside the trigger. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="popover" />
+
 ## Accessibility
 
 - **Set the role:** Pass `role` to describe the panel, such as `dialog` for interactive content or `menu` and `listbox` for lists of options. The trigger gets the matching ARIA attributes, such as `aria-expanded` and `aria-controls`.
@@ -65,6 +77,20 @@ Add `Popover.Arrow` inside `Popover.Content` and give it the same fill as the pa
 - **Dismissal:** Users can close the panel by pressing Escape or clicking outside.
 - **Keyboard access:** A `click` trigger also opens with the keyboard when the trigger is a button. A `hover` trigger alone is not reachable by keyboard, so add `focus`.
 
-## Component API
+## API
 
-<PropsTable of={Popover} />
+### Popover
+
+<PropsTable of={PopoverStories} />
+
+### Popover.Trigger
+
+<PropsTable of={Popover.Trigger} />
+
+### Popover.Content
+
+<PropsTable of={Popover.Content} />
+
+### Popover.Arrow
+
+<PropsTable of={Popover.Arrow} />

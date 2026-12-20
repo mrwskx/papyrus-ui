@@ -1,8 +1,9 @@
 import type { StoryFn } from '@storybook/react-vite';
 import { BiInfoCircle, BiSearch } from 'react-icons/bi';
 
-import { Icon } from '../icon';
-import type { InputBoxSize } from '../input-box';
+import { Icon } from '@/components/icon';
+import type { InputBoxSize } from '@/components/input-box';
+import { frame } from '../../../.storybook/utils';
 
 import { TimeInput } from './time-input';
 import type { TimeInputProps } from './time-input';
@@ -12,6 +13,7 @@ const sizes: InputBoxSize[] = ['sm', 'md', 'lg'];
 export default {
   title: 'Inputs/TimeInput',
   component: TimeInput,
+  decorators: [frame('w-64')],
 
   args: {
     label: 'Time',
@@ -21,11 +23,7 @@ export default {
 };
 
 const Template: StoryFn<TimeInputProps> = function Template(args) {
-  return (
-    <div className="w-64">
-      <TimeInput {...args} />
-    </div>
-  );
+  return <TimeInput {...args} />;
 };
 
 export const Basic = Template.bind({});
@@ -53,47 +51,50 @@ Seconds.args = {
 
 export function Sizes(args: TimeInputProps) {
   return (
-    <div className="flex flex-col w-64">
-      {sizes.map((size, i) => (
-        <div key={size} className={i ? 'mt-4' : ''}>
-          <TimeInput {...args} id={`time-input-size-${size}`} size={size} />
-        </div>
+    <>
+      {sizes.map(size => (
+        <TimeInput
+          key={size}
+          {...args}
+          id={`time-input-size-${size}`}
+          size={size}
+        />
       ))}
-    </div>
+    </>
   );
 }
+
+Sizes.decorators = [frame('flex flex-col gap-4')];
 
 export function WithIcon(args: TimeInputProps) {
   return (
-    <div className="flex flex-col w-64">
-      <div className="mb-4">
-        <TimeInput
-          {...args}
-          id="time-input-with-start-icon"
-          label="With Start Icon"
-          startIcon={
-            <Icon className="text-default">
-              <BiSearch />
-            </Icon>
-          }
-        />
-      </div>
+    <>
+      <TimeInput
+        {...args}
+        id="time-input-with-start-icon"
+        label="With Start Icon"
+        startIcon={
+          <Icon className="text-default">
+            <BiSearch />
+          </Icon>
+        }
+      />
 
-      <div>
-        <TimeInput
-          {...args}
-          endIcon={
-            <Icon className="text-info">
-              <BiInfoCircle />
-            </Icon>
-          }
-          id="time-input-with-end-icon"
-          label="With End Icon"
-        />
-      </div>
-    </div>
+      <TimeInput
+        {...args}
+        endIcon={
+          <Icon className="text-info">
+            <BiInfoCircle />
+          </Icon>
+        }
+        id="time-input-with-end-icon"
+        label="With End Icon"
+      />
+    </>
   );
 }
+
+WithIcon.decorators = [frame('flex flex-col gap-4')];
 
 export const Description = Template.bind({});
 

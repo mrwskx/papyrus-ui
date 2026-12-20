@@ -1,13 +1,22 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Icon, { Basic, Sizes, Inline } from './icon.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Icon} />
 
 # Icon
 
-A box for an SVG icon, such as one from `react-icons`. The SVG fills the box, and it takes the text color around it.
+A box for an SVG icon, such as one from `react-icons`, which the SVG fills in the text color around it.
+
+`import { Icon } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/icon)
+
+## When to Use
+
+Use an Icon to place a glyph next to text, inside a control or on its own, at a size that follows the text or a fixed one. Button and IconButton wrap their icons in an Icon already: pass those an SVG directly.
 
 ## Examples
 
@@ -32,11 +41,17 @@ Without a `size-*` class, the Icon is `1em`, so next to text it follows that tex
 - **Size with `size-*`, never font size:** A font size class still scales a `1em` icon, but it is not a text role. Use `size-*` for a fixed size, or leave the Icon at `1em` to follow the text.
 - **Color with a text color:** The SVG uses the current text color. Set it with a text color class, or let it inherit.
 
+## Customization
+
+To restyle one Icon without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="icon" />
+
 ## Accessibility
 
 - **Hide decorative icons:** An icon next to a visible label repeats it. Pass `aria-hidden="true"`.
 - **Name an icon that stands alone:** When an icon is the only content, pass `role="img"` and an `aria-label`, or name the control around it.
 
-## Component API
+## API
 
 <PropsTable of={Icon} />

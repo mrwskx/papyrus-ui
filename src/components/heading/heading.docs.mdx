@@ -1,7 +1,8 @@
 import Heading, { Basic, VariantsAndSizes } from './heading.stories';
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Heading} />
 
@@ -9,9 +10,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 The Heading component is designed to display headings in various sizes and styles.
 
-## When to use
+`import { Heading } from 'papyrus-ui';`
 
-The Heading component is used to create headings of various sizes and styles for different sections of a web page.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/heading)
+
+## When to Use
+
+Use a Heading to title a page, a section or a card. Its `level` sets both the size and the `<h1>`–`<h6>` element, so pick the level that matches the heading's place in the page outline, and use `as` only when the size and the element must differ.
 
 ## Examples
 
@@ -36,6 +41,12 @@ Variants and Sizes combination overview.
 - **Word Breaking**: Use breakWord when you have long or unbreakable content inside the quote that may overflow the
   container.
 
+## Customization
+
+To restyle one Heading without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="heading" />
+
 ## Accessibility
 
 - **Semantic HTML**: Ensure that the as property is set to a semantic HTML element (e.g., h1, h2) to provide proper
@@ -48,6 +59,6 @@ Variants and Sizes combination overview.
 - **Truncation**: Provide alternative text or context if truncation is used, ensuring that users who rely on screen
   readers understand the full content.
 
-## Component API
+## API
 
 <PropsTable />

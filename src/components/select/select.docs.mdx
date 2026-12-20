@@ -10,7 +10,8 @@ import Select, {
   Message,
 } from './select.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Select} />
 
@@ -19,10 +20,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 A component that allows users to select one or more options from a list of
 pre-defined options.
 
-## When to use
+`import { Select } from 'papyrus-ui';`
 
-- When users need to select one or more options from a list of pre-defined
-  options.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/select)
+
+## When to Use
+
+Use a Select to pick one or more values from a short, fixed list, such as a country or a sort order. It renders a native `<select>`, so it opens the browser's own picker on every device. For a list long enough that users need to search it, use an Autocomplete.
 
 ## Examples
 
@@ -70,7 +74,7 @@ Setting the `invalid` property to `true` indicates an error or issue with the in
 
 ### Disabled
 
-Disabled input
+A disabled field can't be edited or focused.
 
 <Canvas of={Disabled} />
 
@@ -83,6 +87,18 @@ Disabled input
 - Display helpful hints with the `message` prop or error messages with `invalid` for user guidance, especially in form
   validation scenarios.
 
-## Component API
+## Customization
+
+To restyle one Select without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="select" />
+
+## Accessibility
+
+- **Native select:** Select renders a native `<select>`, so the keyboard, the option list and screen reader support come from the browser.
+- **Label:** Pass `label`: it names the `<select>` for screen readers and tells sighted users what to choose.
+- **Errors:** Pair `invalid` with a `message` that says how to fix the choice, since the color alone does not explain it.
+
+## API
 
 <PropsTable />

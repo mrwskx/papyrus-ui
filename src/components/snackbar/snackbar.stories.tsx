@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef, useState } from 'react';
 
-import { Button } from '../button';
+import { Button } from '@/components/button';
 
 import { Snackbar } from './snackbar';
+import type { SnackbarProps } from './snackbar';
 import { SnackbarItem } from './snackbar-item';
 import type { SnackbarItemVariant } from './snackbar-item';
 import * as ItemStories from './snackbar-item/snackbar-item.stories';
@@ -65,57 +66,60 @@ interface PushedItem {
   variant: SnackbarItemVariant;
 }
 
-export const Basic: Story = {
-  render: function Render(args) {
-    const [items, setItems] = useState<readonly PushedItem[]>([]);
-    const pushed = useRef(0);
+export function Basic(args: SnackbarProps) {
+  const [items, setItems] = useState<readonly PushedItem[]>([]);
+  const pushed = useRef(0);
 
-    const remove = (id: number) => {
-      setItems(prev => prev.filter(item => item.id !== id));
-    };
+  const remove = (id: number) => {
+    setItems(prev => prev.filter(item => item.id !== id));
+  };
 
-    const push = () => {
-      const index = pushed.current;
-      pushed.current += 1;
+  const push = () => {
+    const index = pushed.current;
+    pushed.current += 1;
 
-      setItems(prev => [
-        {
-          id: index,
-          props: ITEM_ARGS[index % ITEM_ARGS.length],
-          variant: VARIANTS[index % VARIANTS.length],
-        },
-        ...prev,
-      ]);
-    };
+    setItems(prev => [
+      {
+        id: index,
+        props: ITEM_ARGS[index % ITEM_ARGS.length],
+        variant: VARIANTS[index % VARIANTS.length],
+      },
+      ...prev,
+    ]);
+  };
 
-    return (
-      <>
-        <Button onClick={push}>Push message</Button>
+  return (
+    <>
+      <Button onClick={push}>Push message</Button>
 
-        <Snackbar {...args}>
-          {items.map(({ id, props, variant }) => (
-            <SnackbarItem
-              {...ItemStories.default.args}
-              {...props}
-              key={id}
-              autoHideDuration={AUTO_HIDE_DURATION}
-              variant={variant}
-              onDismiss={() => {
-                remove(id);
-              }}
-              onHide={() => {
-                remove(id);
-              }}
-            />
-          ))}
-        </Snackbar>
-      </>
-    );
-  },
-};
+      <Snackbar {...args}>
+        {items.map(({ id, props, variant }) => (
+          <SnackbarItem
+            {...ItemStories.default.args}
+            {...props}
+            key={id}
+            autoHideDuration={AUTO_HIDE_DURATION}
+            variant={variant}
+            onDismiss={() => {
+              remove(id);
+            }}
+            onHide={() => {
+              remove(id);
+            }}
+          />
+        ))}
+      </Snackbar>
+    </>
+  );
+}
 
+// The snippet shows the state that pushes and removes items.
+Basic.parameters = { docs: { source: { type: 'code' } } };
+
+// A rendered snippet, which leads with the placement it demonstrates.
 export const Placement: Story = {
-  ...Basic,
+  // Its own render: a story that is another's render resolves as the meta.
+  render: args => Basic(args),
   args: {
     placement: 'bottom-start',
   },

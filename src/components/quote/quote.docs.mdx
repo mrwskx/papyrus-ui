@@ -9,7 +9,8 @@ import Quote, {
 } from './quote.stories';
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Quote} />
 
@@ -17,9 +18,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 The `Quote` component is used to display block quotes, offering different text sizes and variants to fit various use cases.
 
-## When to use
+`import { Quote } from 'papyrus-ui';`
 
-The `Quote` component is mainly used for displaying quotations.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/quote)
+
+## When to Use
+
+Use a Quote to set apart words taken from another source, such as a customer testimonial or an excerpt from an article.
 
 ## Examples
 
@@ -67,6 +72,17 @@ A small-sized quote:
 
 - **Word Breaking**: Use breakWord when you have long or unbreakable content that may overflow the container.
 
-## Component API
+## Customization
+
+To restyle one Quote without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="quote" />
+
+## Accessibility
+
+- **Block quote:** Quote renders a `<blockquote>`, which screen readers announce as a quotation.
+- **Source:** Name the source in visible text next to the quote. For a quote from a web page, also set `cite` to its URL.
+
+## API
 
 <PropsTable />

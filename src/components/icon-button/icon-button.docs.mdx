@@ -7,7 +7,8 @@ import IconButton, {
   WithAvatar,
 } from './icon-button.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={IconButton} />
 
@@ -16,20 +17,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 An element that represents a clickable icon, often used to trigger specific actions or functions within a web
 application.
 
-## When to use
+`import { IconButton } from 'papyrus-ui';`
 
-- Social Media Actions: Adding icons for actions such as liking, sharing, commenting, and following in social media
-  interfaces.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/icon-button) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
 
-- Navigation: Creating navigation menus with icon-based buttons for items like home, settings, notifications, and user
-  profiles.
+## When to Use
 
-- Toolbar Actions: Including icons for actions like save, print, export, and refresh in application toolbars.
-
-- Media Controls: Implementing play, pause, forward, backward, and volume control icons in multimedia applications.
-
-- Action Triggers: Employing icons to initiate actions like deleting, editing, or archiving items in data management
-  interfaces.
+Use an IconButton for a frequent action whose icon is widely understood, where a labelled button would take too much room: a toolbar, the actions of a list or table row, media controls, or an account menu opened from the user's avatar. For an action that needs words to be clear, use a Button.
 
 ## Examples
 
@@ -66,6 +60,12 @@ Use the `rounded` prop to make the icon button rounded.
 - Use Icon compoenent as children to render icons within IconButton.
 
 - Set Avatar component to the avatar prop to render avatar within IconButton.
+
+## Customization
+
+To restyle one IconButton without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="icon-button" />
 
 ## Accessibility
 

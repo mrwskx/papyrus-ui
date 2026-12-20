@@ -1,0 +1,48 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import InputBoxStories, { Basic } from './input-box.stories';
+
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={InputBoxStories} />
+
+# InputBox
+
+The recessed frame around a text field (its fill, border, focus ring and size), which TextInput, Textarea, Select, NumericInput, TimeInput and Autocomplete are built on.
+
+`import { InputBox } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/input-box)
+
+## When to Use
+
+Use an InputBox to build a field that the input components don't cover, such as an input with a custom control inside, so it matches the other fields. For a standard field, use the input component itself.
+
+## Examples
+
+### Basic
+
+Put a native input with the `input-base` class inside. The box shows the focus ring while anything inside it has focus. Use the controls to try `size`, `rounded`, `invalid` and `disabled`.
+
+<Canvas of={Basic} />
+
+## Guidelines
+
+- **Pass the state to the box:** The box draws the invalid and disabled states, so set `invalid` and `disabled` on it as well as on the input.
+- **Match the sizes:** Use the same `size` as the fields next to it.
+- **Add icons and buttons with InputAction:** It sizes and spaces them for the box.
+
+## Customization
+
+To restyle one InputBox without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="input-box" />
+
+## Accessibility
+
+- **Label the input, not the box:** The box is a plain `<div>`. Give the input inside it a label, for example with an InputGroup.
+- **Focus ring:** The box shows the focus ring for the input inside it, so don't add one to the input.
+
+## API
+
+<PropsTable of={InputBoxStories} />

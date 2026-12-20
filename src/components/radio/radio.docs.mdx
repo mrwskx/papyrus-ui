@@ -1,17 +1,22 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Radio, { Basic, Disabled } from './radio.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Radio} />
 
 # Radio
 
-Input of type radio
+A round control for choosing one option from a set, which clears the other options of the set when selected.
 
-## When To Use
+`import { Radio } from 'papyrus-ui';`
 
-- When a user needs to select one option from a list of options.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/radio) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
+
+## When to Use
+
+Use radios when users must choose exactly one of a few options and seeing them all at once helps them decide. For many options, use a Select. For an option that is on or off by itself, use a Checkbox.
 
 ## Examples
 
@@ -21,15 +26,27 @@ Input of type radio
 
 ### Disabled
 
-Disabled input
+A disabled radio can't be selected and is skipped by the keyboard.
 
 <Canvas of={Disabled} />
 
 ## Guidelines
 
-- Use Radio component within RadioGroup to manage checked values.
+- **Use a RadioGroup:** It shares one `name` across the options, tracks the selected value and labels the set.
+- **Label each option:** Pass the label as `children`, so clicking it selects the radio.
+- **Preselect with care:** Select a default only when it is the safe or common choice.
 
-- Provide descriptive label as a child node.
+## Customization
+
+To restyle one Radio without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="radio" />
+
+## Accessibility
+
+- **Native radio:** Radio renders an `<input type="radio">` inside a `<label>`, so `children` names it and clicking the text selects it.
+- **Name without text:** A Radio with no `children` has no accessible name. Pass `aria-label`, or label it from outside.
+- **Group the options:** Use RadioGroup, which names the set and shares one `name` across the options so the arrow keys move between them.
 
 ## API
 

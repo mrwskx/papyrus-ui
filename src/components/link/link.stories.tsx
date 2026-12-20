@@ -1,6 +1,6 @@
 import type { StoryFn, Meta } from '@storybook/react-vite';
 
-import { Text } from '../text';
+import { Text } from '@/components/text';
 
 import { Link } from './link';
 import type { LinkProps } from './link';

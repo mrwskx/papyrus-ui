@@ -1,6 +1,6 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 
-import { Button } from '../button';
+import { Button } from '@/components/button';
 
 import { Tooltip } from './tooltip';
 import type { TooltipProps } from './tooltip';

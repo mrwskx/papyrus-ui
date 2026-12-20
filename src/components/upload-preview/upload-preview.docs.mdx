@@ -1,0 +1,48 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import UploadPreviewStories, { Basic } from './upload-preview.stories';
+
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={UploadPreviewStories} />
+
+# UploadPreview
+
+The preview area of an upload field (a dropzone when empty, and thumbnails with edit and remove buttons once files are chosen), which ImageInput is built on.
+
+`import { UploadPreview } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/upload-preview)
+
+## When to Use
+
+Use an UploadPreview with `useDropzoneUpload` to build an upload field that ImageInput doesn't cover, such as one with a different layout. For images in a form, use ImageInput.
+
+## Examples
+
+### Basic
+
+Pass the files to show as `files`, in the shape `useDropzoneUpload` returns, and spread its `getRootProps()` onto the preview to make it a dropzone.
+
+<Canvas of={Basic} />
+
+## Guidelines
+
+- **Localize the labels:** Set `editLabel`, `removeLabel`, `loadingText` and `placeholder` in the user's language.
+- **Handle removal:** Pass `onRemove`, which receives the index of the file to remove.
+
+## Customization
+
+To restyle one UploadPreview without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="upload-preview" />
+
+## Accessibility
+
+- **Alternative text:** Each thumbnail uses the file's `name` as its `alt` text, so give files descriptive names.
+- **Buttons:** The edit and remove buttons take their accessible names from `editLabel` and `removeLabel`.
+- **Keyboard:** With `getRootProps()` spread on it, the preview is focusable, and Enter or Space opens the file picker.
+
+## API
+
+<PropsTable of={UploadPreviewStories} />

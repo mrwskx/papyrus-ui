@@ -1,10 +1,6 @@
 import type { StoryFn } from '@storybook/react-vite';
-import cn from 'classnames';
-import { capitalize } from 'lodash';
-import { Fragment } from 'react';
 
-import { Heading } from '../heading';
-
+import { frame } from '../../../.storybook/utils';
 import { Table } from './table';
 import type { TableProps, TableSize } from './table';
 
@@ -14,29 +10,28 @@ export default {
   title: 'Data Display/Table',
   component: Table,
   args: {
-    children: (
-      <>
-        <thead>
-          <tr>
-            <th>Header 1</th>
-            <th>Header 2</th>
-            <th>Header 3</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Data 1</td>
-            <td>Data 2</td>
-            <td>Data 3</td>
-          </tr>
-          <tr>
-            <td>Data 4</td>
-            <td>Data 5</td>
-            <td>Data 6</td>
-          </tr>
-        </tbody>
-      </>
-    ),
+    // An array, not a fragment, so the snippet shows the rows directly.
+    children: [
+      <thead key="head">
+        <tr>
+          <th>Header 1</th>
+          <th>Header 2</th>
+          <th>Header 3</th>
+        </tr>
+      </thead>,
+      <tbody key="body">
+        <tr>
+          <td>Data 1</td>
+          <td>Data 2</td>
+          <td>Data 3</td>
+        </tr>
+        <tr>
+          <td>Data 4</td>
+          <td>Data 5</td>
+          <td>Data 6</td>
+        </tr>
+      </tbody>,
+    ],
   },
 };
 
@@ -49,18 +44,14 @@ export const Basic = Template.bind({});
 export function Sizes(args: TableProps) {
   return (
     <>
-      {sizes.map((size, i) => (
-        <Fragment key={size}>
-          <Heading className={cn('mb-3', i > 0 ? 'mt-6' : 'mt-0')} level={3}>
-            {capitalize(size)}
-          </Heading>
-
-          <Template {...args} key={size} size={size} />
-        </Fragment>
+      {sizes.map(size => (
+        <Table key={size} {...args} size={size} />
       ))}
     </>
   );
 }
+
+Sizes.decorators = [frame('flex flex-col gap-6')];
 
 export const Striped = Template.bind({});
 

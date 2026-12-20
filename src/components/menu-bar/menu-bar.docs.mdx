@@ -1,25 +1,29 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import MenuBar, {
+import MenuBarStories, {
   Basic,
   Size,
   Variant,
   Collapsed,
   WithDescriptions,
 } from './menu-bar.stories';
+import { MenuBar } from './menu-bar';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
-<Meta of={MenuBar} />
+<Meta of={MenuBarStories} />
 
 # MenuBar
 
-Horizontal menu bar component with dropdown submenus.
+A horizontal menu for navigation or a toolbar, made of `MenuBar.Item` rows and `MenuBar.Submenu` groups that open as floating menus.
 
-## When to use
+`import { MenuBar } from 'papyrus-ui';`
 
-- To navigate between pages.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/menu-bar) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/)
 
-- For toolbars with dropdown menus.
+## When to Use
+
+Use a MenuBar for top-level navigation along the top of the page, or for a toolbar whose commands are grouped into menus. For a sidebar, use a Menu.
 
 ## Examples
 
@@ -29,7 +33,7 @@ Horizontal menu bar component with dropdown submenus.
 
 ### Sizes
 
-Use `size` property to change the size meu items.
+Use `size` to change the size of the menu items.
 
 <Canvas of={Size} />
 
@@ -55,6 +59,12 @@ Use `collapsed` property to display the menu collapsed.
 
 - Use only MenuBar.Item and MenuBar.Submenu components as children of MenuBar component.
 
+## Customization
+
+To restyle one MenuBar without changing the rest of the app, override the tokens it reads in a class passed through `className`. Submenus render in a portal, so set the class on each `MenuBar.Submenu` too: its `className` goes to the floating content. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="menu-bar" />
+
 ## Accessibility
 
 - Use `aria-label` or `aria-labelledby` to provide a meaningful label for the menu.
@@ -65,4 +75,14 @@ See more details at [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/a
 
 ## API
 
-<PropsTable />
+### MenuBar
+
+<PropsTable of={MenuBarStories} />
+
+### MenuBar.Item
+
+<PropsTable of={MenuBar.Item} />
+
+### MenuBar.Submenu
+
+<PropsTable of={MenuBar.Submenu} />

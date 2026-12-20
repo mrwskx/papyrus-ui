@@ -1,17 +1,22 @@
 import InputMessage, { Basic, Invalid } from './input-message.stories';
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={InputMessage} />
 
 # InputMessage
 
-The InputMessage component is designed to display messages below an input field. It can be used for both error alerts and regular messages, with different variants for visual distinction.
+A short message below a field, for its validation error or a note about its value.
 
-## When to use
+`import { InputMessage } from 'papyrus-ui';`
 
-The InputMessage component is used to display messages beneath an input element, typically for form validation messages, status notifications, or additional information. It supports several variants, such as error, success, and info, for different message types.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/input-message)
+
+## When to Use
+
+Use an InputMessage below a custom field for its validation error or a short note about its value. The input components render one from their `message` prop.
 
 ## Examples
 
@@ -31,10 +36,16 @@ Use the `invalid` property to display an error message.
 
 - **Content**: Keep messages concise and to the point, especially for error and warning messages. Use success and info messages for additional context or positive feedback.
 
+## Customization
+
+To restyle one InputMessage without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="input-message" />
+
 ## Accessibility
 
 By default `role="status"` is used for input message. If `invalid` property is set to `true`, then `role="alert"` is used.
 
-## Component API
+## API
 
 <PropsTable />

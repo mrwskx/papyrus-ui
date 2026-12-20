@@ -1,11 +1,9 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
-import cn from 'classnames';
 import { capitalize } from 'lodash';
-import { Fragment } from 'react';
 import { BiBell } from 'react-icons/bi';
 
-import { Avatar } from '../avatar';
-import { Heading } from '../heading';
+import { Avatar } from '@/components/avatar';
+import { frame } from '../../../.storybook/utils';
 
 import { Alert } from './alert';
 import type { AlertProps, AlertVariant } from './alert';
@@ -13,6 +11,7 @@ import type { AlertProps, AlertVariant } from './alert';
 const meta: Meta = {
   title: 'Feedback/Alert',
   component: Alert,
+  decorators: [frame('w-80')],
   args: {
     variant: 'primary',
     message: 'Alert message',
@@ -21,11 +20,7 @@ const meta: Meta = {
 };
 
 const Template: StoryFn<AlertProps> = function Template(args) {
-  return (
-    <div className="w-80">
-      <Alert {...args} />
-    </div>
-  );
+  return <Alert {...args} />;
 };
 
 export const Basic = Template.bind({});
@@ -41,23 +36,20 @@ const VARIANTS: AlertVariant[] = [
 
 export function Variants(args: AlertProps) {
   return (
-    <div className="w-80">
-      {VARIANTS.map((variant, i) => (
-        <Fragment key={variant}>
-          <Heading className={cn('mb-1.5', i > 0 ? 'mt-6' : 'mt-0')} level={3}>
-            {capitalize(variant)}
-          </Heading>
-
-          <Template
-            {...args}
-            message={`${capitalize(variant)} Alert`}
-            variant={variant}
-          />
-        </Fragment>
+    <>
+      {VARIANTS.map(variant => (
+        <Alert
+          key={variant}
+          {...args}
+          message={`${capitalize(variant)} Alert`}
+          variant={variant}
+        />
       ))}
-    </div>
+    </>
   );
 }
+
+Variants.decorators = [frame('flex flex-col gap-4')];
 
 export const WithCloseButton = Template.bind({});
 

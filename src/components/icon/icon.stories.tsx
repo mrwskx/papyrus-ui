@@ -1,8 +1,9 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import { BiStar } from 'react-icons/bi';
 
-import { Heading } from '../heading';
-import { Text } from '../text';
+import { Heading } from '@/components/heading';
+import { Text } from '@/components/text';
+import { frame } from '../../../.storybook/utils';
 
 import { Icon } from './icon';
 import type { IconProps } from './icon';
@@ -23,17 +24,21 @@ export const Basic = Template.bind({});
 
 export function Sizes(args: IconProps) {
   return (
-    <div className="flex items-center gap-4">
-      {['size-4', 'size-5', 'size-6', 'size-9', 'size-12'].map(size => (
-        <Icon key={size} {...args} className={size} />
-      ))}
-    </div>
+    <>
+      <Icon {...args} className="size-4" />
+      <Icon {...args} className="size-5" />
+      <Icon {...args} className="size-6" />
+      <Icon {...args} className="size-9" />
+      <Icon {...args} className="size-12" />
+    </>
   );
 }
 
+Sizes.decorators = [frame('flex items-center gap-4')];
+
 export function Inline(args: IconProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <>
       <Heading level={3}>
         <Icon {...args} /> Starred
       </Heading>
@@ -43,8 +48,10 @@ export function Inline(args: IconProps) {
       <Text size="sm">
         <Icon {...args} /> Starred
       </Text>
-    </div>
+    </>
   );
 }
+
+Inline.decorators = [frame('flex flex-col gap-2')];
 
 export default meta;
