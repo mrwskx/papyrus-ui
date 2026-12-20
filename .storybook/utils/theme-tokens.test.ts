@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { parseThemeTokens } from './theme-tokens';
+import { isColor, parseThemeTokens } from './theme-tokens';
 
 const THEME_CSS = await readFile(
   path.resolve(process.cwd(), 'src/theme.css'),
@@ -77,5 +77,29 @@ describe('parseThemeTokens', () => {
     const token = tokens.find(t => t.name === '--pp-radius-control');
 
     expect(token?.tier).toBe('shared');
+  });
+});
+
+describe('isColor', () => {
+  const tokens = parseThemeTokens(THEME_CSS);
+
+  it.each(['#326eb7', 'white', 'color-mix(in srgb, black 30%, transparent)'])(
+    'reads %s as a color',
+    value => {
+      expect(isColor(value, tokens)).toBe(true);
+    },
+  );
+
+  it('follows a reference to the color it names', () => {
+    expect(isColor('var(--pp-slate-950)', tokens)).toBe(true);
+  });
+
+  it.each([
+    'var(--pp-radius-control)',
+    '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+    'var(--container-3xs, 16rem)',
+    '0.5rem',
+  ])('reads %s as no color', value => {
+    expect(isColor(value, tokens)).toBe(false);
   });
 });

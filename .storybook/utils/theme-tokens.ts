@@ -116,3 +116,20 @@ export function parseThemeTokens(css: string): ThemeToken[] {
       };
     });
 }
+
+// A value CSS reads as a color, or a reference to a token holding one. Radius,
+// size and shadow values are lengths, so they read as no color.
+const COLOR =
+  /^(#[\da-f]+|rgb\(.*\)|color-mix\(.*\)|white|black|transparent)$/i;
+
+export function isColor(value: string, tokens: ThemeToken[]): boolean {
+  const reference = /^var\((--pp-[\w-]+)\)$/.exec(value);
+
+  if (reference) {
+    const target = tokens.find(token => token.name === reference[1]);
+
+    return target ? isColor(target.light, tokens) : false;
+  }
+
+  return COLOR.test(value);
+}

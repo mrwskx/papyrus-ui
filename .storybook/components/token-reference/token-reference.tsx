@@ -1,9 +1,10 @@
+import type { CSSProperties } from 'react';
 import { useDarkMode } from 'storybook-dark-mode';
 
 import { Code, Heading, Table } from '../../../src';
 import themeCss from '../../../src/theme.css?raw';
 
-import { parseThemeTokens } from '../../utils';
+import { isColor, parseThemeTokens } from '../../utils';
 import type { ThemeToken, ThemeTokenTier } from '../../utils';
 
 // Parsed in the browser from theme.css itself, so Vite reloads the tables on
@@ -28,6 +29,25 @@ function groupBy(list: ThemeToken[]): Map<string, ThemeToken[]> {
   }
 
   return groups;
+}
+
+// A color value leads with a swatch of the color it resolves to in the theme
+// shown, references and mixes included. Code takes text only, so the swatch is
+// its ::before.
+function TokenValue({ value }: { value: string }) {
+  if (!isColor(value, tokens)) {
+    return <Code size="sm">{value}</Code>;
+  }
+
+  return (
+    <Code
+      className="before:mr-1.5 before:inline-block before:size-[1em] before:rounded-[2px] before:border before:border-default before:bg-(--swatch) before:align-[-0.15em]"
+      size="sm"
+      style={{ '--swatch': value } as CSSProperties}
+    >
+      {value}
+    </Code>
+  );
 }
 
 function TokenTable({
@@ -58,7 +78,7 @@ function TokenTable({
             </td>
             {showComponent && <td>{token.component}</td>}
             <td>
-              <Code size="sm">{isDark ? token.dark : token.light}</Code>
+              <TokenValue value={isDark ? token.dark : token.light} />
             </td>
           </tr>
         ))}
