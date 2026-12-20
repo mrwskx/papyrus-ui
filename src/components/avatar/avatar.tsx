@@ -2,7 +2,7 @@ import cn from 'classnames';
 import { cloneElement, forwardRef, isValidElement } from 'react';
 import type { HTMLAttributes, ImgHTMLAttributes, ReactElement } from 'react';
 
-import { Icon } from '../icon';
+import { Icon } from '@/components/icon';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 

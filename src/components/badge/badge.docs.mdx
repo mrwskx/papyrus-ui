@@ -11,7 +11,8 @@ import Badge, {
   Standalone,
 } from './badge.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Badge} />
 
@@ -19,16 +20,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 Badges are used to display counts, labels, or statuses for items in a user interface.
 
-## When to use
+`import { Badge } from 'papyrus-ui';`
 
-- Notification Counts: Displaying the count of unread notifications or alerts. For example, indicating the number of new
-  messages or pending tasks.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/badge)
 
-- Status Indicators: Using a colored dot to indicate the status of an item, user, or process. For instance,
-  online/offline status of users.
+## When to Use
 
-- Badges on Icons: Overlaying badges on icons to show additional information. Common in navigation menus or product
-  icons.
+Use a Badge to attach a small count or status to another element, such as the number of unread messages on an inbox icon or a dot for a user who is online. It can also stand alone next to text. For a label that categorizes content, use a Tag.
 
 ## Examples
 
@@ -91,6 +89,12 @@ You can use a badge without children.
 
 - Positioning: Position badges logically to indicate relevance. Top-right corners are often used, but consider the
   context and user flow.
+
+## Customization
+
+To restyle one Badge without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="badge" />
 
 ## Accessibility
 

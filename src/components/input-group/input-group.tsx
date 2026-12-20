@@ -1,9 +1,9 @@
 import cn from 'classnames';
 import type { ReactNode } from 'react';
 
-import { InputMessage } from '../input-message';
-import { Label } from '../label';
-import { Text } from '../text';
+import { InputMessage } from '@/components/input-message';
+import { Label } from '@/components/label';
+import { Text } from '@/components/text';
 
 export interface InputGroupProps {
   /**

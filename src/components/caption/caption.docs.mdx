@@ -1,7 +1,8 @@
 import Caption, { Basic, Bold } from './caption.stories';
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Caption} />
 
@@ -9,12 +10,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 The `Caption` component is used to display smaller descriptive text, usually accompanying images, figures, or tables.
 
-## When To Use
+`import { Caption } from 'papyrus-ui';`
 
-- **Image Descriptions**: Use `Caption` to provide context or descriptions for images, tables, or charts.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/caption)
 
-- **Small Annotations**: Useful for adding smaller, secondary information like timestamps, notes, or disclaimers beneath
-  primary content.
+## When to Use
+
+Use a Caption for short secondary text that describes or annotates nearby content, such as the caption of an image, a table or a chart, a timestamp or a footnote. For body text, use Text.
 
 ## Examples
 
@@ -28,11 +30,23 @@ Set `bold` for a caption that carries a short label or a count, such as the text
 
 <Canvas of={Bold} />
 
-### Guidelines
+## Guidelines
 
-Consider using a lighter or neutral color such as `text-muted` to ensure the caption doesn't overpower the primary text
-but remains readable.
+- **Keep it secondary:** A caption supports the content next to it. Put anything users must read in body text.
+- **Mute the color when needed:** Add `text-muted` with `className` so the caption doesn't compete with the primary text, while staying readable.
+- **Keep it short:** One or two lines. Longer notes belong in body text.
 
-## Component API
+## Customization
+
+To restyle one Caption without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="caption" />
+
+## Accessibility
+
+- **Figures:** Render the caption with `as="figcaption"` inside a `<figure>`, so assistive technology ties it to the image, table or chart.
+- **Contrast:** Captions are small, so check that a custom color still meets contrast requirements.
+
+## API
 
 <PropsTable />

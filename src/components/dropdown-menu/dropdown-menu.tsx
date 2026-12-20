@@ -18,12 +18,7 @@ import type { Placement, OffsetOptions } from '@floating-ui/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 
-import {
-  getFirstItem,
-  getLastItem,
-  getNextItem,
-  getPrevItem,
-} from '../../utils/list-navigation';
+import { getFirstItem, getLastItem, getNextItem, getPrevItem } from '@/utils';
 
 import { DropdownMenuContent } from './dropdown-menu-content';
 import { DropdownMenuItem } from './dropdown-menu-item';

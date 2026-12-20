@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { contrastRatio } from './utils/color-contrast';
+import { contrastRatio } from './utils';
 
 const THEME_CSS = fs.readFileSync(
   path.resolve(process.cwd(), 'src/theme.css'),

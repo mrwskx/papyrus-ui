@@ -31,12 +31,8 @@ import {
 import type { ButtonHTMLAttributes, KeyboardEvent, ReactElement } from 'react';
 import { BiChevronRight } from 'react-icons/bi';
 
-import {
-  getFirstItem,
-  getNextItem,
-  getPrevItem,
-} from '../../../utils/list-navigation';
-import { MenuButton } from '../../menu-button';
+import { getFirstItem, getNextItem, getPrevItem } from '@/utils';
+import { MenuButton } from '@/components/menu-button';
 import { DropdownMenuContent } from '../dropdown-menu-content';
 import { DropdownMenuContext } from '../dropdown-menu.context';
 import type { DropdownMenuContextType } from '../dropdown-menu.context';

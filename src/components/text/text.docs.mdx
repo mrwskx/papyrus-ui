@@ -7,17 +7,22 @@ import Text, {
   BoldText,
 } from './text.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Text} />
 
 # Text
 
-The `Text` component is designed for displaying body text, usually as paragraphs, but it can render other HTML tags as well, depending on the `as` prop. It offers flexibility for setting text size, font-family variants, alignment, truncation, and more.
+Body text in a size, weight and font from the type scale, rendered as a `<p>` or as the element set by `as`.
 
-## When to use
+`import { Text } from 'papyrus-ui';`
 
-Use the `Text` component for body content where customizable typography is required. It’s ideal for paragraphs, captions, or any inline text where you need to control font size, style, and alignment.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/text)
+
+## When to Use
+
+Use Text for body copy and any other running text, such as paragraphs and inline spans, at a size and weight from the type scale. For titles, use a Heading. For small secondary text, use a Caption.
 
 ## Examples
 
@@ -48,6 +53,18 @@ You can switch between the primary and secondary font families using the `fontVa
 Use `bold` property for bold text.
 
 <Canvas of={BoldText} />
+
+## Guidelines
+
+- **Pick the element:** Text renders a `<p>` by default. Set `as="span"` for text inside a line, or another element when the content calls for it.
+- **Use the scale:** Choose `size` and `fontVariant` instead of font size classes, so the text keeps one of the type roles.
+- **Use bold sparingly:** Bold marks a few words. For a section title, use a Heading.
+
+## Customization
+
+To restyle one Text without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="text" />
 
 ## Accessibility
 

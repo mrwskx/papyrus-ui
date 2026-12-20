@@ -51,6 +51,14 @@ ref.current = node;
 
 Reason say why rule wrong _here_. Restate what rule check earn nothing. Narrow to one line — file-wide disable hide next violation.
 
+## Modules
+
+Code outside a folder imports its modules through the folder's `index.ts`, which re-exports them; files inside the folder import each other directly. A folder that holds only other folders, such as `src/components`, has no `index.ts`.
+
+Code in `src` reaches another folder through `@/`, the alias for `src`: `@/utils`, `@/hooks`, `@/components/button`. A `../` stays inside a component's own folder, and bare `@`, the library's public entry, is never imported from `src`.
+
+React hooks live in `src/hooks` and other helpers in `src/utils`. Test helpers live in `src/utils/test-utils.tsx`, as in [Testing Library's setup](https://testing-library.com/docs/react-testing-library/setup#custom-render): tests import the file directly, and the `src/utils` barrel leaves it out, so library code never imports a test dependency. Setup every test needs, such as matchers, goes in `vitest.setup.ts`.
+
 ## Component tests
 
 Assert what a caller or a user observe — rendered text, element type, role, ARIA
@@ -72,7 +80,41 @@ Older assertion fix on next touch of its file — no sweep.
 
 ## Storybook docs
 
-A component's API goes through `<PropsTable>` (`.storybook/PropsTable.tsx`), never Storybook's `<ArgTypes>` or `<Controls>`, and any other table in a docs page is a Papyrus `<Table className="sb-unstyled">` — Storybook's unlayered docs CSS overrides `@layer utilities`, so without `sb-unstyled` it restyles the table. Size and striping follow the Table docs' **Guidelines**.
+Every component docs page has the same sections in the same order, modeled on Ant Design's and MUI's component pages; `.storybook/docs-pages.test.ts` holds the list:
+
+```mdx
+# Button
+
+One sentence on what it is for.
+
+`import { Button } from 'papyrus-ui';`
+
+[Source](…) · [WAI-ARIA](…) <!-- the APG pattern, when one applies -->
+
+## When to Use <!-- one paragraph: the general kinds of use, then the component to use instead; a bullet list in its place for cases a paragraph can't hold -->
+
+## Examples <!-- one ### per example, each with a <Canvas> -->
+
+## Guidelines
+
+## Customization <!-- <ComponentTokens of="button" />, read from source -->
+
+## Limitations <!-- only when there are any: constraints by design -->
+
+## Accessibility
+
+## API <!-- a <PropsTable>; a page with several public components gives each its own ### and <PropsTable> -->
+```
+
+Components that are always used together explicitly share one page: its examples show them together, and its API has a table for each: `Snackbar` and `Snackbar.Item`, `Menu` and `Menu.Item`. An atomic component that stands alone, or one that several composite components build on, such as `InputBox`, gets its own page with a minimal example.
+
+A docs page describes the component as it is meant to work, and a bug found while writing it goes to a GitHub issue: the page outlives the fix, so it keeps only behavior the component is meant to have.
+
+A story returns only what an app would write, because the docs page shows it as the example's code. Layout the canvas needs, such as a width, room for a popup or the gap between instances, goes in a `frame('…')` decorator (`.storybook/utils`): decorators stay out of the snippet. Several instances are a fragment of the components themselves, and a story renders the component directly. A `children` arg with several elements is a keyed array: a fragment prints as `<React.Fragment>`. A story with state sets `parameters.docs.source.type` to `'code'`, so the snippet is its source, state and handlers included.
+
+A component's API goes through `<PropsTable>` (`.storybook/components/props-table`), never Storybook's `<ArgTypes>` or `<Controls>`, and any other table in a docs page is a Papyrus `<Table className="sb-unstyled">` — Storybook's unlayered docs CSS overrides `@layer utilities`, so without `sb-unstyled` it restyles the table. Size and striping follow the Table docs' **Guidelines**.
+
+`.storybook/` follows `src/`'s layout: Storybook's own config files stay at its root, docs blocks go in `components/<name>/`, and helpers in `utils/`.
 
 ## Scripts
 

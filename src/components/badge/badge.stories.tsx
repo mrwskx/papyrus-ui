@@ -1,9 +1,9 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import { BiBell, BiSolidError } from 'react-icons/bi';
 
-import { Avatar } from '../avatar';
-import { Icon } from '../icon';
-import { IconButton } from '../icon-button';
+import { Avatar } from '@/components/avatar';
+import { Icon } from '@/components/icon';
+import { IconButton } from '@/components/icon-button';
 
 import { Badge } from './badge';
 import type { BadgeProps } from './badge';

@@ -1,22 +1,22 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Table, { Basic, Sizes, Striped, Bordered } from './table.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Table} />
 
 # Table
 
-A versatile and customizable table component used to display structured data in rows and columns. This component supports features like striped rows, borders, and customizable sizes for improved usability and aesthetics.
+A table for structured data in rows and columns, with sizes, striped rows and borders.
+
+`import { Table } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/table) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/table/)
 
 ## When to Use
 
-The `Table` component is ideal for displaying tabular data in a clean and organized manner. It is commonly used for:
-
-- **Data display:** Show structured information, such as lists, datasets, and statistics.
-- **Reports:** Display detailed reports with headers, rows, and columns.
-- **Comparison data:** Compare items, products, or values in a side-by-side format.
-- **Interactive tables:** Use with filters, sorting, and pagination for better data interaction.
+Use a Table to compare records across the same set of attributes, such as orders, users or prices, where users scan along rows and down columns. For a single list of items, use a UList.
 
 ## Examples
 
@@ -50,6 +50,18 @@ The `bordered` prop adds borders around each individual cell, not just the row s
 - **Stripes:** Stripe a table people scan across, from about six rows, so the eye keeps its row across wide columns. Leave a shorter table plain: its row borders already separate the rows. Tables stacked into one list, such as one table per group, share one treatment.
 - **Cell borders:** Use `bordered` only when cells are compared down columns as well as across rows, as in a matrix.
 - **Accessibility:** Ensure each header (`<th>`) is descriptive and corresponds to its column's data for accessibility purposes. The table should be usable with screen readers, and consider using ARIA roles for better accessibility.
+
+## Customization
+
+To restyle one Table without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="table" />
+
+## Accessibility
+
+- **Native table:** Table renders a `<table>`, so write the header cells as `<th>`. Screen readers use them to announce each cell's column.
+- **Caption:** Add a `<caption>` that names the table, so users can tell several tables apart.
+- **Scope:** For row headers, or a header row and column together, set `scope="col"` or `scope="row"` on each `<th>`.
 
 ## API
 

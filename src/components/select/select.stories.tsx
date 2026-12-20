@@ -1,8 +1,9 @@
 import type { StoryFn } from '@storybook/react-vite';
 import { BiInfoCircle, BiSearch } from 'react-icons/bi';
 
-import { Icon } from '../icon';
-import type { InputBoxSize } from '../input-box';
+import { Icon } from '@/components/icon';
+import type { InputBoxSize } from '@/components/input-box';
+import { frame } from '../../../.storybook/utils';
 
 import { Select } from './select';
 import type { SelectProps } from './select';
@@ -22,6 +23,7 @@ const SELECT_OPTIONS = [
 export default {
   title: 'Inputs/Select',
   component: Select,
+  decorators: [frame('w-64')],
   args: {
     label: 'Character',
     defaultValue: 0,
@@ -34,11 +36,7 @@ export default {
 };
 
 const Template: StoryFn<SelectProps> = function Template(args) {
-  return (
-    <div className="w-64">
-      <Select {...args} />
-    </div>
-  );
+  return <Select {...args} />;
 };
 
 export const Basic = Template.bind({});
@@ -57,65 +55,63 @@ Multiple.args = {
 
 export function Sizes(args: SelectProps) {
   return (
-    <div className="flex flex-col w-64">
-      {SIZE_OPTIONS.map((size, i) => (
-        <div key={size} className={i ? 'mt-4' : ''}>
-          <Select {...args} id={`select-size-${size}`} size={size}>
-            {SELECT_OPTIONS.map((val, idx) => (
-              <option key={val} value={idx}>
-                {val}
-              </option>
-            ))}
-          </Select>
-        </div>
+    <>
+      {SIZE_OPTIONS.map(size => (
+        <Select key={size} {...args} id={`select-size-${size}`} size={size}>
+          {SELECT_OPTIONS.map((val, idx) => (
+            <option key={val} value={idx}>
+              {val}
+            </option>
+          ))}
+        </Select>
       ))}
-    </div>
+    </>
   );
 }
+
+Sizes.decorators = [frame('flex flex-col gap-4')];
 
 export function WithIcon(args: SelectProps) {
   return (
-    <div className="flex flex-col w-64">
-      <div className="mb-4">
-        <Select
-          {...args}
-          id="select-with-start-icon"
-          label="With Start Icon"
-          startIcon={
-            <Icon className="text-default">
-              <BiSearch />
-            </Icon>
-          }
-        >
-          {SELECT_OPTIONS.map((val, idx) => (
-            <option key={val} value={idx}>
-              {val}
-            </option>
-          ))}
-        </Select>
-      </div>
+    <>
+      <Select
+        {...args}
+        id="select-with-start-icon"
+        label="With Start Icon"
+        startIcon={
+          <Icon className="text-default">
+            <BiSearch />
+          </Icon>
+        }
+      >
+        {SELECT_OPTIONS.map((val, idx) => (
+          <option key={val} value={idx}>
+            {val}
+          </option>
+        ))}
+      </Select>
 
-      <div>
-        <Select
-          {...args}
-          endIcon={
-            <Icon className="text-info">
-              <BiInfoCircle />
-            </Icon>
-          }
-          id="select-with-end-icon"
-          label="With End Icon"
-        >
-          {SELECT_OPTIONS.map((val, idx) => (
-            <option key={val} value={idx}>
-              {val}
-            </option>
-          ))}
-        </Select>
-      </div>
-    </div>
+      <Select
+        {...args}
+        endIcon={
+          <Icon className="text-info">
+            <BiInfoCircle />
+          </Icon>
+        }
+        id="select-with-end-icon"
+        label="With End Icon"
+      >
+        {SELECT_OPTIONS.map((val, idx) => (
+          <option key={val} value={idx}>
+            {val}
+          </option>
+        ))}
+      </Select>
+    </>
   );
 }
+
+WithIcon.decorators = [frame('flex flex-col gap-4')];
 
 export const Description = Template.bind({});
 

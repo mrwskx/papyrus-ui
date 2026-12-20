@@ -1,8 +1,8 @@
 import type { Meta } from '@storybook/react-vite';
 import { BiCheck } from 'react-icons/bi';
 
-import { Icon } from '../icon';
-import { UList } from '../u-list';
+import { Icon } from '@/components/icon';
+import { UList } from '@/components/u-list';
 
 import { Marker } from './marker';
 import type { MarkerProps } from './marker';

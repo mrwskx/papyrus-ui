@@ -7,24 +7,22 @@ import Alert, {
   WithAvatar,
 } from './alert.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Alert} />
 
 # Alert
 
-An inline message that stays in the layout next to the content it is about. It shows an icon, a message and an optional description, tinted with the color of its variant.
+An inline message that stays next to the content it is about, with an icon, a message and an optional description tinted in the color of its variant.
+
+`import { Alert } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/alert) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)
 
 ## When to Use
 
-Use an Alert for information that belongs to a section of the page and should stay visible until the situation changes or the user dismisses it. For short-lived notifications that should not take up space in the layout, use a Snackbar instead.
-
-### Examples of Use:
-
-- **Form errors:** Summarize what needs fixing above a form.
-- **Status:** Confirm that settings were saved or a sync completed.
-- **Warnings:** Explain a limitation before the user runs into it, such as a quota close to its limit.
-- **Announcements:** Point out a change that affects the current page.
+Use an Alert for a message about one section of the page that stays until the situation changes or the user dismisses it: errors to fix in a form, a warning before the user reaches a limit, a lasting status or an announcement about the page. For a short-lived notification that should not take up space, use a Snackbar.
 
 ## Examples
 
@@ -65,12 +63,18 @@ The `icon` can also be an avatar, for example when the message comes from a pers
 - **Place it near its subject:** Put the Alert next to the content it refers to, such as above a form or at the top of a section.
 - **Don't stack many alerts:** Several alerts in a row compete for attention. Combine related messages into one.
 
+## Customization
+
+To restyle one Alert without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="alert" />
+
 ## Accessibility
 
 - **Role attributes:** By default, the Alert is rendered with the `alert` role, which screen readers announce immediately. For non-urgent messages, pass `role="status"` so the announcement waits for the user to be idle.
 - **Not only color:** Each variant pairs its color with a distinct icon, so the meaning does not depend on color alone.
 - **Close button:** Give the close button a label in the user's language with `closeLabel`.
 
-## Component API
+## API
 
 <PropsTable of={Alert} />

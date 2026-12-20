@@ -16,9 +16,9 @@ import type {
   RefAttributes,
 } from 'react';
 
-import { useId } from '../../utils/use-id';
-import type { CheckboxProps } from '../checkbox';
-import { InputGroup } from '../input-group';
+import { useId } from '@/hooks';
+import type { CheckboxProps } from '@/components/checkbox';
+import { InputGroup } from '@/components/input-group';
 
 export type CheckboxGroupDirection = 'row' | 'column';
 

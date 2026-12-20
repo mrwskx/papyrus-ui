@@ -4,8 +4,8 @@ import { forwardRef, useContext } from 'react';
 import type { HTMLAttributes } from 'react';
 import { Transition } from 'react-transition-group';
 
-import { getAncestorThemeScope } from '../../../utils/get-ancestor-theme-scope';
-import { useMergeRefs } from '../../../utils/use-merge-refs';
+import { useMergeRefs } from '@/hooks';
+import { getAncestorThemeScope } from '@/utils';
 import { PopoverContext } from '../popover.context';
 
 export type PopoverContentProps = HTMLAttributes<HTMLDivElement>;

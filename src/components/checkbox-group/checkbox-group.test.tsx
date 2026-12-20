@@ -1,5 +1,5 @@
-import { render, screen, fireEvent } from '../../utils/test-utils';
-import { Checkbox } from '../checkbox';
+import { render, screen, fireEvent } from '@/utils/test-utils';
+import { Checkbox } from '@/components/checkbox';
 
 import { CheckboxGroup } from './checkbox-group';
 

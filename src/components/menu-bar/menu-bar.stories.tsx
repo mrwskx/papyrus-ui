@@ -1,7 +1,4 @@
 import type { StoryFn } from '@storybook/react-vite';
-import cn from 'classnames';
-import { capitalize } from 'lodash';
-import { Fragment } from 'react';
 import {
   BiCog,
   BiEnvelope,
@@ -12,8 +9,8 @@ import {
   BiSolidCrown,
 } from 'react-icons/bi';
 
-import { Divider } from '../divider';
-import { Heading } from '../heading';
+import { Divider } from '@/components/divider';
+import { frame } from '../../../.storybook/utils';
 
 import { MenuBar } from './menu-bar';
 import type { MenuBarProps } from './menu-bar';
@@ -30,49 +27,48 @@ export default {
   },
 };
 
+const items = [
+  <MenuBar.Item
+    key="option-1"
+    endIcon={<BiSolidCrown className="text-primary" />}
+    selected
+    startIcon={<BiHome />}
+  >
+    Option 1
+  </MenuBar.Item>,
+  <MenuBar.Item key="option-2" startIcon={<BiEnvelope />}>
+    Option 2
+  </MenuBar.Item>,
+  <MenuBar.Item key="option-3" disabled startIcon={<BiGridAlt />}>
+    Option 3
+  </MenuBar.Item>,
+  <MenuBar.Submenu key="option-4" icon={<BiStats />} label="Option 4">
+    <MenuBar.Item>Option 4-1</MenuBar.Item>
+    <MenuBar.Item>Option 4-2</MenuBar.Item>
+    <MenuBar.Submenu label="Option 5-3">
+      <MenuBar.Item>Option 4-3-1</MenuBar.Item>
+      <MenuBar.Item>Option 4-3-2</MenuBar.Item>
+      <MenuBar.Item>Option 4-3-3</MenuBar.Item>
+    </MenuBar.Submenu>
+  </MenuBar.Submenu>,
+  <MenuBar.Submenu key="option-5" icon={<BiCog />} label="Option 5">
+    <MenuBar.Item>Option 5-1</MenuBar.Item>
+    <MenuBar.Item>Option 5-2</MenuBar.Item>
+    <MenuBar.Item>Option 5-3</MenuBar.Item>
+  </MenuBar.Submenu>,
+  <MenuBar.Item key="option-6" danger startIcon={<BiSupport />}>
+    Option 6
+  </MenuBar.Item>,
+];
+
 const Template: StoryFn<MenuBarProps> = function Template(args) {
   const { variant } = args;
 
   return (
-    <div>
-      <MenuBar {...args}>
-        <MenuBar.Item
-          endIcon={<BiSolidCrown className="text-primary" />}
-          selected
-          startIcon={<BiHome />}
-        >
-          Option 1
-        </MenuBar.Item>
-
-        <MenuBar.Item startIcon={<BiEnvelope />}>Option 2</MenuBar.Item>
-
-        <MenuBar.Item disabled startIcon={<BiGridAlt />}>
-          Option 3
-        </MenuBar.Item>
-
-        <MenuBar.Submenu icon={<BiStats />} label="Option 4">
-          <MenuBar.Item>Option 4-1</MenuBar.Item>
-          <MenuBar.Item>Option 4-2</MenuBar.Item>
-
-          <MenuBar.Submenu label="Option 5-3">
-            <MenuBar.Item>Option 4-3-1</MenuBar.Item>
-            <MenuBar.Item>Option 4-3-2</MenuBar.Item>
-            <MenuBar.Item>Option 4-3-3</MenuBar.Item>
-          </MenuBar.Submenu>
-        </MenuBar.Submenu>
-
-        <MenuBar.Submenu icon={<BiCog />} label="Option 5">
-          <MenuBar.Item>Option 5-1</MenuBar.Item>
-          <MenuBar.Item>Option 5-2</MenuBar.Item>
-          <MenuBar.Item>Option 5-3</MenuBar.Item>
-        </MenuBar.Submenu>
-
-        <MenuBar.Item danger startIcon={<BiSupport />}>
-          Option 6
-        </MenuBar.Item>
-      </MenuBar>
+    <>
+      <MenuBar {...args}>{items}</MenuBar>
       {variant === 'primary' && <Divider />}
-    </div>
+    </>
   );
 };
 
@@ -81,46 +77,43 @@ export const Basic: StoryFn<MenuBarProps> = Template.bind({});
 export function Size(args: MenuBarProps) {
   return (
     <>
-      {sizes.map((size, i) => (
-        <Fragment key={size}>
-          <Heading className={cn('mb-1.5', i > 0 ? 'mt-6' : 'mt-0')} level={3}>
-            {capitalize(size)}
-          </Heading>
-
-          <Template {...args} key={size} size={size} />
-        </Fragment>
+      {sizes.map(size => (
+        <MenuBar key={size} {...args} size={size}>
+          {items}
+        </MenuBar>
       ))}
     </>
   );
 }
 
+Size.decorators = [frame('flex flex-col gap-6')];
+
 export function Variant(args: MenuBarProps) {
   return (
-    <div className="flex flex-col gap-4">
-      {variants.map(variant => (
-        <div
-          key={variant}
-          className={variant === 'ghost' ? 'bg-emphasis px-2 py-4' : 'px-2'}
-        >
-          <Heading
-            className={variant === 'ghost' ? 'text-on-emphasis mb-3' : 'mb-3'}
-            level={3}
-          >
-            {capitalize(variant)}
-          </Heading>
-
-          <Template {...args} key={variant} variant={variant} />
-        </div>
-      ))}
-    </div>
+    <>
+      {variants
+        .filter(variant => variant !== 'ghost')
+        .map(variant => (
+          <MenuBar key={variant} {...args} variant={variant}>
+            {items}
+          </MenuBar>
+        ))}
+      <div className="bg-emphasis p-2">
+        <MenuBar {...args} variant="ghost">
+          {items}
+        </MenuBar>
+      </div>
+    </>
   );
 }
+
+Variant.decorators = [frame('flex flex-col gap-6')];
 
 export function WithDescriptions(args: MenuBarProps) {
   const { variant } = args;
 
   return (
-    <div>
+    <>
       <MenuBar {...args}>
         <MenuBar.Item
           description="Navigate to the main dashboard"
@@ -154,7 +147,7 @@ export function WithDescriptions(args: MenuBarProps) {
         </MenuBar.Item>
       </MenuBar>
       {variant === 'primary' && <Divider />}
-    </div>
+    </>
   );
 }
 

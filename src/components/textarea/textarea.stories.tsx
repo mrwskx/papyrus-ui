@@ -1,8 +1,9 @@
 import type { StoryFn } from '@storybook/react-vite';
 import { BiInfoCircle, BiSearch } from 'react-icons/bi';
 
-import { Icon } from '../icon';
-import type { InputBoxSize } from '../input-box';
+import { Icon } from '@/components/icon';
+import type { InputBoxSize } from '@/components/input-box';
+import { frame } from '../../../.storybook/utils';
 
 import { Textarea } from './textarea';
 import type { TextareaProps } from './textarea';
@@ -10,6 +11,7 @@ import type { TextareaProps } from './textarea';
 const meta = {
   title: 'Inputs/Textarea',
   component: Textarea,
+  decorators: [frame('w-64')],
 
   args: {
     label: 'Bio',
@@ -22,11 +24,7 @@ const meta = {
 const sizes: InputBoxSize[] = ['sm', 'md', 'lg'];
 
 const Template: StoryFn<TextareaProps> = function Template(args) {
-  return (
-    <div className="w-64">
-      <Textarea {...args} />
-    </div>
-  );
+  return <Textarea {...args} />;
 };
 
 export const Basic = Template.bind({});
@@ -37,47 +35,50 @@ Basic.args = {
 
 export function Sizes(args: TextareaProps) {
   return (
-    <div className="flex flex-col w-64">
-      {sizes.map((size, i) => (
-        <div key={size} className={i ? 'mt-4' : ''}>
-          <Textarea {...args} id={`textarea-size-${size}`} size={size} />
-        </div>
+    <>
+      {sizes.map(size => (
+        <Textarea
+          key={size}
+          {...args}
+          id={`textarea-size-${size}`}
+          size={size}
+        />
       ))}
-    </div>
+    </>
   );
 }
+
+Sizes.decorators = [frame('flex flex-col gap-4')];
 
 export function WithIcon(args: TextareaProps) {
   return (
-    <div className="flex flex-col w-64">
-      <div className="mb-4">
-        <Textarea
-          {...args}
-          id="textarea-with-start-icon"
-          label="With Start Icon"
-          startIcon={
-            <Icon className="text-default">
-              <BiSearch />
-            </Icon>
-          }
-        />
-      </div>
+    <>
+      <Textarea
+        {...args}
+        id="textarea-with-start-icon"
+        label="With Start Icon"
+        startIcon={
+          <Icon className="text-default">
+            <BiSearch />
+          </Icon>
+        }
+      />
 
-      <div>
-        <Textarea
-          {...args}
-          endIcon={
-            <Icon className="text-info">
-              <BiInfoCircle />
-            </Icon>
-          }
-          id="textarea-with-end-icon"
-          label="With End Icon"
-        />
-      </div>
-    </div>
+      <Textarea
+        {...args}
+        endIcon={
+          <Icon className="text-info">
+            <BiInfoCircle />
+          </Icon>
+        }
+        id="textarea-with-end-icon"
+        label="With End Icon"
+      />
+    </>
   );
 }
+
+WithIcon.decorators = [frame('flex flex-col gap-4')];
 
 export const Description = Template.bind({});
 

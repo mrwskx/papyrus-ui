@@ -11,24 +11,22 @@ import CodeBlock, {
   EmptyCodeBlock,
 } from './code-block.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={CodeBlock} />
 
 # CodeBlock
 
-The `CodeBlock` component is designed for displaying formatted code snippets with syntax highlighting support, line numbers, and customizable styling. It provides a clean, readable way to present code in documentation, tutorials, or any application that needs to display code.
+A block of code on its own lines, with optional line numbers, line wrapping and a copy button.
 
-## When to use
+`import { CodeBlock } from 'papyrus-ui';`
 
-Use the `CodeBlock` component when you need to:
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/code-block)
 
-- Display code snippets in documentation or tutorials
-- Show formatted code examples with proper monospace font
-- Present code with optional line numbers for reference
-- Handle long code lines with scrolling or wrapping options
-- Provide semantic context with language specification
-- Allow users to copy code to clipboard with built-in copy functionality
+## When to Use
+
+Use a CodeBlock for code on its own lines, such as a snippet in documentation or a command to run, that users read or copy as a whole. For a short piece of code inside a sentence, use Code.
 
 ## Examples
 
@@ -84,16 +82,7 @@ The component handles empty content gracefully:
 
 <Canvas of={EmptyCodeBlock} />
 
-## Accessibility
-
-- **Semantic HTML**: The component uses `<pre>` and `<code>` elements for proper semantic structure
-- **Language Context**: The `language` prop adds a `data-language` attribute for assistive technologies and syntax highlighters
-- **Keyboard Navigation**: Code content and copy button are properly focusable and navigable
-- **Screen Reader Support**: Line numbers are marked as non-selectable to avoid interfering with screen readers
-- **Copy Button Tooltips**: Use the `copyLabel` prop to provide helpful tooltips for the copy button
-- **Color Contrast**: Light theme provides sufficient contrast ratios for readability
-
-## Best Practices
+## Guidelines
 
 - **Language Specification**: Always specify the `language` prop when possible for better semantic meaning
 - **Line Numbers**: Use line numbers for longer code blocks or when referencing specific lines
@@ -102,6 +91,21 @@ The component handles empty content gracefully:
 - **Content Length**: Consider breaking very long code blocks into smaller, more digestible sections
 - **Copy Functionality**: Provide an `onCopy` callback to give users feedback when code is copied
 - **User Experience**: Use the `copyLabel` prop to provide helpful tooltips for the copy button
+
+## Customization
+
+To restyle one CodeBlock without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="code-block" />
+
+## Accessibility
+
+- **Semantic HTML**: The component uses `<pre>` and `<code>` elements for proper semantic structure
+- **Language Context**: The `language` prop adds a `data-language` attribute for assistive technologies and syntax highlighters
+- **Keyboard Navigation**: Code content and copy button are properly focusable and navigable
+- **Screen Reader Support**: Line numbers are marked as non-selectable to avoid interfering with screen readers
+- **Copy Button Tooltips**: Use the `copyLabel` prop to provide helpful tooltips for the copy button
+- **Color Contrast**: Light theme provides sufficient contrast ratios for readability
 
 ## API
 

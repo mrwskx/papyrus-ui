@@ -3,7 +3,8 @@ import Snackbar, { Basic, Placement, Stacked } from './snackbar.stories';
 import * as ItemStories from './snackbar-item/snackbar-item.stories';
 import { SnackbarItem } from './snackbar-item';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Snackbar} />
 
@@ -11,16 +12,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 A small, non-intrusive notification component in a user interface that includes a close button for the user to dismiss or hide the notification.
 
+`import { Snackbar } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/snackbar) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)
+
 ## When to Use
 
-The Snackbar component is suitable for situations where you want to deliver concise information or notifications that users can easily dismiss when they have read or acknowledged the message. It offers a non-disruptive way to provide updates and feedback while allowing users to continue their tasks without significant interruption.
-
-### Examples of Use:
-
-- **Confirmation and Feedback:** Provide confirmation or feedback after completing an action or process.
-- **Error or Warning Messages:** Display errors or warnings to communicate issues or alerts.
-- **Information or Updates:** Share important information or updates, such as system maintenance or new features.
-- **Privacy or Consent Messages:** Present privacy or cookie consent messages in compliance with regulations.
+Use a Snackbar for a brief message about something that just happened, such as a saved change, a failed request or an action users can undo. It appears over the page in a corner of the viewport and goes away on its own or when dismissed, so users can keep working. For a message that should stay next to its content, use an Alert.
 
 ## Examples
 
@@ -42,41 +40,41 @@ The newest message shows in front. The centered placements, `top` and `bottom`, 
 
 <Canvas of={Stacked} />
 
-## Snackbar Item
+### Snackbar Item
 
 The examples below show single items in place on the page. Every prop of `Snackbar.Item` has a control on the SnackbarItem story page, for checking any combination by hand.
 
-### Variants
+#### Variants
 
 Possible values: 'primary', 'secondary', 'info', 'success', 'warning', 'danger'. Each variant is a solid fill; `secondary` uses the neutral fill.
 
 <Canvas of={ItemStories.Variants} />
 
-### Message Only
+#### Message Only
 
 Without `children`, the item shows only its message.
 
 <Canvas of={ItemStories.MessageOnly} />
 
-### With Action
+#### With Action
 
 Set `actionLabel` and `onActionClick` to add an action to the item.
 
 <Canvas of={ItemStories.WithAction} />
 
-### With Custom Icon
+#### With Custom Icon
 
 Set `icon` to replace the default icon of the variant.
 
 <Canvas of={ItemStories.WithCustomIcon} />
 
-### With Avatar
+#### With Avatar
 
 The `icon` can also be an avatar, for example when the message comes from a person.
 
 <Canvas of={ItemStories.WithAvatar} />
 
-### Long Text
+#### Long Text
 
 The message and the description each stay on one line and are cut off with an ellipsis.
 
@@ -91,17 +89,23 @@ The message and the description each stay on one line and are cut off with an el
 - **Test and iterate:** Regularly test the component in different scenarios and gather user feedback.
 - **Focus Management:** Ensure proper keyboard focus management when the Snackbar is displayed and dismissed.
 
+## Customization
+
+To restyle one Snackbar without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="snackbar" />
+
 ## Accessibility
 
 - **Dismiss with Esc key:** Users should be able to dismiss the latest Snackbar in the stack by pressing the Esc key.
 - **Role attributes:** By default, the Snackbar component is rendered with the 'alert' role for important, time-sensitive information. The 'status' role can be used for non-critical updates that don't require immediate attention.
 
-## Component API
+## API
 
 ### Snackbar
 
 <PropsTable of={Snackbar} />
 
-### Snackbar Item
+### Snackbar.Item
 
 <PropsTable of={SnackbarItem} />

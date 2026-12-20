@@ -1,6 +1,7 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 import Tooltip, {
   Basic,
   Placement,
@@ -14,11 +15,15 @@ import Tooltip, {
 
 # Tooltip
 
-A small pop-up component that provides additional information when users hover over or focus on an element. Tooltips are typically used to offer hints, explanations, or extra details that help the user interact with UI elements.
+A short text hint that appears next to an element on hover and on focus.
+
+`import { Tooltip } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/tooltip) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)
 
 ## When to Use
 
-The Tooltip component is useful for providing brief, contextual information or instructions to users without cluttering the interface. It is commonly used to explain the purpose of icons, buttons, or other UI elements that might not have a visible label.
+Use a Tooltip for a short text hint about an element, shown on hover and on focus, such as the name of an IconButton's action or the meaning of an abbreviation. Keep anything users need to act on out of it. For content with links or controls, use a Popover.
 
 ## Examples
 
@@ -82,8 +87,19 @@ To change every tooltip in your app, set the token in your own stylesheet:
 - **Not for touch or interactive content:** Touch screens have no hover, and a tooltip can't hold links or buttons. Use a Popover for either case.
 - **Ensure visibility:** Make sure the tooltip is clearly visible and readable against the background, with sufficient contrast for accessibility.
 
-## Component API
+## Customization
 
-### Tooltip
+To restyle one Tooltip without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="tooltip" />
+
+## Accessibility
+
+- **Described trigger:** The content has the `tooltip` role, and the trigger is described by it, so screen readers read the tooltip after the trigger's name.
+- **Keyboard:** By default focus opens the tooltip as well as hover, and Esc closes it.
+- **Not for essential content:** Touch users can't hover, so keep anything users need visible elsewhere. For content opened by a click or tap, use a Popover.
+- **Focusable trigger:** Wrap an element that can take focus, such as a button, so keyboard users can reach the tooltip.
+
+## API
 
 <PropsTable of={Tooltip} />

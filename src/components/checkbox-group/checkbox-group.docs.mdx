@@ -11,17 +11,22 @@ import CheckboxGroup, {
   Description,
 } from './checkbox-group.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={CheckboxGroup} />
 
 # CheckboxGroup
 
-The `CheckboxGroup` component is used to group multiple checkboxes into a single unit. It provides a way to manage the selection of checkboxes, with support for different layouts and validation states.
+A form field that groups related checkboxes under one label, description and validation message, in a row or a column.
 
-## When to use
+`import { CheckboxGroup } from 'papyrus-ui';`
 
-Use the `CheckboxGroup` component when you have multiple checkboxes that belong to the same group and you need to manage their selection. It supports both single and multiple checkbox selections, layout configurations (row/column), and various validation and accessibility features.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/checkbox-group) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/)
+
+## When to Use
+
+Use a CheckboxGroup to give checkboxes the label, description and validation message of one form field: a set of related options, such as the topics a user follows, or a single required checkbox, such as accepting the terms. For one choice out of several, use a RadioGroup.
 
 ## Examples
 
@@ -103,6 +108,18 @@ checkboxes while still allowing them to view the selected options.
 - Display helpful hints with the `message` prop or error messages with `invalid` for user guidance, especially in form
   validation scenarios.
 
-## Component API
+## Customization
+
+To restyle one CheckboxGroup without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="checkbox-group" />
+
+## Accessibility
+
+- **Native checkboxes:** Each option is a native checkbox inside its own `<label>`, so it is named by its text and toggled with Space.
+- **Label:** Pass `label` so sighted users know what the group is about, and keep each option's text self-explanatory.
+- **Errors:** Pair `invalid` with a `message` that says how to fix the choice, since the color alone does not explain it.
+
+## API
 
 <PropsTable />

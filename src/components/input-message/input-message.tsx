@@ -2,7 +2,7 @@ import cn from 'classnames';
 import { forwardRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import { Text } from '../text';
+import { Text } from '@/components/text';
 
 export interface InputMessageProps extends HTMLAttributes<HTMLDivElement> {
   /**

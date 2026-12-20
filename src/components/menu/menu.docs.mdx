@@ -1,25 +1,29 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import Menu, {
+import MenuStories, {
   Basic,
   Size,
   Variant,
   Collapsed,
   WithDescriptions,
 } from './menu.stories';
+import { Menu } from './menu';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
-<Meta of={Menu} />
+<Meta of={MenuStories} />
 
 # Menu
 
-Vertical menu component with collapsible submenus.
+A vertical menu for navigation, such as a sidebar, made of `Menu.Item` rows and `Menu.Submenu` groups that expand in place.
 
-## When to use
+`import { Menu } from 'papyrus-ui';`
 
-- To navigate between pages.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/menu) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/)
 
-- To select one or more options from a list.
+## When to Use
+
+Use a Menu for the main navigation of an app or a section, when it stays on screen beside the content. For navigation along the top of the page, use a MenuBar. For actions that open from a button, use a DropdownMenu.
 
 ## Examples
 
@@ -29,7 +33,7 @@ Vertical menu component with collapsible submenus.
 
 ### Sizes
 
-Use `size` property to change the size meu items.
+Use `size` to change the size of the menu items.
 
 <Canvas of={Size} />
 
@@ -58,6 +62,12 @@ Use `collapsed` property to display the menu collapsed.
 - If using collapsed menu with submenus, provide onCollapsedChange callback to handle the collapsed state. It will be
   called when the user clicks on the submenu item, because submenu items can not be displayed in collapsed mode.
 
+## Customization
+
+To restyle one Menu without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="menu" />
+
 ## Accessibility
 
 - Use `aria-label` or `aria-labelledby` to provide a meaningful label for the menu.
@@ -69,4 +79,14 @@ Use `collapsed` property to display the menu collapsed.
 
 ## API
 
-<PropsTable />
+### Menu
+
+<PropsTable of={MenuStories} />
+
+### Menu.Item
+
+<PropsTable of={Menu.Item} />
+
+### Menu.Submenu
+
+<PropsTable of={Menu.Submenu} />

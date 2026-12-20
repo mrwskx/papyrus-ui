@@ -1,6 +1,6 @@
 import cn from 'classnames';
 
-import type { ButtonProps } from '../../button';
+import type { ButtonProps } from '@/components/button';
 import { Skeleton } from '../skeleton';
 
 export interface ButtonSkeletonProps extends Pick<

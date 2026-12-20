@@ -1,19 +1,22 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Checkbox, { Basic, Disabled } from './checkbox.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Checkbox} />
 
 # Checkbox
 
-Input of type checkbox
+A square control that turns one option on or off, on its own or as one of several in a set.
 
-## When To Use
+`import { Checkbox } from 'papyrus-ui';`
 
-- When the user needs to select one or more options from a list of options.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/checkbox) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/)
 
-- When the user can choose between two mutually exclusive options.
+## When to Use
+
+Use a checkbox when users can choose any number of options from a set, or to turn a single option on or off, such as accepting terms. For one choice out of several, use radios.
 
 ## Examples
 
@@ -23,15 +26,21 @@ Input of type checkbox
 
 ### Disabled
 
-Disabled input
+A disabled checkbox can't be toggled and is skipped by the keyboard.
 
 <Canvas of={Disabled} />
 
 ## Guidelines
 
-- Use Checkbox component within CheckboxGroup to manage checked values.
+- **Use a CheckboxGroup for a set:** It tracks the checked values and labels the set.
+- **Label each option:** Pass the label as `children`, so clicking it toggles the checkbox.
+- **Phrase options positively:** "Send me updates" reads better than "Don't send me updates".
 
-- Provide descriptive label as a child node.
+## Customization
+
+To restyle one Checkbox without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="checkbox" />
 
 ## Accessibility
 

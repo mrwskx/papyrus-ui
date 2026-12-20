@@ -1,4 +1,4 @@
-import { render, screen, userEvent } from '../../utils/test-utils';
+import { render, screen, userEvent } from '@/utils/test-utils';
 
 import { TimeInput } from './time-input'; // Import your TimeInput component
 

@@ -1,23 +1,22 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Link, { Basic, AsButton, Disabled } from './link.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Link} />
 
 # Link
 
-A text link in the primary color. It renders an `<a>` by default and takes its font and size from the text around it, so it sits inside a paragraph without changing the line.
+A text link in the primary color that renders an `<a>` and takes its font and size from the text around it.
+
+`import { Link } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/link) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/link/)
 
 ## When to Use
 
-Use a Link to navigate to another page or another part of the current one. When an action changes something rather than moving somewhere, use a Button instead. For a text-styled action inside a sentence, render the Link as a button (see below).
-
-### Examples of Use:
-
-- **Inline references:** Point to a related article or a definition from body text.
-- **Secondary navigation:** Offer "Forgot password?" or "Back to overview" next to a form.
-- **Text actions:** Offer "Show more" or "Undo" inside a sentence, rendered as a button.
+Use a Link to move to another page or another part of the current one, from running text or beside a form, such as "Forgot password?". For a text-styled action inside a sentence, such as "Show more", render the Link as a button.
 
 ## Examples
 
@@ -46,7 +45,13 @@ Set `as="button"` for an action that looks like a link. The button gets `type="b
 - **Say where it goes:** Write link text that makes sense out of context, such as "Read the release notes", not "Click here".
 - **Keep it short:** Link a few words, not a whole sentence.
 - **Mark it in body text:** The Link is not underlined, so in running text its color is the only cue. Add `className="underline"` where a link sits among other text.
-- **Navigate with links, act with buttons:** Render the Link as a button whenever it triggers an action instead of a navigation.
+- **Navigate with links, act with buttons:** A Link moves to another page or another part of the current one. For an action that changes something, use a Button, or render the Link as a button when the action sits inside a sentence.
+
+## Customization
+
+To restyle one Link without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="link" />
 
 ## Accessibility
 
@@ -54,6 +59,6 @@ Set `as="button"` for an action that looks like a link. The button gets `type="b
 - **External links:** When `target="_blank"` opens a new tab, say so in the link text or an `aria-label`, and pass `rel="noopener noreferrer"`.
 - **Disabled state:** A disabled button is skipped by keyboard focus. For an anchor that should not navigate, render plain text instead.
 
-## Component API
+## API
 
 <PropsTable of={Link} />

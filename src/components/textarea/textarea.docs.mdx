@@ -9,7 +9,8 @@ import Textarea, {
   Message,
 } from './textarea.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Textarea} />
 
@@ -17,9 +18,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 Input component for text values with multiline support.
 
-## When To Use
+`import { Textarea } from 'papyrus-ui';`
 
-- When you need to provide a text input that can span multiple lines.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/textarea)
+
+## When to Use
+
+Use a Textarea for free text that can span several lines, such as a comment, a description or a message. For a single line, use a TextInput.
 
 ## Examples
 
@@ -61,7 +66,7 @@ Setting the `invalid` property to `true` indicates an error or issue with the in
 
 ### Disabled
 
-Disabled input
+A disabled field can't be edited or focused.
 
 <Canvas of={Disabled} />
 
@@ -80,6 +85,12 @@ Disabled input
 
 - Display helpful hints with the `message` prop or error messages with `invalid` for user guidance, especially in form
   validation scenarios.
+
+## Customization
+
+To restyle one Textarea without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="textarea" />
 
 ## Accessibility
 

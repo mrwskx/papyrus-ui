@@ -1,0 +1,47 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import InputClearStories, { Basic } from './input-clear.stories';
+
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={InputClearStories} />
+
+# InputClear
+
+A small button that empties a field, which TextInput and Autocomplete use as their clear button.
+
+`import { InputClear } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/input-clear)
+
+## When to Use
+
+Use an InputClear in a custom field whose value users often replace as a whole, such as a search. TextInput and Autocomplete add it for you.
+
+## Examples
+
+### Basic
+
+Place it in an InputAction at the end of the field, and show it only while the field has a value.
+
+<Canvas of={Basic} />
+
+## Guidelines
+
+- **Show it only when there is something to clear:** Hide the button while the field is empty.
+- **Keep focus in the field:** InputClear acts on mouse down and keeps focus where it was, so users can type again right away.
+
+## Customization
+
+To restyle one InputClear without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="input-clear" />
+
+## Accessibility
+
+- **Name:** `label` is the button's accessible name. Set it in the user's language.
+- **Keyboard:** The button is left out of the tab order, so it doesn't add a stop to every field. Keyboard users clear the field by selecting its text and deleting it.
+
+## API
+
+<PropsTable of={InputClearStories} />

@@ -9,23 +9,22 @@ import Code, {
   LongCode,
 } from './code.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Code} />
 
 # Code
 
-The `Code` component is designed for displaying inline code snippets within text content. It provides consistent monospace styling with proper contrast and readability for code elements that appear inline with regular text.
+Inline code inside running text, set in the monospace font.
 
-## When to use
+`import { Code } from 'papyrus-ui';`
 
-Use the `Code` component when you need to:
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/code)
 
-- Display inline code snippets within paragraphs or other text content
-- Highlight variable names, function names, or code keywords in documentation
-- Show short code examples that don't require a full code block
-- Maintain consistent monospace styling for code elements
-- Provide visual distinction between code and regular text
+## When to Use
+
+Use Code for a short piece of code inside running text, such as a variable name, a prop or a command. For code on its own lines, use a CodeBlock.
 
 ## Examples
 
@@ -69,20 +68,26 @@ The component handles longer inline code snippets:
 
 <Canvas of={LongCode} />
 
-## Accessibility
-
-- **Semantic HTML**: Uses the `<code>` element for proper semantic meaning
-- **Monospace Font**: Ensures code is displayed with consistent character spacing
-- **Color Contrast**: Light background provides sufficient contrast for readability
-- **Inline Flow**: Maintains proper text flow when used within paragraphs
-
-## Best Practices
+## Guidelines
 
 - **Inline Usage**: Use for short code snippets that appear within text content
 - **Size Selection**: Use 'sm' size for compact displays, 'md' for standard readability
 - **Semantic Meaning**: Reserve for actual code content, not just stylistic emphasis
 - **Accessibility**: Ensure sufficient contrast when customizing colors
 - **Content Length**: Keep content short; use CodeBlock component for longer code
+
+## Customization
+
+To restyle one Code without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="code" />
+
+## Accessibility
+
+- **Semantic HTML**: Uses the `<code>` element for proper semantic meaning
+- **Monospace Font**: Ensures code is displayed with consistent character spacing
+- **Color Contrast**: The sunken fill keeps the code readable against the canvas in both themes
+- **Inline Flow**: Maintains proper text flow when used within paragraphs
 
 ## API
 

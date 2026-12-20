@@ -1,7 +1,8 @@
 import { startCase } from 'lodash';
 import { BiSolidLike } from 'react-icons/bi';
 
-import { Avatar } from '../avatar';
+import { Avatar } from '@/components/avatar';
+import { frame } from '../../../.storybook/utils';
 
 import { IconButton } from './icon-button';
 import type {
@@ -35,50 +36,46 @@ export function Basic(args: IconButtonProps) {
 
 export function Variants(args: IconButtonProps) {
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap justify-center -mt-4 -mx-2">
-        {variants
-          .filter(variant => variant !== 'ghost')
-          .map(variant => (
-            <div
-              key={variant}
-              className="mt-4 px-2"
-              title={`${startCase(variant)} variant IconButton`}
-            >
-              <IconButton
-                {...args}
-                title={`${startCase(variant)} variant IconButton`}
-                variant={variant}
-              />
-            </div>
-          ))}
+    <>
+      {variants
+        .filter(variant => variant !== 'ghost')
+        .map(variant => (
+          <IconButton
+            key={variant}
+            {...args}
+            title={`${startCase(variant)} variant IconButton`}
+            variant={variant}
+          />
+        ))}
+      <div className="bg-emphasis p-2">
+        <IconButton
+          {...args}
+          title="Ghost variant IconButton"
+          variant="ghost"
+        />
       </div>
-      <div className="bg-emphasis py-2">
-        <div className="flex flex-wrap justify-center -mt-4 -mx-2">
-          {variants
-            .filter(variant => variant === 'ghost')
-            .map(variant => (
-              <div key={variant} className="mt-4 px-2">
-                <IconButton {...args} variant={variant} />
-              </div>
-            ))}
-        </div>
-      </div>
-    </div>
+    </>
   );
 }
 
+Variants.decorators = [frame('flex flex-wrap items-center gap-4')];
+
 export function Sizes(args: IconButtonProps) {
   return (
-    <div className="flex items-center flex-wrap -mt-4 -mx-2">
+    <>
       {sizes.map(size => (
-        <div key={size} className="mt-4 px-2">
-          <IconButton {...args} size={size} title={`${size} size IconButton`} />
-        </div>
+        <IconButton
+          key={size}
+          {...args}
+          size={size}
+          title={`${size} size IconButton`}
+        />
       ))}
-    </div>
+    </>
   );
 }
+
+Sizes.decorators = [frame('flex flex-wrap items-center gap-4')];
 
 export function Rounded(args: IconButtonProps) {
   return <IconButton {...args} rounded />;

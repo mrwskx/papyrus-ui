@@ -1,0 +1,49 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import MenuButtonStories, { Basic } from './menu-button.stories';
+
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={MenuButtonStories} />
+
+# MenuButton
+
+One row of a menu (an icon, a label, an optional description and its hover, selected and disabled states), which Menu, MenuBar, DropdownMenu and Option render their rows with.
+
+`import { MenuButton } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/menu-button) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/)
+
+## When to Use
+
+Use a MenuButton for rows in a custom menu or list, so they match the other menus. In a Menu, MenuBar or DropdownMenu, use their `Item` instead.
+
+## Examples
+
+### Basic
+
+`selected` marks the current row, and `description` adds a second line. Use the controls to try `variant`, `size`, `danger` and `disabled`.
+
+<Canvas of={Basic} />
+
+## Guidelines
+
+- **Mark one row as selected:** Use `selected` for the current page or the chosen value only.
+- **Use `danger` for destructive actions:** Put them last in the list.
+- **Keep labels short:** Use `description` for details.
+
+## Customization
+
+To restyle one MenuButton without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="menu-button" />
+
+## Accessibility
+
+- **List structure:** It renders an `<li role="none">` around an element with the `menuitem` role, so place it in a list with the `menu` role. Inside a listbox, pass `role="option"`, as Option does.
+- **States:** `disabled` sets `aria-disabled`.
+- **Keyboard:** Rows are links without `href` by default, so they take no focus of their own. Move focus between them from the component around them, or pass `href` for a row that navigates.
+
+## API
+
+<PropsTable of={MenuButtonStories} />

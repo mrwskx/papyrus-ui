@@ -5,7 +5,7 @@ import cn from 'classnames';
 import { useContext, useLayoutEffect } from 'react';
 import type { HTMLAttributes } from 'react';
 
-import { Heading } from '../../heading';
+import { Heading } from '@/components/heading';
 import { DialogContext } from '../dialog.context';
 
 export type DialogTitleProps = Omit<

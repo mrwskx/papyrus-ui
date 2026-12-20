@@ -1,6 +1,7 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 
-import { Radio } from '../radio';
+import { Radio } from '@/components/radio';
+import { frame } from '../../../.storybook/utils';
 
 import { RadioGroup } from './radio-group';
 
@@ -24,13 +25,7 @@ const meta: Meta<typeof RadioGroup> = {
 };
 
 const Template: StoryFn<typeof RadioGroup> = function Template(args) {
-  const { block } = args;
-
-  return (
-    <div className={block ? 'w-96' : ''}>
-      <RadioGroup {...args} />
-    </div>
-  );
+  return <RadioGroup {...args} />;
 };
 
 export const RowLayout = Template.bind({});
@@ -41,6 +36,8 @@ RowLayout.args = {
 };
 
 export const BlockLayout = Template.bind({});
+
+BlockLayout.decorators = [frame('w-96')];
 
 BlockLayout.args = {
   name: 'radio-group-block-layout',

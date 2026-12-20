@@ -13,13 +13,18 @@ import * as RadioSkeletonStories from './radio-skeleton/radio-skeleton.stories';
 import * as RangeSkeletonStories from './range-skeleton/range-skeleton.stories';
 import * as TextSkeletonStories from './text-skeleton/text-skeleton.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Skeleton} />
 
 # Skeleton
 
-A pulsing placeholder shown while content loads. It keeps the shape of the content that will replace it, so the layout does not jump when the data arrives.
+A pulsing placeholder in the shape of the content that will replace it, so the layout does not jump when the data arrives.
+
+`import { Skeleton, TextSkeleton, ButtonSkeleton, … } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/skeleton)
 
 ## When to Use
 
@@ -98,13 +103,19 @@ The control skeletons take the size and radius of the component they stand in fo
 - **Show it only while loading:** Replace the skeleton as soon as the data arrives. If loading fails, show an error instead of leaving the skeleton in place.
 - **Don't use it for actions:** Skeletons stand in for content. For a button or a process that is waiting on a response, use a Loader.
 
+## Customization
+
+To restyle one Skeleton without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="skeleton" />
+
 ## Accessibility
 
 - **Mark the loading region:** Skeletons have no text, so screen readers skip them. Set `aria-busy="true"` on the region that is loading and remove it when the content is in place.
 - **Announce the state if needed:** When loading takes a while, add a visually hidden status message, such as "Loading results", inside an element with `role="status"`.
 - **Reduced motion:** The pulse uses Tailwind's `animate-pulse`. Add `motion-reduce:animate-none` with `className` if your app turns off animation for users who prefer reduced motion.
 
-## Component API
+## API
 
 ### Skeleton
 
@@ -117,6 +128,14 @@ The control skeletons take the size and radius of the component they stand in fo
 ### HeadingSkeleton
 
 <PropsTable of={HeadingSkeletonStories.default} />
+
+### LabelSkeleton
+
+<PropsTable of={LabelSkeletonStories.default} />
+
+### CaptionSkeleton
+
+<PropsTable of={CaptionSkeletonStories.default} />
 
 ### ListSkeleton
 
@@ -133,6 +152,18 @@ The control skeletons take the size and radius of the component they stand in fo
 ### InputSkeleton
 
 <PropsTable of={InputSkeletonStories.default} />
+
+### CheckboxSkeleton
+
+<PropsTable of={CheckboxSkeletonStories.default} />
+
+### RadioSkeleton
+
+<PropsTable of={RadioSkeletonStories.default} />
+
+### RangeSkeleton
+
+<PropsTable of={RangeSkeletonStories.default} />
 
 ### AvatarSkeleton
 

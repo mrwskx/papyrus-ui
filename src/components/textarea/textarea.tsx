@@ -9,12 +9,12 @@ import type {
 } from 'react';
 import type { IconBaseProps } from 'react-icons';
 
-import type { ChangeHandler } from '../../types';
-import { useId } from '../../utils/use-id';
-import { InputAction } from '../input-action';
-import { InputBox } from '../input-box';
-import type { InputBoxSize } from '../input-box';
-import { InputGroup } from '../input-group';
+import type { ChangeHandler } from '@/types';
+import { useId } from '@/hooks';
+import { InputAction } from '@/components/input-action';
+import { InputBox } from '@/components/input-box';
+import type { InputBoxSize } from '@/components/input-box';
+import { InputGroup } from '@/components/input-group';
 
 export interface TextareaProps extends Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,

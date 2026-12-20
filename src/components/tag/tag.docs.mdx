@@ -14,29 +14,22 @@ import Tag, {
   AllInteractiveCombinations,
 } from './tag.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Tag} />
 
 # Tag
 
-A visual element designed to represent a discrete piece of information or a user-selected category. A Tag typically
-displays a small area that conveys a specific label or tag associated with an item, attribute, or action in the user
-interface.
+A small label for a category, a keyword, a status or a value the user picked, which can be clickable or removable.
 
-## When to use
+`import { Tag } from 'papyrus-ui';`
 
-- Filtering Content: Tags are often used in interfaces where content needs to be filtered based on specific criteria or
-  categories. Users can click on tags representing different attributes, characteristics, or topics to filter and view
-  content that matches those tags.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/tag)
 
-- User Profile Skills/Interests: Tags are frequently employed in user profile settings to represent a user's skills,
-  interests, or expertise. Users can add tags to their profiles to showcase their areas of expertise, hobbies, or
-  professional skills. his helps in creating a more detailed and personalized user profile.
+## When to Use
 
-- Content Tagging in Blogging or CMS: Tags are often used in blogging or content management systems to tag content with
-  specific topics, categories, or keywords. This helps in organizing content and making it easier for users to find
-  content that matches their interests.
+Use a Tag to label content with a category, a keyword or a status, or to show values the user picked, such as active filters or the skills on a profile. With `onClick` it acts as a filter, and with `onRemove` users can take it away. For a count or a dot on another element, use a Badge.
 
 ## Examples
 
@@ -129,6 +122,18 @@ A comprehensive showcase of all possible interactive combinations, including tag
   - `sm`: For compact interfaces or when space is limited
   - `md`: Standard size for most use cases
   - `lg`: For emphasis or when tags contain longer text
+
+## Customization
+
+To restyle one Tag without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="tag" />
+
+## Accessibility
+
+- **Interactive tags:** A Tag with `onClick` or `onRemove` gets the `button` role and a tab stop, and Enter or Space activates it.
+- **Disabled:** `disabled` sets `aria-disabled`, so the tag stays announced but does nothing.
+- **Static tags:** A Tag with no handler is plain text to assistive technology. Don't rely on its color alone to carry a meaning.
 
 ## API
 

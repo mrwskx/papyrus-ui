@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import type { HTMLAttributes } from 'react';
 
-import { Label } from '../../label';
+import { Label } from '@/components/label';
 import { SkeletonProbe } from '../skeleton-probe';
 
 export type LabelSkeletonProps = Omit<

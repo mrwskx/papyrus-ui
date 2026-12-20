@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
-import { MenuButton } from '../menu-button';
-import type { MenuButtonProps } from '../menu-button';
+import { MenuButton } from '@/components/menu-button';
+import type { MenuButtonProps } from '@/components/menu-button';
 
 export type OptionProps = Omit<
   MenuButtonProps,

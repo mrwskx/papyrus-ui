@@ -23,14 +23,9 @@ import type {
 import { BiChevronUp } from 'react-icons/bi';
 import { Transition } from 'react-transition-group';
 
-import type { Maybe } from '../../../types';
-import {
-  getFirstItem,
-  getLastItem,
-  getNextItem,
-  getPrevItem,
-} from '../../../utils/list-navigation';
-import { MenuButton } from '../../menu-button';
+import type { Maybe } from '@/types';
+import { getFirstItem, getLastItem, getNextItem, getPrevItem } from '@/utils';
+import { MenuButton } from '@/components/menu-button';
 import type { MenuItemProps } from '../menu-item';
 import { MenuContext } from '../menu.context';
 import type { MenuContextType } from '../menu.context';

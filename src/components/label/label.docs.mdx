@@ -1,7 +1,8 @@
 import Label, { Basic } from './label.stories';
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Label} />
 
@@ -10,10 +11,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 The Label component is used to represent text in forms or UI elements that typically describe or provide context to an
 input field.
 
-## When To Use
+`import { Label } from 'papyrus-ui';`
 
-Use the Label component to provide clear and accessible labels for form fields such as input, select, or textarea
-elements.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/label)
+
+## When to Use
+
+Use a Label to name a custom form field, linked to its control through `htmlFor`. The input components render their own from their `label` prop.
 
 ## Examples
 
@@ -28,11 +32,17 @@ elements.
 
 - If the label text is not associated with a form control, change the rendered html tag to another using `as` prop
 
+## Customization
+
+To restyle one Label without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="label" />
+
 ## Accessibility
 
 Labels should always be programmatically associated with form elements by using the for attribute or ensuring proximity
 in the DOM structure.
 
-## Component API
+## API
 
 <PropsTable />

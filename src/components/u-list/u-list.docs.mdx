@@ -11,22 +11,22 @@ import UList, {
   NestedList,
 } from './u-list.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={UList} />
 
 # UList
 
-The UList component is used to create unordered lists. It is a wrapper for the `<ul>` element.
+An unordered list, rendered as a `<ul>`.
 
-## When to use
+`import { UList } from 'papyrus-ui';`
 
-- Bulleted Lists: Present lists of items with simple bullet points to convey information in an easy-to-read format.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/u-list)
 
-- Icon Lists: Combine icons or symbols with list items to create visually appealing lists, such as a list of social
-  media icons and links.
+## When to Use
 
-- Checklists: Create checklists for tasks, to-do lists, or shopping lists, allowing users to mark items as completed.
+Use a UList for a set of items whose order does not matter, such as features, requirements or links. Give its items a Marker to show icons instead of bullets. For a sequence, use an OList.
 
 ## Examples
 
@@ -90,6 +90,12 @@ Use `bold` property for bold text.
 
 - **Nesting**: You can nest ordered lists within other unordered lists or within unordered lists. This is useful
   for representing hierarchies or sub-steps.
+
+## Customization
+
+To restyle one UList without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="u-list" />
 
 ## Accessibility
 

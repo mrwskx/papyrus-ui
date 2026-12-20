@@ -10,7 +10,7 @@ import type {
   ReactElement,
 } from 'react';
 
-import { MenuButton } from '../../menu-button';
+import { MenuButton } from '@/components/menu-button';
 import { DropdownMenuContext } from '../dropdown-menu.context';
 
 export interface DropdownMenuItemProps extends Omit<

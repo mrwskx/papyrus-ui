@@ -2,7 +2,7 @@
 export * from './types';
 
 // utils
-export * from './utils/use-dropzone-upload';
+export * from './utils';
 
 // components
 export * from './components/alert';

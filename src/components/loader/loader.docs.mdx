@@ -1,13 +1,18 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Loader, { Basic, Sizes, Colors, WithText } from './loader.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Loader} />
 
 # Loader
 
-A spinning icon that shows that something is in progress. It is `1em` by default and colored by the text color around it, so it fits inline next to text or inside a button.
+A spinning icon, `1em` and in the text color around it by default, that shows something is in progress.
+
+`import { Loader } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/loader)
 
 ## When to Use
 
@@ -43,11 +48,17 @@ When a visible label explains what is loading, hide the Loader from assistive te
 - **Keep it close to the action:** Show the Loader where the result will appear or on the control that started the action. `Button` shows one for you when `loading` is set.
 - **Don't block the whole page:** Prefer a Loader in the affected area over one covering the screen, so the rest of the interface stays usable.
 
+## Customization
+
+To restyle one Loader without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="loader" />
+
 ## Accessibility
 
 - **Give it a name when it stands alone:** The Loader has no text of its own. When it is the only sign of progress, pass `role="status"` and an `aria-label`, as the Basic example does.
 - **Hide it when a label is visible:** When text next to the Loader already says what is loading, pass `aria-hidden="true"` so the state is not announced twice.
 
-## Component API
+## API
 
 <PropsTable of={Loader} />

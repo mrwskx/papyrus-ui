@@ -14,85 +14,115 @@ import ImageInputStories, {
   Dimensions,
 } from './image-input.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={ImageInputStories} />
 
-## ImageInput
+# ImageInput
 
-An input for uploading and previewing images with an integrated dropzone and optional multi-select.
+A form field for uploading images, with a dropzone, previews of the chosen images and an optional multi-select.
 
-### When to use
+`import { ImageInput } from 'papyrus-ui';`
 
-- **Allow quick image uploads**: Provide a simple drag-and-drop experience.
-- **Show previews**: Display thumbnails to confirm selected images before submission.
-- **Support multi-image workflows**: Let users add multiple images with inline remove.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/image-input)
 
-### Examples
+## When to Use
 
-#### Basic
+Use an ImageInput when a form takes one or more images that users should see before they submit, such as an avatar, a product photo or a gallery. For other file types, build a field on `useDropzoneUpload` and an UploadPreview.
+
+## Examples
+
+### Basic
+
+Click the preview or drop an image on it to upload. `onUpload` receives the files and resolves to the values the input keeps.
 
 <Canvas of={Basic} />
 
-#### With Value
+### With Value
 
-Prefill the component with an existing image by providing `value`, `getName`, and `getUrl`.
+Prefill the input with an existing image by passing `value`, with `getName` and `getUrl` to read each value's name and URL.
 
 <Canvas of={WithValue} />
 
-#### Multiple
+### Multiple
 
-Enable selection of multiple images.
+Set `multiple` to accept several images. `maxFiles` caps how many.
 
 <Canvas of={Multiple} />
 
-#### Full Width Preview
+### Full Width Preview
 
-Make the empty preview stretch to the container width.
+Set `fullWidthPreview` to stretch the empty preview to the width of its container.
 
 <Canvas of={FullWidthPreview} />
 
-#### Rounded
+### Rounded
 
-Display a circular preview (useful for avatars).
+Set `rounded` for a circular preview, as for an avatar.
 
 <Canvas of={Rounded} />
 
-#### Description
+### Description
+
+`description` adds help text between the label and the preview.
 
 <Canvas of={Description} />
 
-#### Message
+### Message
+
+`message` adds a hint below the preview.
 
 <Canvas of={Message} />
 
-#### Invalid
+### Invalid
+
+Set `invalid` with a `message` to show an error. Upload errors, such as a file that is too large, show the same way.
 
 <Canvas of={Invalid} />
 
-#### Disabled
+### Disabled
 
 <Canvas of={Disabled} />
 
-#### Read Only
+### Read Only
+
+A read-only input shows its images but does not accept new ones or let users remove them.
 
 <Canvas of={ReadOnly} />
 
-#### Aspect Ratio
+### Aspect Ratio
+
+`aspectRatio` sets the shape of the preview, such as `16 / 9` for a banner.
 
 <Canvas of={AspectRatio} />
 
-#### Dimensions
+### Dimensions
+
+`width` and `height` set the size of the preview, in pixels or any CSS length.
 
 <Canvas of={Dimensions} />
 
-### Guidelines
+## Guidelines
 
-- **Localize labels**: Customize `editLabel`, `removeLabel`, `loadingText`, and messages.
-- **Validation messages**: Use `fileInvalidFormatMessage`, `fileTooLargeMessage`, `imageTooSmallMessage`, and `tooManyFilesMessage`.
-- **Accessibility**: Provide a meaningful `label` and `placeholder`. Ensure images have descriptive names via `getName` for `alt` text.
-- **Controlled vs uncontrolled**: Use `value`/`onChange` for controlled forms, otherwise `defaultValue`.
+- **Localize the labels:** Set `editLabel`, `removeLabel` and `loadingText` in the user's language.
+- **Explain rejections:** Set `fileInvalidFormatMessage`, `fileTooLargeMessage`, `imageTooSmallMessage`, `tooManyFilesMessage` and `uploadFailedMessage` so users know how to fix a rejected file.
+- **State the limits up front:** Mention accepted formats and the maximum size in `description`, before users pick a file.
+- **Controlled or uncontrolled:** Use `value` with `onChange` for a controlled form, or `defaultValue` otherwise.
 
-### Component API
+## Customization
 
-<PropsTable />
+To restyle one ImageInput without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="image-input" />
+
+## Accessibility
+
+- **Label:** Pass `label` together with an `id`: the label points at the preview through that `id`.
+- **Keyboard:** The preview is focusable, and Enter or Space opens the file picker.
+- **Alternative text:** Each preview uses the name from `getName` as its `alt` text, so give images descriptive names.
+- **Buttons:** The edit and remove buttons take their accessible names from `editLabel` and `removeLabel`.
+
+## API
+
+<PropsTable of={ImageInputStories} />

@@ -1,0 +1,48 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+
+import OptionStories, { Basic } from './option.stories';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={OptionStories} />
+
+# Option
+
+One choice in a list with the `listbox` role, built on MenuButton with the `option` role.
+
+`import { Option } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/option) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
+
+## When to Use
+
+Use an Option for each choice in a list users pick values from: the rows of an Autocomplete, rendered for you or through its `OptionComponent`, or the rows of a custom listbox. For a row that runs an action or navigates, use MenuButton.
+
+## Examples
+
+### Basic
+
+`selected` marks the chosen option, `description` adds a second line, and `disabled` keeps an option visible but unavailable.
+
+<Canvas of={Basic} />
+
+## Guidelines
+
+- **Keep labels short:** Put the value in the label and any detail in `description`.
+- **Show what is chosen:** Set `selected` on every option the current value holds.
+
+## Customization
+
+To restyle one Option without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="option" />
+
+## Accessibility
+
+- **Role:** Option renders with `role="option"`, and `selected` sets `aria-selected`.
+- **Container:** Place options in an element with `role="listbox"` and an accessible name, as Autocomplete does.
+- **Keyboard:** Option does not move focus itself. The component around it moves between options, as Autocomplete does with `aria-activedescendant`.
+
+## API
+
+<PropsTable of={OptionStories} />

@@ -5,7 +5,7 @@ import {
   screen,
   userEvent,
   waitFor,
-} from '../../utils/test-utils';
+} from '@/utils/test-utils';
 
 import { Autocomplete } from './autocomplete';
 

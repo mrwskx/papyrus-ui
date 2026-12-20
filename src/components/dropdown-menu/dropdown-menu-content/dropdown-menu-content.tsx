@@ -10,8 +10,8 @@ import { useContext } from 'react';
 import type { HTMLAttributes } from 'react';
 import { Transition } from 'react-transition-group';
 
-import { getAncestorThemeScope } from '../../../utils/get-ancestor-theme-scope';
-import { Listbox } from '../../listbox';
+import { getAncestorThemeScope } from '@/utils';
+import { Listbox } from '@/components/listbox';
 import { DropdownMenuContext } from '../dropdown-menu.context';
 
 export interface DropdownMenuContentProps extends HTMLAttributes<HTMLDivElement> {

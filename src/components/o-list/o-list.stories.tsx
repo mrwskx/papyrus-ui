@@ -1,22 +1,22 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 
+import { frame } from '../../../.storybook/utils';
 import { OList } from './o-list';
 import type { OListProps } from './o-list';
 
 const meta: Meta = {
   title: 'Typography/OList',
   component: OList,
+  decorators: [frame('min-w-0 sm:min-w-96')],
 };
 
 const Template: StoryFn<OListProps> = function Template(args) {
   return (
-    <div className="min-w-0 sm:min-w-96">
-      <OList {...args}>
-        <li>Item 1</li>
-        <li>Item 2</li>
-        <li>Item 3</li>
-      </OList>
-    </div>
+    <OList {...args}>
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+    </OList>
   );
 };
 
@@ -24,42 +24,24 @@ export const Basic = Template.bind({});
 
 export function WithCustomNumbering(args: OListProps) {
   return (
-    <div className="min-w-0 sm:min-w-96 space-y-4">
-      <div>
-        <p className="text-body-sm-primary-bold mb-2">Decimal (default)</p>
-        <OList {...args} className="list-decimal">
+    <>
+      {[
+        'list-decimal',
+        'list-[lower-roman]',
+        'list-[lower-alpha]',
+        'list-none',
+      ].map(numbering => (
+        <OList key={numbering} {...args} className={numbering}>
           <li>Item 1</li>
           <li>Item 2</li>
           <li>Item 3</li>
         </OList>
-      </div>
-      <div>
-        <p className="text-body-sm-primary-bold mb-2">Lowercase Roman</p>
-        <OList {...args} className="list-[lower-roman]">
-          <li>Item 1</li>
-          <li>Item 2</li>
-          <li>Item 3</li>
-        </OList>
-      </div>
-      <div>
-        <p className="text-body-sm-primary-bold mb-2">Lowercase Alpha</p>
-        <OList {...args} className="list-[lower-alpha]">
-          <li>Item 1</li>
-          <li>Item 2</li>
-          <li>Item 3</li>
-        </OList>
-      </div>
-      <div>
-        <p className="text-body-sm-primary-bold mb-2">No Numbers</p>
-        <OList {...args} className="list-none">
-          <li>Item 1</li>
-          <li>Item 2</li>
-          <li>Item 3</li>
-        </OList>
-      </div>
-    </div>
+      ))}
+    </>
   );
 }
+
+WithCustomNumbering.decorators = [frame('flex flex-col gap-4')];
 
 export const SmallText = Template.bind({});
 

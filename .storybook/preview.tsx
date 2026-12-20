@@ -70,7 +70,16 @@ const preview: Preview = {
         ],
       },
     },
+    // fn() spies log actions in the canvas; an app passes its own handlers.
+    // Replaces the default filter, which drops undefined props.
+    jsx: {
+      filterProps: (value: unknown) =>
+        value !== undefined &&
+        !(typeof value === 'function' && 'mock' in value),
+    },
     docs: {
+      // Readers copy the code more often than they open a toggle for it.
+      canvas: { sourceState: 'shown' },
       container: ThemedDocsContainer,
       components: {
         a: Link,

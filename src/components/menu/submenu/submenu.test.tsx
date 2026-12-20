@@ -1,4 +1,4 @@
-import { render, screen, userEvent } from '../../../utils/test-utils';
+import { render, screen, userEvent } from '@/utils/test-utils';
 import { Menu } from '../menu';
 import { MenuItem } from '../menu-item';
 

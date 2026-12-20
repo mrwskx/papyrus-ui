@@ -2,8 +2,9 @@ import type { StoryFn } from '@storybook/react-vite';
 import { capitalize } from 'lodash';
 import { BiInfoCircle, BiSolidPurchaseTag } from 'react-icons/bi';
 
-import { Icon } from '../icon';
-import type { InputBoxSize } from '../input-box';
+import { Icon } from '@/components/icon';
+import type { InputBoxSize } from '@/components/input-box';
+import { frame } from '../../../.storybook/utils';
 
 import { NumericInput } from './numeric-input';
 import type { NumericInputProps } from './numeric-input';
@@ -13,6 +14,7 @@ const sizes: InputBoxSize[] = ['sm', 'md', 'lg'];
 export default {
   title: 'Inputs/NumericInput',
   component: NumericInput,
+  decorators: [frame('w-64')],
 
   args: {
     label: 'Max Price',
@@ -27,63 +29,58 @@ export default {
 };
 
 const Template: StoryFn<NumericInputProps> = function Template(args) {
-  return (
-    <div className="w-64">
-      <NumericInput {...args} />
-    </div>
-  );
+  return <NumericInput {...args} />;
 };
 
 export const Basic = Template.bind({});
 
 export function Sizes(args: NumericInputProps) {
   return (
-    <div className="flex flex-col w-64">
-      {sizes.map((size, i) => (
-        <div key={size} className={i ? 'mt-4' : ''}>
-          <NumericInput
-            {...args}
-            id={`numeric-input-size-${size}`}
-            label={capitalize(size)}
-            size={size}
-          />
-        </div>
+    <>
+      {sizes.map(size => (
+        <NumericInput
+          key={size}
+          {...args}
+          id={`numeric-input-size-${size}`}
+          label={capitalize(size)}
+          size={size}
+        />
       ))}
-    </div>
+    </>
   );
 }
+
+Sizes.decorators = [frame('flex flex-col gap-4')];
 
 export function WithIcon(args: NumericInputProps) {
   return (
-    <div className="flex flex-col w-64">
-      <div className="mb-4">
-        <NumericInput
-          {...args}
-          id="numeric-input-with-start-icon"
-          label="With Start Icon"
-          startIcon={
-            <Icon className="text-default">
-              <BiSolidPurchaseTag name="purchase-tag" />
-            </Icon>
-          }
-        />
-      </div>
+    <>
+      <NumericInput
+        {...args}
+        id="numeric-input-with-start-icon"
+        label="With Start Icon"
+        startIcon={
+          <Icon className="text-default">
+            <BiSolidPurchaseTag name="purchase-tag" />
+          </Icon>
+        }
+      />
 
-      <div>
-        <NumericInput
-          {...args}
-          endIcon={
-            <Icon className="text-info">
-              <BiInfoCircle />
-            </Icon>
-          }
-          id="numeric-input-with-end-icon"
-          label="With End Icon"
-        />
-      </div>
-    </div>
+      <NumericInput
+        {...args}
+        endIcon={
+          <Icon className="text-info">
+            <BiInfoCircle />
+          </Icon>
+        }
+        id="numeric-input-with-end-icon"
+        label="With End Icon"
+      />
+    </>
   );
 }
+
+WithIcon.decorators = [frame('flex flex-col gap-4')];
 
 export const Description = Template.bind({});
 

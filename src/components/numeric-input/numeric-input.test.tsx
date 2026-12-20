@@ -1,4 +1,4 @@
-import { render, screen, userEvent } from '../../utils/test-utils';
+import { render, screen, userEvent } from '@/utils/test-utils';
 
 import { NumericInput } from './numeric-input';
 

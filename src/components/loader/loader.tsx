@@ -1,8 +1,8 @@
 import cn from 'classnames';
 import { BiLoaderAlt } from 'react-icons/bi';
 
-import { Icon } from '../icon';
-import type { IconProps } from '../icon';
+import { Icon } from '@/components/icon';
+import type { IconProps } from '@/components/icon';
 
 export type LoaderProps = Omit<IconProps, 'children'>;
 

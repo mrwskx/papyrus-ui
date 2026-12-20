@@ -1,17 +1,26 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import DropdownMenu, { Basic, WithDescriptions } from './dropdown-menu.stories';
+import DropdownMenuStories, {
+  Basic,
+  WithDescriptions,
+} from './dropdown-menu.stories';
+import { DropdownMenu } from './dropdown-menu';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
-<Meta of={DropdownMenu} />
+<Meta of={DropdownMenuStories} />
 
 # DropdownMenu
 
-A menu that opens when the user clicks on a trigger element.
+A floating menu of actions or links that opens from a trigger: `DropdownMenu.Trigger` wraps the trigger, and `DropdownMenu.Content` holds the `DropdownMenu.Item` and `DropdownMenu.Submenu` rows.
 
-## When to use
+`import { DropdownMenu } from 'papyrus-ui';`
 
-- To display a list of actions or links associated with a button or other control.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/dropdown-menu) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)
+
+## When to Use
+
+Use a DropdownMenu for actions or links that belong to one control and don't need to be visible all the time, such as the actions of a table row. For navigation that stays on screen, use a Menu or a MenuBar.
 
 ## Examples
 
@@ -31,10 +40,34 @@ Use the `description` prop on DropdownMenu.Item to provide additional context or
 
 - Use DropdownMenu.Item and DropdownMenu.Submenu as children of DropdownMenu.Content component to create menu items.
 
+## Customization
+
+To restyle one DropdownMenu without changing the rest of the app, override the tokens it reads in a class passed to the `className` of `DropdownMenu.Content`, which renders in a portal outside the trigger. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="dropdown-menu" />
+
 ## Accessibility
 
 See [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
 
 ## API
 
-<PropsTable />
+### DropdownMenu
+
+<PropsTable of={DropdownMenuStories} />
+
+### DropdownMenu.Trigger
+
+<PropsTable of={DropdownMenu.Trigger} />
+
+### DropdownMenu.Content
+
+<PropsTable of={DropdownMenu.Content} />
+
+### DropdownMenu.Item
+
+<PropsTable of={DropdownMenu.Item} />
+
+### DropdownMenu.Submenu
+
+<PropsTable of={DropdownMenu.Submenu} />

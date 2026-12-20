@@ -40,19 +40,18 @@ import type { IconBaseProps } from 'react-icons';
 import { BiCheck } from 'react-icons/bi';
 import { Transition } from 'react-transition-group';
 
-import type { Maybe, MaybeMultiValue } from '../../types';
-import { slug } from '../../utils/slug';
-import { useId } from '../../utils/use-id';
-import { useMergeRefs } from '../../utils/use-merge-refs';
-import { InputAction } from '../input-action';
-import { InputBox } from '../input-box';
-import type { InputBoxSize } from '../input-box';
-import { InputClear } from '../input-clear';
-import { InputGroup } from '../input-group';
-import { Listbox } from '../listbox/listbox';
-import { Option } from '../option';
-import type { OptionProps } from '../option';
-import { Tag } from '../tag';
+import type { Maybe, MaybeMultiValue } from '@/types';
+import { useId, useMergeRefs } from '@/hooks';
+import { slug } from '@/utils';
+import { InputAction } from '@/components/input-action';
+import { InputBox } from '@/components/input-box';
+import type { InputBoxSize } from '@/components/input-box';
+import { InputClear } from '@/components/input-clear';
+import { InputGroup } from '@/components/input-group';
+import { Listbox } from '@/components/listbox';
+import { Option } from '@/components/option';
+import type { OptionProps } from '@/components/option';
+import { Tag } from '@/components/tag';
 
 export interface OptionComponentProps<OptionType> extends OptionProps {
   option: OptionType;

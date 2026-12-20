@@ -1,0 +1,47 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import InputActionStories, { Basic } from './input-action.stories';
+
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={InputActionStories} />
+
+# InputAction
+
+A slot inside an InputBox for an icon or a small button, sized and centered to fit the field.
+
+`import { InputAction } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/input-action)
+
+## When to Use
+
+Use an InputAction to add an icon or a button at the start or end of a custom field. The input components take `startIcon` and `endIcon` and render the slot for you.
+
+## Examples
+
+### Basic
+
+An SVG placed directly inside is sized for the field. Space it from the input with a margin class.
+
+<Canvas of={Basic} />
+
+## Guidelines
+
+- **One item per slot:** Use one InputAction for each icon or button.
+- **Keep it small:** Use an icon, or an IconButton of size `xs`, so the field keeps its height.
+
+## Customization
+
+To restyle one InputAction without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="input-action" />
+
+## Accessibility
+
+- **Hide decorative icons:** Pass `aria-hidden="true"` to an icon that only decorates the field.
+- **Name buttons:** A button in the slot needs an accessible name, such as an `aria-label`.
+
+## API
+
+<PropsTable of={InputActionStories} />

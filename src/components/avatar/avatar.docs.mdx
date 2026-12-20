@@ -1,7 +1,8 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import Avatar, { Basic, Sizes, Rounded } from './avatar.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Avatar} />
 
@@ -9,13 +10,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 A small image or icon, used to symbolize users or entities in user interfaces.
 
-## When to use
+`import { Avatar } from 'papyrus-ui';`
 
-- User Profiles: Displaying a user's profile picture or initials alongside their name in a profile section.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/avatar)
 
-- Comment Sections: Showing the profile pictures or avatars of users who have commented on a post or article.
+## When to Use
 
-- Notifications: Using avatars to associate profile images with notifications, alerts, or activity updates.
+Use an Avatar to represent a person or an entity, such as a team or an organization, beside its name or in its place: in a profile, a comment, a list of members or an account menu. It shows a picture when there is one, and initials or an icon otherwise.
 
 ## Examples
 
@@ -43,6 +44,12 @@ Use the `rounded` prop to change the shape of the avatar to a circle.
   first two words become the initials, or only the first letter at the `xs` and `sm` sizes.
 
 - Use Icon component as the `icon` prop to display an icon in the avatar when no image is provided.
+
+## Customization
+
+To restyle one Avatar without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="avatar" />
 
 ## Accessibility
 

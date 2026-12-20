@@ -1,6 +1,7 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 
-import { Checkbox } from '../checkbox';
+import { Checkbox } from '@/components/checkbox';
+import { frame } from '../../../.storybook/utils';
 
 import { CheckboxGroup } from './checkbox-group';
 
@@ -25,13 +26,7 @@ const meta: Meta<typeof CheckboxGroup> = {
 };
 
 const Template: StoryFn<typeof CheckboxGroup> = function Template(args) {
-  const { block } = args;
-
-  return (
-    <div className={block ? 'w-96' : ''}>
-      <CheckboxGroup {...args} />
-    </div>
-  );
+  return <CheckboxGroup {...args} />;
 };
 
 export const SingleCheckbox = Template.bind({});
@@ -49,6 +44,8 @@ RowLayout.args = {
 };
 
 export const BlockLayout = Template.bind({});
+
+BlockLayout.decorators = [frame('w-96')];
 
 BlockLayout.args = {
   block: true, // Ensures checkboxes take up equal space when displayed in a row

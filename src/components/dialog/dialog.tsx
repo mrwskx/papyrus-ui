@@ -10,7 +10,7 @@ import {
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import { useTimeout } from '../../utils/use-timeout';
+import { useTimeout } from '@/hooks';
 
 import { DialogBody } from './dialog-body';
 import { DialogClose } from './dialog-close';

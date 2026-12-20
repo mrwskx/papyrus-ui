@@ -8,9 +8,11 @@ import Autocomplete, {
   WithIcon,
   Description,
   Message,
+  CustomOption,
 } from './autocomplete.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Autocomplete} />
 
@@ -19,23 +21,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 A component that provides suggestions to the user as they
 type.
 
-## When to use
+`import { Autocomplete } from 'papyrus-ui';`
 
-- Large set of possible values: Autocomplete can help reduce
-  the number of options that users need to sift through, making it easier for them
-  to find what they're looking for.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/autocomplete) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 
-- Enforcing Consistency: Autocomplete can enforce consistency
-  by presenting only valid options to the user, helping to prevent spelling errors
-  or other mistakes.
+## When to Use
 
-- Saving time: Autocomplete can save users time by reducing
-  the amount of typing they need to do and by providing suggestions that are
-  relevant to what they're looking for.
-
-- Complex data entry: Autocomplete can be useful for complex data entry,
-  such as entering addresses or product names, where a pre-defined list
-  of options can simplify the process for the user.
+Use an Autocomplete when users pick one or more values from a list too long to scan, such as countries, products or people, and typing narrows it down faster than scrolling. For a short list, use a Select. For free text with no fixed set of values, use a TextInput.
 
 ## Examples
 
@@ -83,9 +75,15 @@ Setting the `invalid` property to `true` indicates an error or issue with the in
 
 ### Disabled
 
-Disabled input
+A disabled field can't be edited or focused.
 
 <Canvas of={Disabled} />
+
+### Custom Option
+
+Pass `OptionComponent` to change how each option renders. It receives the `option` value together with the props of [Option](?path=/docs/inputs-option--docs), the default: render an `Option` with them and add what you need, such as a `description`. Forward the ref to the `Option`, so the arrow keys can reach it.
+
+<Canvas of={CustomOption} />
 
 ## Guidelines
 
@@ -107,11 +105,17 @@ Disabled input
 - Display helpful hints with the `message` prop or error messages with `invalid` for user guidance, especially in form
   validation scenarios.
 
+## Customization
+
+To restyle one Autocomplete without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="autocomplete" />
+
 ## Accessibility
 
 Autocomplete is implemented as part of a [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox)
 defined in WAI ARIA Practices.
 
-## Component API
+## API
 
-<PropsTable />
+<PropsTable of={Autocomplete} />

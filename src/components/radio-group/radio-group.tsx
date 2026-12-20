@@ -14,9 +14,9 @@ import type {
   RefAttributes,
 } from 'react';
 
-import { useId } from '../../utils/use-id';
-import { InputGroup } from '../input-group';
-import type { RadioProps } from '../radio';
+import { useId } from '@/hooks';
+import { InputGroup } from '@/components/input-group';
+import type { RadioProps } from '@/components/radio';
 
 export type RadioGroupDirection = 'row' | 'column';
 

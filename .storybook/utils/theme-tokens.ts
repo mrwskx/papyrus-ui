@@ -52,7 +52,7 @@ function classify(
 // Extracts the declarations between the first top-level `{` at or after
 // `selector` and its matching `}`, so a themed block's tokens can be read
 // without a full CSS parser (mirrors theme.contrast.test.ts).
-function extractBlock(css: string, selector: RegExp): string {
+export function extractBlock(css: string, selector: RegExp): string {
   const selectorMatch = selector.exec(css);
 
   if (!selectorMatch) {
@@ -115,4 +115,21 @@ export function parseThemeTokens(css: string): ThemeToken[] {
         dark: dark.get(name) ?? fallback ?? '',
       };
     });
+}
+
+// A value CSS reads as a color, or a reference to a token holding one. Radius,
+// size and shadow values are lengths, so they read as no color.
+const COLOR =
+  /^(#[\da-f]+|rgb\(.*\)|color-mix\(.*\)|white|black|transparent)$/i;
+
+export function isColor(value: string, tokens: ThemeToken[]): boolean {
+  const reference = /^var\((--pp-[\w-]+)\)$/.exec(value);
+
+  if (reference) {
+    const target = tokens.find(token => token.name === reference[1]);
+
+    return target ? isColor(target.light, tokens) : false;
+  }
+
+  return COLOR.test(value);
 }

@@ -11,7 +11,8 @@ import TimeInput, {
   Disabled,
 } from './time-input.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={TimeInput} />
 
@@ -19,9 +20,13 @@ import { PropsTable } from '../../../.storybook/PropsTable';
 
 Input component for time values.
 
-## When To Use
+`import { TimeInput } from 'papyrus-ui';`
 
-When you need to collect time input from the user.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/time-input)
+
+## When to Use
+
+Use a TimeInput for a time of day, such as an appointment or an opening hour, in a 24-hour or a 12-hour format, with or without seconds.
 
 ## Examples
 
@@ -88,6 +93,12 @@ Disabled input field, preventing the user from interacting with the input.
 - Use the `description` property to provide additional context or instructions for the input.
 - Display helpful hints with the `message` prop or error messages with `invalid` for user guidance, especially in form validation scenarios.
 - Ensure that the `hour12` and `seconds` props are configured correctly for users in different locales and time formats.
+
+## Customization
+
+To restyle one TimeInput without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="time-input" />
 
 ## Accessibility
 

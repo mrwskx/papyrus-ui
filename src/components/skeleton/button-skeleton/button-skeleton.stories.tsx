@@ -1,5 +1,6 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
 
+import { frame } from '../../../../.storybook/utils';
 import { ButtonSkeleton } from './button-skeleton';
 import type { ButtonSkeletonProps } from './button-skeleton';
 
@@ -32,12 +33,10 @@ SizeLg.args = {
 };
 
 export function Block(args: ButtonSkeletonProps) {
-  return (
-    <div className="w-96">
-      <Template {...args} block />{' '}
-    </div>
-  );
+  return <ButtonSkeleton {...args} block />;
 }
+
+Block.decorators = [frame('w-96')];
 
 export const Rounded = Template.bind({});
 

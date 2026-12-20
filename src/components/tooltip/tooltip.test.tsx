@@ -1,10 +1,4 @@
-import {
-  act,
-  render,
-  screen,
-  userEvent,
-  waitFor,
-} from '../../utils/test-utils';
+import { act, render, screen, userEvent, waitFor } from '@/utils/test-utils';
 
 import { Tooltip } from './tooltip';
 

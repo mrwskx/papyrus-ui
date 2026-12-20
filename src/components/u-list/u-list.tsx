@@ -2,8 +2,8 @@ import cn from 'classnames';
 import { forwardRef } from 'react';
 import type { HTMLAttributes } from 'react';
 
-import { Text } from '../text';
-import type { TextSize, TextFontVariant } from '../text';
+import { Text } from '@/components/text';
+import type { TextSize, TextFontVariant } from '@/components/text';
 
 export interface UListProps extends HTMLAttributes<HTMLUListElement> {
   /**

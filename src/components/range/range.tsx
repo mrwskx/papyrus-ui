@@ -1,9 +1,9 @@
 import { forwardRef } from 'react';
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
 
-import type { ChangeHandler } from '../../types';
-import { useId } from '../../utils/use-id';
-import { InputGroup } from '../input-group';
+import type { ChangeHandler } from '@/types';
+import { useId } from '@/hooks';
+import { InputGroup } from '@/components/input-group';
 
 export interface RangeProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,

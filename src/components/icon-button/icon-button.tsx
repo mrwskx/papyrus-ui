@@ -7,8 +7,8 @@ import type {
   ReactElement,
 } from 'react';
 
-import type { AvatarProps } from '../avatar';
-import { Icon } from '../icon/icon';
+import type { AvatarProps } from '@/components/avatar';
+import { Icon } from '@/components/icon';
 
 export type IconButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 

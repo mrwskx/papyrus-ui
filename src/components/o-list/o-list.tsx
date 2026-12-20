@@ -2,8 +2,8 @@ import cn from 'classnames';
 import { forwardRef } from 'react';
 import type { OlHTMLAttributes } from 'react';
 
-import { Text } from '../text';
-import type { TextSize, TextFontVariant } from '../text';
+import { Text } from '@/components/text';
+import type { TextSize, TextFontVariant } from '@/components/text';
 
 export interface OListProps extends OlHTMLAttributes<HTMLOListElement> {
   /**

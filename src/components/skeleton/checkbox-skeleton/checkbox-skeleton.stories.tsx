@@ -9,12 +9,11 @@ const meta: Meta<CheckboxSkeletonProps> = {
   title: 'Feedback/Skeleton/CheckboxSkeleton',
   component: CheckboxSkeleton,
   args: {
-    children: (
-      <>
-        <TextSkeleton className="w-40" />
-        <TextSkeleton className="w-40" />
-      </>
-    ),
+    // An array, not a fragment, so the snippet shows the children directly.
+    children: [
+      <TextSkeleton key="line-1" className="w-40" />,
+      <TextSkeleton key="line-2" className="w-40" />,
+    ],
   },
 };
 

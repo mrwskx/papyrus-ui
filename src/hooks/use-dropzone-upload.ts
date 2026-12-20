@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ErrorCode, useDropzone } from 'react-dropzone';
 import type { Accept, FileError, FileRejection } from 'react-dropzone';
 
-import type { FileOrUrl, FileState, Maybe, MaybeMultiValue } from '../types';
+import type { FileOrUrl, FileState, Maybe, MaybeMultiValue } from '@/types';
 
 export interface UseDropzoneUploadProps<
   Value = unknown,

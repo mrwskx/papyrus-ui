@@ -10,21 +10,22 @@ import RadioGroup, {
   Description,
 } from './radio-group.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={RadioGroup} />
 
 # RadioGroup
 
-The `RadioGroup` component is used to group multiple radio buttons into a single unit, ensuring that only one option can
-be selected at a time. It provides a way to manage the selection of radio buttons, with support for different layouts
-and validation states.
+A form field that groups radios under one label, description and validation message, so that exactly one option is selected.
 
-## When to use
+`import { RadioGroup } from 'papyrus-ui';`
 
-Use the `RadioGroup` component when you need to present multiple options and only allow one selection. Common use cases
-include questions where users can select one option from a list, such as selecting a payment method, subscription type,
-or gender. This component ensures that the selection is exclusive within the group.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/radio-group) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
+
+## When to Use
+
+Use a RadioGroup to give radios the label, description and validation message of one form field, such as a choice of payment method or plan. For several choices at once, use a CheckboxGroup.
 
 ## Examples
 
@@ -100,6 +101,18 @@ radio buttons while still allowing them to view the selected option.
 - Display helpful hints with the `message` prop or error messages with `invalid` for user guidance, especially in form
   validation scenarios.
 
-## Component API
+## Customization
+
+To restyle one RadioGroup without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="radio-group" />
+
+## Accessibility
+
+- **Group role:** The options render inside an element with the `group` role, named by `label` through `aria-labelledby`.
+- **Native radios:** Each option is a native radio inside its own `<label>`. All options share one `name`, so the arrow keys move the selection within the group.
+- **Errors:** Pair `invalid` with a `message` that says how to fix the choice, since the color alone does not explain it.
+
+## API
 
 <PropsTable />

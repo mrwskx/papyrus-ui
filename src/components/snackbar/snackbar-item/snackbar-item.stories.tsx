@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { BiBell } from 'react-icons/bi';
 import { fn } from 'storybook/test';
 
-import { Avatar } from '../../avatar';
-import { Icon } from '../../icon';
+import { Avatar } from '@/components/avatar';
+import { Icon } from '@/components/icon';
 import { Snackbar } from '../snackbar';
 
 import { SnackbarItem } from './snackbar-item';
@@ -52,11 +52,13 @@ const meta = {
   parameters: {
     layout: 'padded',
   },
-  render: args => (
-    <InPlace>
-      <SnackbarItem {...args} />
-    </InPlace>
-  ),
+  decorators: [
+    Story => (
+      <InPlace>
+        <Story />
+      </InPlace>
+    ),
+  ],
   args: {
     message: 'Changes saved',
     children: 'Your profile is up to date.',
@@ -86,13 +88,11 @@ export const Basic: Story = {};
 
 export const Variants: Story = {
   render: args => (
-    <div className="flex flex-col gap-3">
+    <>
       {VARIANTS.map(variant => (
-        <InPlace key={variant}>
-          <SnackbarItem {...args} variant={variant} />
-        </InPlace>
+        <SnackbarItem key={variant} {...args} variant={variant} />
       ))}
-    </div>
+    </>
   ),
 };
 

@@ -7,17 +7,22 @@ import Range, {
   Message,
 } from './range.stories';
 
-import { PropsTable } from '../../../.storybook/PropsTable';
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
 
 <Meta of={Range} />
 
 # Range
 
-Input of type range
+A slider for picking a number between a minimum and a maximum.
 
-## When To Use
+`import { Range } from 'papyrus-ui';`
 
-- When user needs to select a value from a range.
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/range) · [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)
+
+## When to Use
+
+Use a Range when the approximate position within a range matters more than the exact number, such as a volume or a brightness. For an exact value, use a NumericInput.
 
 ## Examples
 
@@ -47,9 +52,27 @@ Setting the `invalid` property to `true` indicates an error or issue with the in
 
 ### Disabled
 
-Disabled input
+A disabled field can't be edited or focused.
 
 <Canvas of={Disabled} />
+
+## Guidelines
+
+- **Show the value:** A slider is imprecise, so show the selected value next to it, or use a NumericInput when users need an exact number.
+- **Pick a sensible step:** Set `min`, `max` and `step` to the values users actually choose between.
+- **Label it:** Pass `label` so users know what the value controls.
+
+## Customization
+
+To restyle one Range without changing the rest of the app, override the tokens it reads in a class passed through `className`. The list includes the tokens of the components it renders. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="range" />
+
+## Accessibility
+
+- **Native slider:** Range renders an `<input type="range">`, so the arrow keys, Page Up, Page Down, Home and End move the value, and screen readers announce it.
+- **Label:** Pass `label`: it names the slider for screen readers.
+- **Readable value:** When the number alone is unclear, such as a price or a percentage, set `aria-valuetext`.
 
 ## API
 

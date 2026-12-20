@@ -11,7 +11,7 @@ import type {
 } from 'react';
 import { BiX } from 'react-icons/bi';
 
-import { Icon } from '../icon';
+import { Icon } from '@/components/icon';
 
 export type TagSize = 'sm' | 'md' | 'lg';
 
