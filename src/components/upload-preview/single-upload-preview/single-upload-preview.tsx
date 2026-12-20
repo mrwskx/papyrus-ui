@@ -13,11 +13,11 @@ import {
 import type { IconBaseProps } from 'react-icons';
 import { BiEdit, BiTrash, BiUpload } from 'react-icons/bi';
 
-import type { FileOrUrl, Maybe } from '../../../types';
-import { Caption } from '../../caption';
-import { Icon } from '../../icon';
-import { IconButton } from '../../icon-button';
-import { Loader } from '../../loader';
+import type { FileOrUrl, Maybe } from '@/types';
+import { Caption } from '@/components/caption';
+import { Icon } from '@/components/icon';
+import { IconButton } from '@/components/icon-button';
+import { Loader } from '@/components/loader';
 
 const rootBaseClasses = [
   'relative',

@@ -7,8 +7,8 @@ import type {
   ReactNode,
 } from 'react';
 
-import { Icon } from '../icon';
-import { Loader } from '../loader';
+import { Icon } from '@/components/icon';
+import { Loader } from '@/components/loader';
 
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 

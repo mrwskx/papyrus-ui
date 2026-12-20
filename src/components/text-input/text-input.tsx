@@ -10,14 +10,13 @@ import type {
 } from 'react';
 import type { IconBaseProps } from 'react-icons';
 
-import type { ChangeHandler } from '../../types';
-import { useId } from '../../utils/use-id';
-import { useMergeRefs } from '../../utils/use-merge-refs';
-import { InputAction } from '../input-action';
-import { InputBox } from '../input-box';
-import type { InputBoxSize } from '../input-box';
-import { InputClear } from '../input-clear';
-import { InputGroup } from '../input-group';
+import type { ChangeHandler } from '@/types';
+import { useId, useMergeRefs } from '@/hooks';
+import { InputAction } from '@/components/input-action';
+import { InputBox } from '@/components/input-box';
+import type { InputBoxSize } from '@/components/input-box';
+import { InputClear } from '@/components/input-clear';
+import { InputGroup } from '@/components/input-group';
 
 export interface TextInputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,

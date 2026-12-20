@@ -14,10 +14,10 @@ import {
   BiX,
 } from 'react-icons/bi';
 
-import { Heading } from '../heading';
-import { Icon } from '../icon';
-import { IconButton } from '../icon-button';
-import { Text } from '../text';
+import { Heading } from '@/components/heading';
+import { Icon } from '@/components/icon';
+import { IconButton } from '@/components/icon-button';
+import { Text } from '@/components/text';
 
 export type AlertVariant =
   'primary' | 'secondary' | 'info' | 'danger' | 'warning' | 'success';

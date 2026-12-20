@@ -1,6 +1,6 @@
 import { BiUser } from 'react-icons/bi';
 
-import { render } from '../../utils/test-utils';
+import { render } from '@/utils/test-utils';
 
 import { Avatar } from './avatar';
 

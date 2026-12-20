@@ -4,8 +4,8 @@ import { useContext } from 'react';
 import type { MouseEvent, ComponentType } from 'react';
 import { BiX } from 'react-icons/bi';
 
-import type { ButtonProps } from '../../button';
-import { IconButton } from '../../icon-button';
+import type { ButtonProps } from '@/components/button';
+import { IconButton } from '@/components/icon-button';
 import { DialogContext } from '../dialog.context';
 
 export interface DialogCloseProps extends Omit<ButtonProps, 'as' | 'href'> {

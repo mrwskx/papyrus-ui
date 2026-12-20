@@ -1,7 +1,7 @@
 import { BiSolidLike } from 'react-icons/bi';
 
-import { render, screen, userEvent } from '../../utils/test-utils';
-import { Avatar } from '../avatar';
+import { render, screen, userEvent } from '@/utils/test-utils';
+import { Avatar } from '@/components/avatar';
 
 import { IconButton } from './icon-button';
 

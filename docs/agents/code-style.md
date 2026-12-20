@@ -51,6 +51,14 @@ ref.current = node;
 
 Reason say why rule wrong _here_. Restate what rule check earn nothing. Narrow to one line — file-wide disable hide next violation.
 
+## Modules
+
+Code outside a folder imports its modules through the folder's `index.ts`, which re-exports them; files inside the folder import each other directly. A folder that holds only other folders, such as `src/components`, has no `index.ts`.
+
+Code in `src` reaches another folder through `@/`, the alias for `src`: `@/utils`, `@/hooks`, `@/components/button`. A `../` stays inside a component's own folder, and bare `@`, the library's public entry, is never imported from `src`.
+
+React hooks live in `src/hooks` and other helpers in `src/utils`. Test helpers live in `src/utils/test-utils.tsx`, as in [Testing Library's setup](https://testing-library.com/docs/react-testing-library/setup#custom-render): tests import the file directly, and the `src/utils` barrel leaves it out, so library code never imports a test dependency. Setup every test needs, such as matchers, goes in `vitest.setup.ts`.
+
 ## Component tests
 
 Assert what a caller or a user observe — rendered text, element type, role, ARIA

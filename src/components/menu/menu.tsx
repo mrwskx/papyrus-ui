@@ -10,8 +10,8 @@ import {
 } from 'react';
 import type { HTMLAttributes, KeyboardEvent } from 'react';
 
-import type { Maybe } from '../../types';
-import { getFirstItem, getLastItem } from '../../utils/list-navigation';
+import type { Maybe } from '@/types';
+import { getFirstItem, getLastItem } from '@/utils';
 
 import { MenuItem } from './menu-item';
 import type { MenuItemProps } from './menu-item';

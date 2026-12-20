@@ -3,8 +3,8 @@
 import { useId } from '@floating-ui/react';
 import { useContext, useLayoutEffect } from 'react';
 
-import { Text } from '../../text';
-import type { TextProps } from '../../text';
+import { Text } from '@/components/text';
+import type { TextProps } from '@/components/text';
 import { DialogContext } from '../dialog.context';
 
 export type DialogDescriptionProps = TextProps;

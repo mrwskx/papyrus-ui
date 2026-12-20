@@ -1,7 +1,7 @@
 import { BiCheck } from 'react-icons/bi';
 
-import { render, screen } from '../../utils/test-utils';
-import { IconButton } from '../icon-button';
+import { render, screen } from '@/utils/test-utils';
+import { IconButton } from '@/components/icon-button';
 
 import { Icon } from './icon';
 

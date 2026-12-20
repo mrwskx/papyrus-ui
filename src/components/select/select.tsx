@@ -13,13 +13,13 @@ import type {
 import type { IconBaseProps } from 'react-icons';
 import { BiChevronDown } from 'react-icons/bi';
 
-import type { ChangeHandler } from '../../types';
-import { useId } from '../../utils/use-id';
-import { Icon } from '../icon';
-import { InputAction } from '../input-action';
-import { InputBox } from '../input-box';
-import type { InputBoxSize } from '../input-box';
-import { InputGroup } from '../input-group';
+import type { ChangeHandler } from '@/types';
+import { useId } from '@/hooks';
+import { Icon } from '@/components/icon';
+import { InputAction } from '@/components/input-action';
+import { InputBox } from '@/components/input-box';
+import type { InputBoxSize } from '@/components/input-box';
+import { InputGroup } from '@/components/input-group';
 
 export type SelectValue<IsMulti extends boolean> = IsMulti extends true
   ? string[]

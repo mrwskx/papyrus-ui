@@ -1,5 +1,5 @@
-import { render, screen, fireEvent } from '../../utils/test-utils';
-import { Radio } from '../radio';
+import { render, screen, fireEvent } from '@/utils/test-utils';
+import { Radio } from '@/components/radio';
 
 import { RadioGroup } from './radio-group';
 

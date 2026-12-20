@@ -19,13 +19,13 @@ import {
 } from 'react-icons/bi';
 import { Transition } from 'react-transition-group';
 
-import { useTimeout } from '../../../utils/use-timeout';
-import { Button } from '../../button';
-import { Heading } from '../../heading';
-import { Icon } from '../../icon';
-import { IconButton } from '../../icon-button';
-import { Text } from '../../text';
-import { Caption } from '../../caption';
+import { useTimeout } from '@/hooks';
+import { Button } from '@/components/button';
+import { Heading } from '@/components/heading';
+import { Icon } from '@/components/icon';
+import { IconButton } from '@/components/icon-button';
+import { Text } from '@/components/text';
+import { Caption } from '@/components/caption';
 import { SnackbarContext } from '../snackbar.context';
 
 export type SnackbarItemVariant =

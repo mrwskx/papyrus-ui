@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react';
 import { BiX } from 'react-icons/bi';
 
-import { IconButton } from '../icon-button';
+import { IconButton } from '@/components/icon-button';
 
 export interface InputClearProps extends Omit<
   HTMLAttributes<HTMLElement>,

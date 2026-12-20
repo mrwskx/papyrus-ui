@@ -1,6 +1,6 @@
 import { BiCheck } from 'react-icons/bi';
 
-import { render, screen, userEvent } from '../../utils/test-utils';
+import { render, screen, userEvent } from '@/utils/test-utils';
 
 import { Tag } from './tag';
 

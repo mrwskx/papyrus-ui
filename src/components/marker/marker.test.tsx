@@ -1,6 +1,6 @@
 import { BiCheck } from 'react-icons/bi';
 
-import { render } from '../../utils/test-utils';
+import { render } from '@/utils/test-utils';
 
 import { Marker } from './marker';
 

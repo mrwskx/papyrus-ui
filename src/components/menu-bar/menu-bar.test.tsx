@@ -1,10 +1,4 @@
-import {
-  axe,
-  render,
-  screen,
-  userEvent,
-  waitFor,
-} from '../../utils/test-utils';
+import { axe, render, screen, userEvent, waitFor } from '@/utils/test-utils';
 
 import { MenuBar } from './menu-bar';
 

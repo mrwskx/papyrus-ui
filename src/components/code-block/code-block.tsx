@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 import type { AllHTMLAttributes } from 'react';
 import { BiCopy } from 'react-icons/bi';
 
-import { IconButton } from '../icon-button';
+import { IconButton } from '@/components/icon-button';
 
 export type CodeBlockSize = 'sm' | 'md';
 

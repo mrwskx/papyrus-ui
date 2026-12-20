@@ -2,8 +2,8 @@ import type { OffsetOptions, Placement } from '@floating-ui/react';
 import cn from 'classnames';
 import type { ReactElement, ReactNode } from 'react';
 
-import { Popover } from '../popover';
-import { Text } from '../text';
+import { Popover } from '@/components/popover';
+import { Text } from '@/components/text';
 
 // No 'click': a tooltip opens on hover or focus (WAI-ARIA tooltip pattern).
 // Content shown on click or tap belongs in a Popover.

@@ -10,7 +10,7 @@ import { useContext } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { Transition } from 'react-transition-group';
 
-import { getAncestorThemeScope } from '../../../utils/get-ancestor-theme-scope';
+import { getAncestorThemeScope } from '@/utils';
 import { ANIMATION_DURATION } from '../dialog.constants';
 import { DialogContext } from '../dialog.context';
 

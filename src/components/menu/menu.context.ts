@@ -1,7 +1,7 @@
 import { createContext } from 'react';
 import type { RefObject } from 'react';
 
-import type { Maybe } from '../../types';
+import type { Maybe } from '@/types';
 
 import type { MenuSize, MenuVariant } from './menu.types';
 

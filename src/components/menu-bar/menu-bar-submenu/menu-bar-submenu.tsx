@@ -43,15 +43,15 @@ import type {
 import { BiChevronDown, BiChevronRight } from 'react-icons/bi';
 import { Transition } from 'react-transition-group';
 
-import { getAncestorThemeScope } from '../../../utils/get-ancestor-theme-scope';
 import {
+  getAncestorThemeScope,
   getFirstItem,
   getLastItem,
   getNextItem,
   getPrevItem,
-} from '../../../utils/list-navigation';
-import { Listbox } from '../../listbox';
-import { MenuButton } from '../../menu-button';
+} from '@/utils';
+import { Listbox } from '@/components/listbox';
+import { MenuButton } from '@/components/menu-button';
 import { MenuBarContext } from '../menu-bar.context';
 import type { MenuBarContextType } from '../menu-bar.context';
 

@@ -2,8 +2,8 @@ import cn from 'classnames';
 import { forwardRef } from 'react';
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from 'react';
 
-import type { ChangeHandler } from '../../types';
-import { Text } from '../text';
+import type { ChangeHandler } from '@/types';
+import { Text } from '@/components/text';
 
 export interface RadioProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,

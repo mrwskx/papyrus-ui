@@ -4,7 +4,7 @@ import cn from 'classnames';
 import { forwardRef } from 'react';
 import type { AnchorHTMLAttributes, ElementType, ReactNode } from 'react';
 
-import { Icon } from '../icon';
+import { Icon } from '@/components/icon';
 
 export type MenuButtonDirection = 'vertical' | 'horizontal';
 

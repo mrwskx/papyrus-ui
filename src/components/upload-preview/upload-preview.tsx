@@ -2,7 +2,7 @@ import { forwardRef, HTMLAttributes } from 'react';
 import type { Accept } from 'react-dropzone';
 import { BiImage, BiPlus } from 'react-icons/bi';
 
-import type { FileState } from '../../types';
+import type { FileState } from '@/types';
 
 import { SingleUploadPreview } from './single-upload-preview';
 

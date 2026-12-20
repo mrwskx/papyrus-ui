@@ -13,12 +13,7 @@ import cn from 'classnames';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { HTMLAttributes, KeyboardEvent } from 'react';
 
-import {
-  getFirstItem,
-  getLastItem,
-  getNextItem,
-  getPrevItem,
-} from '../../utils/list-navigation';
+import { getFirstItem, getLastItem, getNextItem, getPrevItem } from '@/utils';
 
 import { MenuBarItem } from './menu-bar-item';
 import { MenuBarSubmenu } from './menu-bar-submenu';

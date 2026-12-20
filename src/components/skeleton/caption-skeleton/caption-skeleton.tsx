@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import type { HTMLAttributes } from 'react';
 
-import { Caption } from '../../caption';
+import { Caption } from '@/components/caption';
 import { SkeletonProbe } from '../skeleton-probe';
 
 export type CaptionSkeletonProps = Omit<

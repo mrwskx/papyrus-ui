@@ -84,6 +84,7 @@ const DEV_FILES = [
   '**/*.{test,spec}.{ts,tsx}',
   '**/*.stories.{ts,tsx}',
   '**/test-utils.tsx',
+  'vitest.setup.ts',
   '**/*.d.ts',
 ];
 

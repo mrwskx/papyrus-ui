@@ -10,7 +10,7 @@ import type {
   ReactElement,
 } from 'react';
 
-import { MenuButton } from '../../menu-button';
+import { MenuButton } from '@/components/menu-button';
 import { MenuBarContext } from '../menu-bar.context';
 
 export interface MenuBarItemProps extends Omit<

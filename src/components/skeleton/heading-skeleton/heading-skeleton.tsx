@@ -1,8 +1,8 @@
 import cn from 'classnames';
 import type { HTMLAttributes } from 'react';
 
-import { Heading } from '../../heading';
-import type { HeadingProps } from '../../heading';
+import { Heading } from '@/components/heading';
+import type { HeadingProps } from '@/components/heading';
 import { SkeletonProbe } from '../skeleton-probe';
 
 export interface HeadingSkeletonProps

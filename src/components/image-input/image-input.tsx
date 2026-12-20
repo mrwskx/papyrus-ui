@@ -4,11 +4,10 @@
 import { FocusEventHandler, ReactNode } from 'react';
 import type { Accept } from 'react-dropzone';
 
-import type { FileOrUrl, MaybeMultiValue } from '../../types';
-import { useDropzoneUpload } from '../../utils/use-dropzone-upload';
-import { useId } from '../../utils/use-id';
-import { InputGroup } from '../input-group';
-import { UploadPreview } from '../upload-preview';
+import type { FileOrUrl, MaybeMultiValue } from '@/types';
+import { useDropzoneUpload, useId } from '@/hooks';
+import { InputGroup } from '@/components/input-group';
+import { UploadPreview } from '@/components/upload-preview';
 
 export interface ImageInputProps<
   Value = unknown,

@@ -13,9 +13,6 @@ import { configureAxe } from 'jest-axe';
 import { act } from 'react';
 import type { ReactElement } from 'react';
 
-import '@testing-library/jest-dom/vitest';
-import 'jest-axe/extend-expect';
-
 export type RenderFn<T = unknown> = (
   component: ReactElement,
   ...rest: never[]
@@ -32,9 +29,6 @@ export const axe = configureAxe({
     region: { enabled: false },
   },
 });
-
-// Mock window.HTMLElement.prototype.scrollIntoView to prevent test errors
-window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
 export {
   act,

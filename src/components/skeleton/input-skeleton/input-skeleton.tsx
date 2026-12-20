@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import type { HTMLAttributes } from 'react';
 
-import type { InputBoxProps } from '../../input-box';
+import type { InputBoxProps } from '@/components/input-box';
 import { Skeleton } from '../skeleton';
 
 export interface InputSkeletonProps

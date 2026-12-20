@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { render, screen, userEvent } from '../../utils/test-utils';
+import { render, screen, userEvent } from '@/utils/test-utils';
 
 import { ImageInput } from './image-input';
 

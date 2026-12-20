@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import type { HTMLAttributes } from 'react';
 
-import type { IconButtonProps } from '../../icon-button';
+import type { IconButtonProps } from '@/components/icon-button';
 import { Skeleton } from '../skeleton';
 
 export interface IconButtonSkeletonProps

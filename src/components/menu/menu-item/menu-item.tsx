@@ -9,8 +9,8 @@ import type {
   ReactElement,
 } from 'react';
 
-import { getNextItem, getPrevItem } from '../../../utils/list-navigation';
-import { MenuButton } from '../../menu-button';
+import { getNextItem, getPrevItem } from '@/utils';
+import { MenuButton } from '@/components/menu-button';
 import { MenuContext } from '../menu.context';
 
 export interface MenuItemProps extends AnchorHTMLAttributes<HTMLAnchorElement> {

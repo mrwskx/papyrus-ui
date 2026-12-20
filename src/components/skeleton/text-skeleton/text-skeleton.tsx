@@ -1,8 +1,8 @@
 import cn from 'classnames';
 import type { HTMLAttributes } from 'react';
 
-import { Text } from '../../text';
-import type { TextProps } from '../../text';
+import { Text } from '@/components/text';
+import type { TextProps } from '@/components/text';
 import { SkeletonProbe } from '../skeleton-probe';
 
 export interface TextSkeletonProps

@@ -47,6 +47,9 @@ function emitAssets(): Plugin {
 }
 
 export default defineConfig({
+  // `@/` is `src`, matching tsconfig.json `paths`. Builds rewrite it to relative
+  // paths, so it never reaches the published files.
+  resolve: { alias: { '@': resolve(__dirname, 'src') } },
   build: {
     lib: {
       entry: {
