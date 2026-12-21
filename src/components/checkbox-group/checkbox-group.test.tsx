@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@/utils/test-utils';
+import { axe, render, screen, fireEvent } from '@/utils/test-utils';
 import { Checkbox } from '@/components/checkbox';
 
 import { CheckboxGroup } from './checkbox-group';
@@ -15,6 +15,29 @@ describe('CheckboxGroup', () => {
         );
         expect(screen.getByLabelText('Label 1')).toBeInTheDocument();
         expect(screen.getByLabelText('Label 2')).toBeInTheDocument();
+      });
+
+      it('Then it should expose its label as the group name', () => {
+        render(
+          <CheckboxGroup label="Fruits" name="group1">
+            <Checkbox value="1">Label 1</Checkbox>
+            <Checkbox value="2">Label 2</Checkbox>
+          </CheckboxGroup>,
+        );
+        expect(
+          screen.getByRole('group', { name: 'Fruits' }),
+        ).toBeInTheDocument();
+      });
+
+      it('Then it should have no accessibility violations', async () => {
+        const { container } = render(
+          <CheckboxGroup label="Fruits" name="group1">
+            <Checkbox value="1">Label 1</Checkbox>
+            <Checkbox value="2">Label 2</Checkbox>
+          </CheckboxGroup>,
+        );
+        const results = await axe(container);
+        expect(results).toHaveNoViolations();
       });
 
       it('Then it should not check any checkbox by default when value is false', () => {

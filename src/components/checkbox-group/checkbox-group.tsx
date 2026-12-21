@@ -207,6 +207,7 @@ export const CheckboxGroup = forwardRef(
             direction === 'row' ? 'flex-row' : 'flex-col',
             block ? 'flex' : 'inline-flex',
           )}
+          role="group"
         >
           {Children.map(children, (child, idx) =>
             isValidElement<CheckboxProps & RefAttributes<HTMLInputElement>>(
