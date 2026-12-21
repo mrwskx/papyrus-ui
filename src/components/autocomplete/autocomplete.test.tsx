@@ -191,6 +191,17 @@ describe('Autocomplete', () => {
     });
   });
 
+  describe('Given an autocomplete with a `className`', () => {
+    describe('When it is rendered', () => {
+      it("Then it should apply the className to the root element and keep the input's own class", () => {
+        const { container } = render(<Autocomplete className="my-4" />);
+        expect(container.firstChild).toHaveClass('my-4');
+        expect(screen.getByRole('combobox')).toHaveClass('input-base');
+        expect(screen.getByRole('combobox')).not.toHaveClass('my-4');
+      });
+    });
+  });
+
   describe('Given an autocomplete with an open listbox', () => {
     const options = ['Apple', 'Banana', 'Cherry'];
 

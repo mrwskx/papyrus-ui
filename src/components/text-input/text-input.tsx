@@ -112,6 +112,7 @@ export interface TextInputProps extends Omit<
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
   (
     {
+      className,
       defaultValue,
       description,
       disabled,
@@ -182,6 +183,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 
     return (
       <InputGroup
+        className={className}
         description={description}
         htmlFor={inputId}
         invalid={invalid}

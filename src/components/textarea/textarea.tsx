@@ -96,6 +96,7 @@ export interface TextareaProps extends Omit<
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   (
     {
+      className,
       defaultValue,
       description,
       disabled,
@@ -120,6 +121,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <InputGroup
+        className={className}
         description={description}
         htmlFor={inputId}
         invalid={invalid}

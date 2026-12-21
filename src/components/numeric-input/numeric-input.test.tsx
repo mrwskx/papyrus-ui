@@ -84,6 +84,17 @@ describe('NumericInput', () => {
     });
   });
 
+  describe('Given the numeric-input component with a `className`', () => {
+    describe('When it is rendered', () => {
+      it("Then it should apply the className to the root element and keep the input's own class", () => {
+        const { container } = render(<NumericInput className="my-4" />);
+        expect(container.firstChild).toHaveClass('my-4');
+        expect(screen.getByRole('textbox')).toHaveClass('input-base');
+        expect(screen.getByRole('textbox')).not.toHaveClass('my-4');
+      });
+    });
+  });
+
   describe('Given the numeric-input component with the `value` prop', () => {
     describe('When it is rendered', () => {
       it('Then it should render with the value', () => {
