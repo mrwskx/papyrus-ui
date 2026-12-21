@@ -78,8 +78,8 @@ function processData(inputData, configurationOptions, additionalParameters) {
   wrap: false,
 };
 
-// a11y exception: the scrolling <pre> takes no focus, so a keyboard cannot
-// scroll it.
+// a11y exception until #295: the scrolling <pre> is no tab stop, so Safari's
+// keyboard users cannot scroll it.
 LongCode.parameters = {
   a11y: {
     config: {
