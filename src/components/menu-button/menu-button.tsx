@@ -87,6 +87,12 @@ function linkFamily(variant: MenuButtonVariant, selected?: boolean) {
   return variant === 'secondary' && selected ? 'muted' : 'layer';
 }
 
+// `option` is the only role `aria-selected` fits (WAI-ARIA); every other
+// role, `menuitem` included, exposes a selected row with `aria-current`.
+function menuButtonAriaCurrent(role: string, selected?: boolean) {
+  return role === 'option' || !selected ? undefined : 'page';
+}
+
 function linkTextClass(
   variant: MenuButtonVariant,
   {
@@ -210,8 +216,9 @@ export const MenuButton = forwardRef<HTMLAnchorElement, MenuButtonProps>(
     >
       <Element
         ref={ref}
+        aria-current={menuButtonAriaCurrent(role, selected)}
         aria-disabled={disabled}
-        aria-selected={selected}
+        aria-selected={role === 'option' ? selected : undefined}
         className={cn(
           collapsed
             ? linkCollapsedClasses
