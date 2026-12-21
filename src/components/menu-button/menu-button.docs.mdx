@@ -41,7 +41,7 @@ To restyle one MenuButton without changing the rest of the app, override the tok
 ## Accessibility
 
 - **List structure:** It renders an `<li role="none">` around an element with the `menuitem` role, so place it in a list with the `menu` role. Inside a listbox, pass `role="option"`, as Option does.
-- **States:** `disabled` sets `aria-disabled`.
+- **States:** `disabled` sets `aria-disabled`. `selected` sets `aria-current="page"`, since that is how a navigation menu exposes its current page; with `role="option"`, where `aria-selected` is the attribute its role supports, `selected` sets `aria-selected="true"` instead. An explicit `aria-current` passed to the row is kept as given.
 - **Keyboard:** Rows are links without `href` by default, so they take no focus of their own. Move focus between them from the component around them, or pass `href` for a row that navigates.
 
 ## API
