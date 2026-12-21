@@ -1,18 +1,18 @@
 'use client';
 
 import { cloneElement, isValidElement, useContext } from 'react';
-import type { HTMLProps, ReactElement } from 'react';
 
+import type { CloneableElement } from '@/types';
 import { PopoverContext } from '../popover.context';
 
-export interface DialogTriggerProps {
-  children: ReactElement;
+export interface PopoverTriggerProps {
+  children: CloneableElement;
 }
 
-export function PopoverTrigger({ children }: DialogTriggerProps) {
+export function PopoverTrigger({ children }: PopoverTriggerProps) {
   const { getReferenceProps, refs } = useContext(PopoverContext);
 
-  if (isValidElement<HTMLProps<Element>>(children)) {
+  if (isValidElement(children)) {
     return cloneElement(children, {
       ref: node => {
         refs.setReference(node);

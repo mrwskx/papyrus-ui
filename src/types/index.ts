@@ -1,4 +1,13 @@
+import type { ForwardedRef, HTMLAttributes, ReactElement } from 'react';
+
 export type Maybe<T> = T | null | undefined;
+
+// A single element a component clones to attach its own ref and props,
+// such as a Popover's trigger or floating panel. It must forward its ref.
+export type CloneableElement<
+  E extends HTMLElement = HTMLElement,
+  P = HTMLAttributes<E>,
+> = ReactElement<P & { ref?: ForwardedRef<E> }>;
 
 export type FileOrUrl = File | string;
 

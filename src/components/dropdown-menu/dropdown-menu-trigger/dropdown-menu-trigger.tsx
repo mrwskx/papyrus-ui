@@ -1,12 +1,12 @@
 'use client';
 
 import { cloneElement, isValidElement, useContext } from 'react';
-import type { HTMLProps, ReactElement } from 'react';
 
+import type { CloneableElement } from '@/types';
 import { DropdownMenuContext } from '../dropdown-menu.context';
 
 export interface DropdownMenuTriggerProps {
-  children: ReactElement;
+  children: CloneableElement;
 }
 
 export function DropdownMenuTrigger({ children }: DropdownMenuTriggerProps) {
@@ -17,7 +17,7 @@ export function DropdownMenuTrigger({ children }: DropdownMenuTriggerProps) {
     setActiveIndex(null);
   };
 
-  return isValidElement<HTMLProps<HTMLButtonElement>>(children)
+  return isValidElement(children)
     ? cloneElement(children, {
         ref: node => {
           refs.setReference(node);

@@ -1,23 +1,20 @@
 import { FloatingFocusManager, FloatingPortal } from '@floating-ui/react';
 import cn from 'classnames';
 import { cloneElement, useContext, version } from 'react';
-import type { ForwardedRef, HTMLAttributes, ReactElement } from 'react';
+import type { ForwardedRef } from 'react';
 import { Transition } from 'react-transition-group';
 
 import { useMergeRefs } from '@/hooks';
+import type { CloneableElement } from '@/types';
 import { getAncestorThemeScope } from '@/utils';
 import { PopoverContext } from '../popover.context';
-
-type PanelProps = HTMLAttributes<HTMLElement> & {
-  ref?: ForwardedRef<HTMLElement>;
-};
 
 export interface PopoverContentProps {
   /**
    * The floating panel, such as a `Surface`. It receives the floating ref, so it must forward its ref,
    * and it carries the panel's accessible name and other attributes itself.
    */
-  children: ReactElement<PanelProps>;
+  children: CloneableElement;
 }
 
 const TRANSITION_TIMEOUT = {
@@ -28,7 +25,7 @@ const TRANSITION_TIMEOUT = {
 
 // React 19 moved an element's ref into its props, and warns when it is read
 // from the element; React 18 keeps it on the element.
-function getElementRef(element: ReactElement<PanelProps>) {
+function getElementRef(element: CloneableElement) {
   return parseInt(version, 10) >= 19
     ? element.props.ref
     : (element as unknown as { ref?: ForwardedRef<HTMLElement> }).ref;
