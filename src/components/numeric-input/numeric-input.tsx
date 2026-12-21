@@ -166,6 +166,7 @@ export interface NumericInputProps extends Omit<
 export const NumericInput = forwardRef<HTMLInputElement, NumericInputProps>(
   (
     {
+      className,
       defaultValue,
       description,
       disabled,
@@ -203,6 +204,7 @@ export const NumericInput = forwardRef<HTMLInputElement, NumericInputProps>(
 
     return (
       <InputGroup
+        className={className}
         description={description}
         htmlFor={inputId}
         invalid={invalid}

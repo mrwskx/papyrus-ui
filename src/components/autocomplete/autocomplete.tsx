@@ -75,6 +75,11 @@ export interface AutocompleteProps<
   clearLabel?: string;
 
   /**
+   * The class name to be applied to the root element.
+   */
+  className?: string;
+
+  /**
    * The default value of the uncontrolled input.
    * This is used when the component is uncontrolled and does not have a `value` prop.
    */
@@ -299,6 +304,7 @@ export const Autocomplete = forwardRef(
     {
       autoFocus,
       clearLabel = 'Clear',
+      className,
       defaultValue,
       description,
       disabled,
@@ -557,6 +563,7 @@ export const Autocomplete = forwardRef(
 
     return (
       <InputGroup
+        className={className}
         description={description}
         htmlFor={inputId}
         invalid={invalid}

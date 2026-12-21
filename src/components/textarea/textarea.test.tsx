@@ -87,6 +87,17 @@ describe('Textarea', () => {
     });
   });
 
+  describe('Given the textarea component with a `className`', () => {
+    describe('When it is rendered', () => {
+      it("Then it should apply the className to the root element and keep the textarea's own class", () => {
+        const { container } = render(<Textarea className="my-4" />);
+        expect(container.firstChild).toHaveClass('my-4');
+        expect(screen.getByRole('textbox')).toHaveClass('textarea-base');
+        expect(screen.getByRole('textbox')).not.toHaveClass('my-4');
+      });
+    });
+  });
+
   describe('Given the textarea component with the `value` prop', () => {
     describe('When it is rendered', () => {
       it('Then it should render with the value', () => {

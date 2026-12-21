@@ -199,6 +199,7 @@ function toRawValue(value: string) {
 export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(
   (
     {
+      className,
       defaultValue,
       disabled,
       description,
@@ -281,6 +282,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(
 
     return (
       <InputGroup
+        className={className}
         description={description}
         htmlFor={inputId}
         invalid={invalid}
