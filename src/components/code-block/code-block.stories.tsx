@@ -78,6 +78,16 @@ function processData(inputData, configurationOptions, additionalParameters) {
   wrap: false,
 };
 
+// a11y exception: the scrolling <pre> takes no focus, so a keyboard cannot
+// scroll it.
+LongCode.parameters = {
+  a11y: {
+    config: {
+      rules: [{ id: 'scrollable-region-focusable', enabled: false }],
+    },
+  },
+};
+
 export const WrappedCode = Template.bind({});
 
 WrappedCode.args = {

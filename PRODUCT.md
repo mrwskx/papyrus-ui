@@ -32,7 +32,7 @@ Papyrus UI is a React UI kit of 40+ accessible components (form controls, menus,
 
 Fixed constraints that future work must preserve:
 
-- **WCAG 2.2 AA.** Every role pairing meets AA contrast in both themes: 4.5:1 for text, and 3:1 for control borders, the focus ring and checked controls. Components are checked with jest-axe and the Storybook a11y addon.
+- **WCAG 2.2 AA.** Every role pairing meets AA contrast in both themes: 4.5:1 for text, and 3:1 for control borders, the focus ring and checked controls. Every story is checked with axe in both themes in CI.
 - **Light and dark themes.** The page follows the system setting by default, and any element can be marked light or dark to set its own theme scope.
 - **Brand stays off components.** Brand textures appear only on brand surfaces, never inside components.
 
@@ -61,4 +61,4 @@ Terminology follows `CONTEXT.md`: base, shared and component tokens; instance ov
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA is required, with contrast verified in both the light and dark themes. Components must be keyboard-operable and pass jest-axe checks.
+WCAG 2.2 AA is required, with contrast verified in both the light and dark themes. Components must be keyboard-operable and their stories must pass axe in both themes.

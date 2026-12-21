@@ -153,6 +153,7 @@ export function Collapsed(args: MenuProps) {
   return (
     <>
       <IconButton
+        aria-label={collapsed ? 'Expand menu' : 'Collapse menu'}
         className="m-1"
         variant="secondary"
         onClick={() => {

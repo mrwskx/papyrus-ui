@@ -1,4 +1,4 @@
-import { axe, render, screen, userEvent, waitFor } from '@/utils/test-utils';
+import { render, screen, userEvent, waitFor } from '@/utils/test-utils';
 
 import { DropdownMenu } from './dropdown-menu';
 
@@ -207,29 +207,6 @@ describe('DropdownMenu', () => {
           expect(screen.queryByText('Edit')).not.toBeInTheDocument();
           expect(screen.getByText('Trigger')).toHaveFocus();
         });
-      });
-    });
-
-    describe('When the menu component is accessed using a screen reader', () => {
-      it('Then the menu should be accessible to screen readers, providing proper instructions and announcing menu items', async () => {
-        // Render the DropdownMenu component with multiple menu items
-        const { container } = render(
-          <DropdownMenu>
-            <DropdownMenu.Trigger>
-              <button type="button">Trigger</button>
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Content>
-              <DropdownMenu.Item>Edit</DropdownMenu.Item>
-              <DropdownMenu.Item>Share</DropdownMenu.Item>
-              <DropdownMenu.Item>Delete</DropdownMenu.Item>
-            </DropdownMenu.Content>
-          </DropdownMenu>,
-        );
-
-        // Perform accessibility audit
-        const results = await axe(container);
-        // Assert no accessibility violations
-        expect(results).toHaveNoViolations();
       });
     });
   });

@@ -1,4 +1,4 @@
-import { axe, render, screen, fireEvent } from '@/utils/test-utils';
+import { render, screen, fireEvent } from '@/utils/test-utils';
 
 import { Range } from './range';
 
@@ -112,17 +112,6 @@ describe('Range', () => {
         const input = screen.getByLabelText('Volume');
         expect(input).toBe(screen.getByRole('slider'));
         expect(input).toHaveAttribute('id', 'volume');
-      });
-    });
-  });
-
-  describe('Given a labelled range component', () => {
-    describe('When it is checked for accessibility violations', () => {
-      it('Then it should have no violations', async () => {
-        const { container } = render(<Range label="Volume" />);
-
-        const results = await axe(container);
-        expect(results).toHaveNoViolations();
       });
     });
   });

@@ -32,7 +32,7 @@ export default {
 };
 
 export function Basic(args: IconButtonProps) {
-  return <IconButton {...args} />;
+  return <IconButton {...args} aria-label="Like" />;
 }
 
 export function Variants(args: IconButtonProps) {
@@ -75,7 +75,7 @@ export function Sizes(args: IconButtonProps) {
 Sizes.decorators = [frame('flex flex-wrap items-center gap-4')];
 
 export function Rounded(args: IconButtonProps) {
-  return <IconButton {...args} rounded />;
+  return <IconButton {...args} aria-label="Like" rounded />;
 }
 
 export function WithAvatar(args: IconButtonProps) {

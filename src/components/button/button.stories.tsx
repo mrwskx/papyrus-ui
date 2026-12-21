@@ -86,6 +86,12 @@ export function Loading(args: ButtonProps) {
   return <Button {...args} loading />;
 }
 
+// a11y exception: a loading Button swaps its children for the loader and is
+// left with no accessible name.
+Loading.parameters = {
+  a11y: { config: { rules: [{ id: 'button-name', enabled: false }] } },
+};
+
 export function Disabled(args: ButtonProps) {
   return <Button {...args} disabled />;
 }

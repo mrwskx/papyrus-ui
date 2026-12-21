@@ -57,7 +57,13 @@ jobs:
         run: pnpm tsx scripts/check-design-sync/index.ts origin/main
 
       - name: Run unit tests
-        run: pnpm vitest run --coverage
+        run: pnpm vitest run --project unit --coverage
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run story checks
+        run: pnpm vitest run --project storybook
 
       - name: Upload results to Codecov
         uses: codecov/codecov-action@v5

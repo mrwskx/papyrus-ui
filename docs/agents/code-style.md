@@ -78,6 +78,10 @@ expect(screen.getByText('Link')).toHaveClass('custom-link-class');
 Logic whose only observable is a style fall outside a unit test — stories cover
 it, no class string stand in.
 
+A component test doesn't run axe on a render a story shows: every story runs
+axe in light and dark in CI (the `storybook` project in `vitest.config.ts`), so
+a state that needs the check gets a story instead.
+
 Older assertion fix on next touch of its file — no sweep.
 
 ## Storybook docs

@@ -1,4 +1,4 @@
-import { axe, render, screen, userEvent } from '@/utils/test-utils';
+import { render, screen, userEvent } from '@/utils/test-utils';
 
 import { Select } from './select';
 
@@ -208,22 +208,6 @@ describe('Select', () => {
         const select = screen.getByLabelText('Favorite number');
         expect(select).toBe(screen.getByRole('combobox'));
         expect(select).toHaveAttribute('id', 'favorite-number');
-      });
-    });
-  });
-
-  describe('Given a labelled select component', () => {
-    describe('When it is checked for accessibility violations', () => {
-      it('Then it should have no violations', async () => {
-        const { container } = render(
-          <Select label="Favorite number">
-            <option value="1">Option 1</option>
-            <option value="2">Option 2</option>
-          </Select>,
-        );
-
-        const results = await axe(container);
-        expect(results).toHaveNoViolations();
       });
     });
   });
