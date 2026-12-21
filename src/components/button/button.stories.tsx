@@ -1,6 +1,8 @@
 import { startCase, upperCase } from 'lodash';
 import { BiSolidLike } from 'react-icons/bi';
 
+import { Surface } from '@/components/surface';
+
 import { frame } from '../../../.storybook/utils';
 import { Button } from './button';
 import type { ButtonProps, ButtonSize, ButtonVariant } from './button';
@@ -42,11 +44,9 @@ export function Variants(args: ButtonProps) {
             {startCase(variant)}
           </Button>
         ))}
-      <div className="bg-emphasis p-2">
-        <Button {...args} variant="ghost">
-          Ghost
-        </Button>
-      </div>
+      <Surface className="p-2" variant="emphasis">
+        <Button {...args}>Ghost</Button>
+      </Surface>
     </>
   );
 }

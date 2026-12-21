@@ -1,3 +1,5 @@
+import { createRef } from 'react';
+
 import { render, screen, userEvent, waitFor } from '@/utils/test-utils';
 
 import { Popover } from './popover';
@@ -161,7 +163,7 @@ describe('Popover', () => {
         await userEvent.click(screen.getByText('Trigger'));
 
         await waitFor(() => {
-          expect(screen.getByText('Content').parentElement).toHaveClass('dark');
+          expect(screen.getByText('Content')).toHaveClass('dark');
         });
       });
     });
@@ -186,9 +188,7 @@ describe('Popover', () => {
         await userEvent.click(screen.getByText('Trigger'));
 
         await waitFor(() => {
-          expect(screen.getByText('Content').parentElement).toHaveClass(
-            'light',
-          );
+          expect(screen.getByText('Content')).toHaveClass('light');
         });
       });
     });
@@ -211,7 +211,7 @@ describe('Popover', () => {
         await userEvent.click(screen.getByText('Trigger'));
 
         await waitFor(() => {
-          const content = screen.getByText('Content').parentElement;
+          const content = screen.getByText('Content');
           expect(content).not.toHaveClass('light');
           expect(content).not.toHaveClass('dark');
         });
@@ -243,6 +243,44 @@ describe('Popover', () => {
         await waitFor(() => {
           expect(onOpenChange).toHaveBeenCalledWith(false);
         });
+      });
+    });
+  });
+
+  describe('Given a popover.Content child with its own ref, handler, `className` and `style`', () => {
+    describe('When the popover is open', () => {
+      it('Then the child should be the floating element and keep its own props', async () => {
+        const ref = createRef<HTMLDivElement>();
+        const onPointerDown = vi.fn();
+
+        render(
+          <Popover defaultIsOpen role="dialog">
+            <Popover.Trigger>
+              <button type="button">Trigger</button>
+            </Popover.Trigger>
+            <Popover.Content>
+              <div
+                ref={ref}
+                aria-label="Details"
+                className="custom-panel"
+                style={{ color: 'red' }}
+                onPointerDown={onPointerDown}
+              >
+                Content
+              </div>
+            </Popover.Content>
+          </Popover>,
+        );
+
+        const panel = await screen.findByRole('dialog', { name: 'Details' });
+
+        await userEvent.click(panel);
+
+        expect(panel).toHaveTextContent('Content');
+        expect(ref.current).toBe(panel);
+        expect(panel).toHaveClass('custom-panel');
+        expect(panel).toHaveStyle({ color: 'rgb(255, 0, 0)', top: '0px' });
+        expect(onPointerDown).toHaveBeenCalledOnce();
       });
     });
   });

@@ -112,20 +112,22 @@ export function Tooltip({
       trigger={trigger}
     >
       <Popover.Trigger>{children}</Popover.Trigger>
-      <Popover.Content
-        className={cn(
-          'min-h-7 w-max max-w-tooltip rounded-tooltip bg-inverse px-2 py-1 shadow-popover',
-          className,
-        )}
-      >
-        <Text as="div" className="text-inverse" size="sm">
-          {title}
-        </Text>
-        <Popover.Arrow
-          className="fill-inverse"
-          height={ARROW_HEIGHT}
-          width={ARROW_WIDTH}
-        />
+      <Popover.Content>
+        <div
+          className={cn(
+            'min-h-7 w-max max-w-tooltip rounded-tooltip bg-inverse px-2 py-1 shadow-popover',
+            className,
+          )}
+        >
+          <Text as="div" className="text-inverse" size="sm">
+            {title}
+          </Text>
+          <Popover.Arrow
+            className="fill-inverse"
+            height={ARROW_HEIGHT}
+            width={ARROW_WIDTH}
+          />
+        </div>
       </Popover.Content>
     </Popover>
   );

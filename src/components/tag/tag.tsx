@@ -12,6 +12,7 @@ import type {
 import { BiX } from 'react-icons/bi';
 
 import { Icon } from '@/components/icon';
+import { useSurfaceVariant } from '@/components/surface';
 
 export type TagSize = 'sm' | 'md' | 'lg';
 
@@ -30,6 +31,11 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
   icon?: ReactNode;
   rounded?: boolean;
   size?: TagSize;
+  /**
+   * The visual variant.
+   *
+   * @default 'primary', or 'ghost' inside a `Surface` with `variant="emphasis"`
+   */
   variant?: TagVariant;
   onClick?: MouseEventHandler;
   onRemove?: () => void;
@@ -154,7 +160,7 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
       role,
       size = 'md',
       tabIndex,
-      variant = 'primary',
+      variant: variantProp,
       onClick,
       onKeyDown,
       onRemove,
@@ -163,6 +169,8 @@ export const Tag = forwardRef<HTMLDivElement, TagProps>(
     },
     ref,
   ) => {
+    const inEmphasis = useSurfaceVariant() === 'emphasis';
+    const variant = variantProp ?? (inEmphasis ? 'ghost' : 'primary');
     const isInteractive = Boolean(onClick ?? onRemove);
 
     const handleClick = (e: MouseEvent) => !disabled && onClick?.(e);

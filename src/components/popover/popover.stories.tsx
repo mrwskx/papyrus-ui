@@ -2,6 +2,7 @@ import type { Meta, StoryFn } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import { Button } from '@/components/button';
+import { Surface } from '@/components/surface';
 import { Text } from '@/components/text';
 
 import { Popover } from './popover';
@@ -20,20 +21,18 @@ const meta: Meta<PopoverProps> = {
 const ARROW_WIDTH = 12;
 const ARROW_HEIGHT = 6;
 
-// Popover.Content is unstyled: callers give it the overlay role with tokens.
-const contentClasses =
-  'w-max max-w-64 rounded-floating border border-default bg-overlay p-3 text-default shadow-popover';
-
 const Template: StoryFn<PopoverProps> = function Template(args) {
   return (
     <Popover {...args}>
       <Popover.Trigger>
         <Button>Open popover</Button>
       </Popover.Trigger>
-      <Popover.Content className={contentClasses}>
-        <Text as="div" size="sm">
-          Popovers hold content that relates to the element that opens them.
-        </Text>
+      <Popover.Content>
+        <Surface className="w-max max-w-64 p-3" variant="overlay">
+          <Text as="div" size="sm">
+            Popovers hold content that relates to the element that opens them.
+          </Text>
+        </Surface>
       </Popover.Content>
     </Popover>
   );
@@ -68,10 +67,12 @@ export function OpenControlled(args: PopoverProps) {
           {isOpen ? 'Close popover' : 'Open popover'}
         </Button>
       </Popover.Trigger>
-      <Popover.Content className={contentClasses}>
-        <Text as="div" size="sm">
-          This popover opens and closes through its isOpen prop.
-        </Text>
+      <Popover.Content>
+        <Surface className="w-max max-w-64 p-3" variant="overlay">
+          <Text as="div" size="sm">
+            This popover opens and closes through its isOpen prop.
+          </Text>
+        </Surface>
       </Popover.Content>
     </Popover>
   );
@@ -86,15 +87,17 @@ export function WithArrow(args: PopoverProps) {
       <Popover.Trigger>
         <Button>Open popover</Button>
       </Popover.Trigger>
-      <Popover.Content className="w-max max-w-64 rounded-tooltip bg-inverse px-3 py-2 shadow-popover">
-        <Text as="div" className="text-inverse" size="sm">
-          The arrow points at the trigger and follows the placement.
-        </Text>
-        <Popover.Arrow
-          className="fill-inverse"
-          height={ARROW_HEIGHT}
-          width={ARROW_WIDTH}
-        />
+      <Popover.Content>
+        <Surface className="w-max max-w-64 p-3" variant="overlay">
+          <Text as="div" size="sm">
+            The arrow points at the trigger and follows the placement.
+          </Text>
+          <Popover.Arrow
+            className="fill-overlay"
+            height={ARROW_HEIGHT}
+            width={ARROW_WIDTH}
+          />
+        </Surface>
       </Popover.Content>
     </Popover>
   );

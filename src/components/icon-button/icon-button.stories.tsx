@@ -2,6 +2,7 @@ import { startCase } from 'lodash';
 import { BiSolidLike } from 'react-icons/bi';
 
 import { Avatar } from '@/components/avatar';
+import { Surface } from '@/components/surface';
 import { frame } from '../../../.storybook/utils';
 
 import { IconButton } from './icon-button';
@@ -47,13 +48,9 @@ export function Variants(args: IconButtonProps) {
             variant={variant}
           />
         ))}
-      <div className="bg-emphasis p-2">
-        <IconButton
-          {...args}
-          title="Ghost variant IconButton"
-          variant="ghost"
-        />
-      </div>
+      <Surface className="p-2" variant="emphasis">
+        <IconButton {...args} title="Ghost variant IconButton" />
+      </Surface>
     </>
   );
 }

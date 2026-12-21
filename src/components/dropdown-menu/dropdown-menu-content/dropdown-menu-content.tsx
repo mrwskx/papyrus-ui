@@ -11,7 +11,7 @@ import type { HTMLAttributes } from 'react';
 import { Transition } from 'react-transition-group';
 
 import { getAncestorThemeScope } from '@/utils';
-import { Listbox } from '@/components/listbox';
+import { Surface } from '@/components/surface';
 import { DropdownMenuContext } from '../dropdown-menu.context';
 
 export interface DropdownMenuContentProps extends HTMLAttributes<HTMLDivElement> {
@@ -62,17 +62,24 @@ export function DropdownMenuContent({
               modal={false}
               returnFocus={returnFocus}
             >
-              <Listbox
+              <Surface
                 ref={node => {
                   refs.setFloating(node);
                 }}
-                className={cn(themeScope, 'max-h-80 max-w-xs', className)}
+                as="ul"
+                className={cn(
+                  'flex flex-col gap-1 p-1.5 overflow-x-hidden overflow-y-auto hide-scrollbar text-default opacity-0 transition focus:outline-none',
+                  status === 'entered' && 'opacity-100',
+                  themeScope,
+                  'max-h-80 max-w-xs',
+                  className,
+                )}
                 style={{ ...floatingStyles, ...style }}
-                visible={status === 'entered'}
+                variant="overlay"
                 {...getFloatingProps(props)}
               >
                 {children}
-              </Listbox>
+              </Surface>
             </FloatingFocusManager>
           </FloatingPortal>
         )}

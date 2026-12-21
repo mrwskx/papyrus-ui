@@ -10,6 +10,7 @@ import {
 } from 'react-icons/bi';
 
 import { Divider } from '@/components/divider';
+import { Surface } from '@/components/surface';
 import { frame } from '../../../.storybook/utils';
 
 import { MenuBar } from './menu-bar';
@@ -22,9 +23,6 @@ const sizes: MenuBarProps['size'][] = ['sm', 'md', 'lg'];
 export default {
   title: 'Navigation/MenuBar',
   component: MenuBar,
-  args: {
-    variant: 'primary',
-  },
 };
 
 const items = [
@@ -98,11 +96,9 @@ export function Variant(args: MenuBarProps) {
             {items}
           </MenuBar>
         ))}
-      <div className="bg-emphasis p-2">
-        <MenuBar {...args} variant="ghost">
-          {items}
-        </MenuBar>
-      </div>
+      <Surface className="p-2" variant="emphasis">
+        <MenuBar {...args}>{items}</MenuBar>
+      </Surface>
     </>
   );
 }

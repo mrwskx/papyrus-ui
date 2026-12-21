@@ -53,6 +53,10 @@ _Avoid_: surface, card color, elevated
 A surface that floats above the page, such as a dialog, a listbox or a popover.
 _Avoid_: surface, popup, floating surface
 
+**Surface** (component):
+The component that renders one region in a surface role or as an emphasis region, with the fill, shadow, border and radius that role pairs. The word names the component only: a region is canvas, sunken, raised or overlay, never "a surface".
+_Avoid_: card, box, container
+
 **Emphasis region**:
 A part of the layout filled with the emphasis color, such as an accent sidebar or top bar, where controls use their ghost variant.
 _Avoid_: accent surface, accent area, dark section

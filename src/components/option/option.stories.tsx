@@ -1,6 +1,6 @@
 import type { Meta } from '@storybook/react-vite';
 
-import { Listbox } from '@/components/listbox';
+import { Surface } from '@/components/surface';
 
 import { Option } from './option';
 import type { OptionProps } from './option';
@@ -12,7 +12,13 @@ const meta: Meta = {
 
 export function Basic(args: OptionProps) {
   return (
-    <Listbox aria-label="Plan" className="w-56" role="listbox">
+    <Surface
+      aria-label="Plan"
+      as="ul"
+      className="flex w-56 flex-col gap-1 p-1.5"
+      role="listbox"
+      variant="overlay"
+    >
       <Option {...args} selected>
         Free
       </Option>
@@ -22,7 +28,7 @@ export function Basic(args: OptionProps) {
       <Option {...args} disabled>
         Enterprise
       </Option>
-    </Listbox>
+    </Surface>
   );
 }
 

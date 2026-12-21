@@ -1,16 +1,16 @@
 import { cloneElement, isValidElement, useContext } from 'react';
-import type { HTMLProps, ReactElement } from 'react';
 
+import type { CloneableElement } from '@/types';
 import { DialogContext } from '../dialog.context';
 
 export interface DialogTriggerProps {
-  children: ReactElement;
+  children: CloneableElement;
 }
 
 export function DialogTrigger({ children }: DialogTriggerProps) {
   const { getReferenceProps, refs } = useContext(DialogContext);
 
-  if (isValidElement<HTMLProps<HTMLButtonElement>>(children)) {
+  if (isValidElement(children)) {
     return cloneElement(children, {
       ref: node => {
         refs.setReference(node);

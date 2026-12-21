@@ -9,6 +9,7 @@ import type {
 
 import type { AvatarProps } from '@/components/avatar';
 import { Icon } from '@/components/icon';
+import { useSurfaceVariant } from '@/components/surface';
 
 export type IconButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -46,6 +47,8 @@ export interface IconButtonProps
 
   /**
    * The visual variant of the icon-button.
+   *
+   * @default 'primary', or 'ghost' inside a `Surface` with `variant="emphasis"`
    */
   variant?: IconButtonVariant;
 
@@ -150,48 +153,53 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(
       rounded,
       size = 'md',
       type,
-      variant = 'primary',
+      variant: variantProp,
       className,
       disabled,
       children,
       ...elemProps
     },
     ref,
-  ) => (
-    <Element
-      {...elemProps}
-      ref={ref}
-      className={cn(
-        baseStyles,
-        sizeMap[size],
-        !avatar && variantStyles[variant],
-        avatar && avatarStyles,
-        avatar && !disabled && avatarInteractiveStyles,
-        avatar && 'rounded-pill',
-        !avatar && (rounded ? 'rounded-pill' : 'rounded-control'),
-        className,
-      )}
-      disabled={disabled}
-      type={Element === 'button' && type == null ? 'button' : type}
-    >
-      {avatar &&
-        isValidElement<AvatarProps>(avatar) &&
-        cloneElement(avatar, {
-          className: cn(
-            disabled && avatarChildenDisabledStyles,
-            avatar.props.className,
-          ),
-          style: {
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-          },
-        })}
+  ) => {
+    const inEmphasis = useSurfaceVariant() === 'emphasis';
+    const variant = variantProp ?? (inEmphasis ? 'ghost' : 'primary');
 
-      {!avatar && <Icon className={cn(iconSizeMap[size])}>{children}</Icon>}
-    </Element>
-  ),
+    return (
+      <Element
+        {...elemProps}
+        ref={ref}
+        className={cn(
+          baseStyles,
+          sizeMap[size],
+          !avatar && variantStyles[variant],
+          avatar && avatarStyles,
+          avatar && !disabled && avatarInteractiveStyles,
+          avatar && 'rounded-pill',
+          !avatar && (rounded ? 'rounded-pill' : 'rounded-control'),
+          className,
+        )}
+        disabled={disabled}
+        type={Element === 'button' && type == null ? 'button' : type}
+      >
+        {avatar &&
+          isValidElement<AvatarProps>(avatar) &&
+          cloneElement(avatar, {
+            className: cn(
+              disabled && avatarChildenDisabledStyles,
+              avatar.props.className,
+            ),
+            style: {
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+            },
+          })}
+
+        {!avatar && <Icon className={cn(iconSizeMap[size])}>{children}</Icon>}
+      </Element>
+    );
+  },
 );
 
 IconButton.displayName = 'IconButton';

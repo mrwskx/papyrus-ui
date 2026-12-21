@@ -13,6 +13,7 @@ import cn from 'classnames';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { HTMLAttributes, KeyboardEvent } from 'react';
 
+import { useSurfaceVariant } from '@/components/surface';
 import { getFirstItem, getLastItem, getNextItem, getPrevItem } from '@/utils';
 
 import { MenuBarItem } from './menu-bar-item';
@@ -25,6 +26,11 @@ export interface MenuBarProps extends HTMLAttributes<HTMLUListElement> {
   block?: boolean;
   collapsed?: boolean;
   size?: MenuBarSize;
+  /**
+   * The visual variant.
+   *
+   * @default 'primary', or 'ghost' inside a `Surface` with `variant="emphasis"`
+   */
   variant?: MenuBarVariant;
 }
 
@@ -32,10 +38,12 @@ function MenuBarComponent({
   block = false,
   collapsed = false,
   size = 'md',
-  variant = 'primary',
+  variant: variantProp,
   children,
   ...props
 }: MenuBarProps) {
+  const inEmphasis = useSurfaceVariant() === 'emphasis';
+  const variant = variantProp ?? (inEmphasis ? 'ghost' : 'primary');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const elementsRef = useRef<(HTMLElement | null)[]>([]);
   const labelsRef = useRef<string[]>([]);

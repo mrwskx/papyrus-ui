@@ -10,6 +10,7 @@ import {
 } from 'react';
 import type { HTMLAttributes, KeyboardEvent } from 'react';
 
+import { useSurfaceVariant } from '@/components/surface';
 import type { Maybe } from '@/types';
 import { getFirstItem, getLastItem } from '@/utils';
 
@@ -23,6 +24,11 @@ import { Submenu } from './submenu';
 export interface MenuProps extends HTMLAttributes<HTMLUListElement> {
   collapsed?: boolean;
   size?: MenuSize;
+  /**
+   * The visual variant.
+   *
+   * @default 'primary', or 'ghost' inside a `Surface` with `variant="emphasis"`
+   */
   variant?: MenuVariant;
   onCollapsedChange?: (collapsed: boolean) => void;
 }
@@ -30,13 +36,15 @@ export interface MenuProps extends HTMLAttributes<HTMLUListElement> {
 function MenuComponent({
   collapsed = false,
   size = 'md',
-  variant = 'primary',
+  variant: variantProp,
   children,
   className,
   onCollapsedChange,
   onKeyDown,
   ...props
 }: MenuProps) {
+  const inEmphasis = useSurfaceVariant() === 'emphasis';
+  const variant = variantProp ?? (inEmphasis ? 'ghost' : 'primary');
   const [activeIndex, setActiveIndex] = useState<Maybe<number>>(null);
   const menuRef = useRef<HTMLUListElement>(null);
 

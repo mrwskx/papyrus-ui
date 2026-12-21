@@ -57,7 +57,9 @@ Code outside a folder imports its modules through the folder's `index.ts`, which
 
 Code in `src` reaches another folder through `@/`, the alias for `src`: `@/utils`, `@/hooks`, `@/components/button`. A `../` stays inside a component's own folder, and bare `@`, the library's public entry, is never imported from `src`.
 
-React hooks live in `src/hooks` and other helpers in `src/utils`. Test helpers live in `src/utils/test-utils.tsx`, as in [Testing Library's setup](https://testing-library.com/docs/react-testing-library/setup#custom-render): tests import the file directly, and the `src/utils` barrel leaves it out, so library code never imports a test dependency. Setup every test needs, such as matchers, goes in `vitest.setup.ts`.
+React hooks live in `src/hooks` and other helpers in `src/utils`, except a hook that reads one component's context, which lives beside that context.
+
+A component's React context never leaves its folder. Its `index.ts` exports a hook that returns what other code needs from it, such as `useSurfaceVariant`, and never the context object: everything a barrel exports reaches the library's public API, and a hook lets the context change behind it. Test helpers live in `src/utils/test-utils.tsx`, as in [Testing Library's setup](https://testing-library.com/docs/react-testing-library/setup#custom-render): tests import the file directly, and the `src/utils` barrel leaves it out, so library code never imports a test dependency. Setup every test needs, such as matchers, goes in `vitest.setup.ts`.
 
 ## Component tests
 

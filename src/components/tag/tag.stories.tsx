@@ -2,6 +2,8 @@ import type { StoryFn } from '@storybook/react-vite';
 import { capitalize, toUpper } from 'lodash';
 import { BiCheck, BiStar, BiTag } from 'react-icons/bi';
 
+import { Surface } from '@/components/surface';
+
 import { frame } from '../../../.storybook/utils';
 import { Tag } from './tag';
 import type { TagProps, TagSize, TagVariant } from './tag';
@@ -58,11 +60,9 @@ export function Variants(args: TagProps) {
             {capitalize(variant)}
           </Tag>
         ))}
-      <div className="bg-emphasis p-2">
-        <Tag {...args} variant="ghost">
-          Ghost
-        </Tag>
-      </div>
+      <Surface className="p-2" variant="emphasis">
+        <Tag {...args}>Ghost</Tag>
+      </Surface>
     </>
   );
 }
@@ -133,11 +133,11 @@ export function AllVariantsWithIcons(args: TagProps) {
             {toUpper(variant)}
           </Tag>
         ))}
-      <div className="bg-emphasis p-2">
-        <Tag {...args} icon={<BiCheck />} variant="ghost">
+      <Surface className="p-2" variant="emphasis">
+        <Tag {...args} icon={<BiCheck />}>
           GHOST
         </Tag>
-      </div>
+      </Surface>
     </>
   );
 }

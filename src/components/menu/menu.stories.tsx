@@ -13,6 +13,7 @@ import {
 } from 'react-icons/bi';
 
 import { IconButton } from '@/components/icon-button';
+import { Surface } from '@/components/surface';
 import { frame } from '../../../.storybook/utils';
 
 import { Menu } from './menu';
@@ -25,9 +26,6 @@ const sizes: MenuProps['size'][] = ['sm', 'md', 'lg'];
 export default {
   title: 'Navigation/Menu',
   component: Menu,
-  args: {
-    variant: 'primary',
-  },
 };
 
 // Menu numbers its direct children, so the items stay an array, not a fragment.
@@ -97,11 +95,9 @@ export function Variant(args: MenuProps) {
             {items}
           </Menu>
         ))}
-      <div className="bg-emphasis p-2">
-        <Menu {...args} variant="ghost">
-          {items}
-        </Menu>
-      </div>
+      <Surface className="p-2" variant="emphasis">
+        <Menu {...args}>{items}</Menu>
+      </Surface>
     </>
   );
 }
