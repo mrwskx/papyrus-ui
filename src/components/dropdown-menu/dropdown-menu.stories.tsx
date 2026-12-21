@@ -25,7 +25,7 @@ export function Basic(args: DropdownMenuProps) {
   return (
     <DropdownMenu {...args}>
       <DropdownMenu.Trigger>
-        <IconButton>
+        <IconButton aria-label="More actions">
           <BiDotsVerticalRounded />
         </IconButton>
       </DropdownMenu.Trigger>
@@ -76,7 +76,7 @@ export function WithDescriptions(args: DropdownMenuProps) {
   return (
     <DropdownMenu {...args}>
       <DropdownMenu.Trigger>
-        <IconButton>
+        <IconButton aria-label="More actions">
           <BiDotsVerticalRounded />
         </IconButton>
       </DropdownMenu.Trigger>

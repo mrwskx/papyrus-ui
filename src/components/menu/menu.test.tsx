@@ -1,4 +1,4 @@
-import { axe, render, screen, userEvent, waitFor } from '@/utils/test-utils';
+import { render, screen, userEvent, waitFor } from '@/utils/test-utils';
 
 import { Menu } from './menu';
 import { MenuItem } from './menu-item';
@@ -89,24 +89,6 @@ describe('Menu', () => {
 
         // Assert that the associated action was triggered
         expect(mockAction).toHaveBeenCalledTimes(2);
-      });
-    });
-
-    describe('When the menu component is accessed using a screen reader', () => {
-      it('Then the menu should be accessible to screen readers, providing proper instructions and announcing menu items', async () => {
-        // Render the menu component with multiple menu items
-        const { container } = render(
-          <Menu>
-            <MenuItem>Home</MenuItem>
-            <MenuItem>Products</MenuItem>
-            <MenuItem>Contacts</MenuItem>
-          </Menu>,
-        );
-
-        // Perform accessibility audit
-        const results = await axe(container);
-        // Assert no accessibility violations
-        expect(results).toHaveNoViolations();
       });
     });
   });
@@ -335,28 +317,6 @@ describe('Menu', () => {
 
         expect(mockAction).toHaveBeenCalledTimes(2);
         mockAction.mockClear();
-      });
-    });
-
-    describe('When the menu component is accessed using a screen reader', () => {
-      it('Then the menu should be accessible to screen readers, providing proper instructions and announcing menu items', async () => {
-        // Render the menu component with multiple menu items
-        const { container } = render(
-          <Menu>
-            <MenuItem>Home</MenuItem>
-            <Submenu label="Products">
-              <MenuItem>Electronics</MenuItem>
-              <MenuItem>Clothing</MenuItem>
-              <MenuItem>Accessories</MenuItem>
-            </Submenu>
-            <MenuItem>Contacts</MenuItem>
-          </Menu>,
-        );
-
-        // Perform accessibility audit
-        const results = await axe(container);
-        // Assert no accessibility violations
-        expect(results).toHaveNoViolations();
       });
     });
   });

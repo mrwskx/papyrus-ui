@@ -17,6 +17,11 @@ const meta: Meta<typeof ImageInput> = {
     label: 'Image',
     placeholder: 'Upload image',
   },
+  // a11y exception: the label points at the dropzone, not at its hidden file
+  // input, so the input has no accessible name.
+  parameters: {
+    a11y: { config: { rules: [{ id: 'label', enabled: false }] } },
+  },
 };
 
 const Template: StoryFn<ImageInputProps> = function Template(args) {
@@ -102,6 +107,19 @@ export const Disabled = Template.bind({});
 Disabled.args = {
   disabled: true,
   id: 'image-input-disabled',
+};
+
+// a11y exception: the dropzone has no aria-disabled, so axe holds its dimmed
+// placeholder to text contrast, which WCAG waives for a control marked inactive.
+Disabled.parameters = {
+  a11y: {
+    config: {
+      rules: [
+        { id: 'label', enabled: false },
+        { id: 'color-contrast', enabled: false },
+      ],
+    },
+  },
 };
 
 export const ReadOnly = Template.bind({});

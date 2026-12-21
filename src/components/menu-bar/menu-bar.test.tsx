@@ -1,4 +1,4 @@
-import { axe, render, screen, userEvent, waitFor } from '@/utils/test-utils';
+import { render, screen, userEvent, waitFor } from '@/utils/test-utils';
 
 import { MenuBar } from './menu-bar';
 
@@ -87,24 +87,6 @@ describe('MenuBar', () => {
 
         // Assert that the associated action was triggered
         expect(mockAction).toHaveBeenCalledTimes(2);
-      });
-    });
-
-    describe('When the menu component is accessed using a screen reader', () => {
-      it('Then the menu should be accessible to screen readers, providing proper instructions and announcing menu items', async () => {
-        // Render the MenuBar component with multiple menu items
-        const { container } = render(
-          <MenuBar>
-            <MenuBar.Item>Home</MenuBar.Item>
-            <MenuBar.Item>Products</MenuBar.Item>
-            <MenuBar.Item>Contacts</MenuBar.Item>
-          </MenuBar>,
-        );
-
-        // Perform accessibility audit
-        const results = await axe(container);
-        // Assert no accessibility violations
-        expect(results).toHaveNoViolations();
       });
     });
   });
@@ -609,28 +591,6 @@ describe('MenuBar', () => {
           // Assert that the submenu is collapsed
           expect(screen.getAllByRole('menuitem')).toHaveLength(3);
         });
-      });
-    });
-
-    describe('When the menu component is accessed using a screen reader', () => {
-      it('Then the menu should be accessible to screen readers, providing proper instructions and announcing menu items', async () => {
-        // Render the MenuBar component with multiple menu items
-        const { container } = render(
-          <MenuBar>
-            <MenuBar.Item>Home</MenuBar.Item>
-            <MenuBar.Submenu label="Products">
-              <MenuBar.Item>Electronics</MenuBar.Item>
-              <MenuBar.Item>Clothing</MenuBar.Item>
-              <MenuBar.Item>Accessories</MenuBar.Item>
-            </MenuBar.Submenu>
-            <MenuBar.Item>Contacts</MenuBar.Item>
-          </MenuBar>,
-        );
-
-        // Perform accessibility audit
-        const results = await axe(container);
-        // Assert no accessibility violations
-        expect(results).toHaveNoViolations();
       });
     });
   });

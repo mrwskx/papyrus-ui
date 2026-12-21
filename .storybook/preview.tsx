@@ -23,6 +23,8 @@ const preview: Preview = {
   parameters: {
     layout: 'centered',
     viewMode: 'docs',
+    // A violation fails the story's test, not only the a11y panel.
+    a11y: { test: 'error' },
     darkMode: {
       light: theme,
       dark: darkTheme,
