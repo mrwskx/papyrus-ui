@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T15:32:19Z",
+  "generatedAt": "2026-12-21T19:51:21Z",
   "title": "Design System: Papyrus UI",
   "extensions": {
     "colorMeta": {
@@ -843,7 +843,7 @@
       "**Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.",
       "**Do** let press apply instantly (`active:duration-0`) and ease the release.",
       "**Do** size icons and avatars with `size-*`. An inline icon stays at `1em` and follows its text role.",
-      "**Do** rest ghost controls on `bg-emphasis`, the fill every on-emphasis token is tested on, and floating layers on `bg-overlay`."
+      "**Do** rest ghost controls on `bg-emphasis`, the fill every on-emphasis token is tested on, and floating layers on `bg-overlay`. A `Surface` of the role pairs its fill with its shadow, border and radius, and inside `Surface variant=\"emphasis\"` controls default to ghost."
     ],
     "donts": [
       "**Don't** hard-code hex values, opacity-modifier states, legacy scale utilities or one-off radii in a component.",

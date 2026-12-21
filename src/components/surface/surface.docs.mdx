@@ -1,0 +1,99 @@
+import Surface, { Basic, Variants, EmphasisRegion } from './surface.stories';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Table } from '@/components/table';
+
+import { PropsTable } from '../../../.storybook/components/props-table';
+import { ComponentTokens } from '../../../.storybook/components/component-tokens';
+
+<Meta of={Surface} />
+
+# Surface
+
+A region in one surface role, with the fill, shadow, border and radius that role pairs.
+
+`import { Surface } from 'papyrus-ui';`
+
+[Source](https://github.com/mrwskx/papyrus-ui/tree/main/src/components/surface)
+
+## When to Use
+
+Use a Surface for a layout region that takes a surface role: a card or panel in the flow, a recessed well or side region, the panel of a Popover, an accent sidebar or top bar, or a region that resets to the page inside a theme scope. For a line between groups of content, use a Divider. For a dialog, use a Dialog, which renders its own overlay panel.
+
+## Examples
+
+### Basic
+
+A raised Surface is a card. A Surface has no padding: add it with `className`.
+
+<Canvas of={Basic} />
+
+### Variants
+
+`variant` picks the role. Each one sets these classes together:
+
+<Table className="sb-unstyled my-4" size="sm">
+  <thead>
+    <tr>
+      <th>`variant`</th>
+      <th>Classes</th>
+      <th>For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`canvas`</td>
+      <td>`bg-canvas text-default`</td>
+      <td>Resetting a region to the page, such as a theme scope</td>
+    </tr>
+    <tr>
+      <td>`sunken`</td>
+      <td>`bg-sunken rounded-block`</td>
+      <td>Wells and recessed side regions</td>
+    </tr>
+    <tr>
+      <td>`raised`</td>
+      <td>`bg-raised shadow-raised rounded-block`</td>
+      <td>In-flow cards and panels</td>
+    </tr>
+    <tr>
+      <td>`overlay`</td>
+      <td>
+        `bg-overlay shadow-popover border border-default rounded-floating`
+      </td>
+      <td>The panel of a Popover or another floating layer</td>
+    </tr>
+    <tr>
+      <td>`emphasis`</td>
+      <td>`bg-emphasis text-on-emphasis`</td>
+      <td>An accent sidebar or top bar</td>
+    </tr>
+  </tbody>
+</Table>
+
+<Canvas of={Variants} />
+
+### Emphasis Region
+
+Inside `variant="emphasis"`, Button, IconButton, Tag, Menu and MenuBar default to their `ghost` variant. An explicit `variant` still wins, and a nested Surface of another role resets the default.
+
+<Canvas of={EmphasisRegion} />
+
+## Guidelines
+
+- **Pick the role, not the look:** Choose the variant for what the region is. Light mode tells raised and overlay apart by shadow and dark mode by fill, so a region that borrows another role's variant looks wrong in one of the themes.
+- **Keep the role's set:** Use `className` for spacing, size and layout, not to override the fill, shadow, border or radius.
+- **Popover panels:** Give `Popover.Content` a `<Surface variant="overlay">`.
+
+## Customization
+
+To restyle one Surface without changing the rest of the app, override the tokens it reads in a class passed through `className`. See [Theming](?path=/docs/get-started-theming--docs) for an example.
+
+<ComponentTokens of="surface" />
+
+## Accessibility
+
+- **Landmarks:** A Surface renders a `div` by default. Pass `as` for a landmark, such as `header`, `nav` or `aside`, with an accessible name where the landmark needs one.
+
+## API
+
+<PropsTable />

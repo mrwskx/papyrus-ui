@@ -138,8 +138,13 @@ set a `--pp-*` token only for a color known at runtime, such as a user's chosen 
 ### Overrides on portaled content
 
 Dialog, Popover, DropdownMenu and MenuBar submenus render their content in a portal. Set an
-override on the content's `className`, not on a wrapper around the trigger:
+override on the content's `className`, not on a wrapper around the trigger. A Popover's content
+is the element you give `Popover.Content`:
 
 ```tsx
-<Popover.Content className="coffee-button">…</Popover.Content>
+<Popover.Content>
+  <Surface className="coffee-button" variant="overlay">
+    …
+  </Surface>
+</Popover.Content>
 ```

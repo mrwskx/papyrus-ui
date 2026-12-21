@@ -232,6 +232,7 @@
   --text-color-inverse: var(--pp-fg-inverse);
 
   --fill-inverse: var(--pp-bg-inverse);
+  --fill-overlay: var(--pp-bg-overlay);
 
   --border-color-default: var(--pp-border-default);
   --border-color-control: var(--pp-border-control);

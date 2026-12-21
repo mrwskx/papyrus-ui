@@ -9,6 +9,7 @@ import type {
 
 import { Icon } from '@/components/icon';
 import { Loader } from '@/components/loader';
+import { useSurfaceVariant } from '@/components/surface';
 
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -81,6 +82,8 @@ export interface ButtonProps
 
   /**
    * The visual variant of the button.
+   *
+   * @default 'primary', or 'ghost' inside a `Surface` with `variant="emphasis"`
    */
   variant?: ButtonVariant;
 }
@@ -215,40 +218,45 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
       startIcon,
       endIcon,
       type,
-      variant = 'primary',
+      variant: variantProp,
       loading = false,
       className,
       children,
       ...props
     },
     ref,
-  ) => (
-    <Element
-      ref={ref}
-      className={cn(
-        baseStyles,
-        variantStyles[variant],
-        sizeMap[size],
-        block && 'w-full',
-        rounded ? 'rounded-pill' : 'rounded-control',
-        className,
-      )}
-      type={Element === 'button' && type == null ? 'button' : type}
-      {...props}
-    >
-      {loading && <Loader className={iconSizeStyles[size]} />}
+  ) => {
+    const inEmphasis = useSurfaceVariant() === 'emphasis';
+    const variant = variantProp ?? (inEmphasis ? 'ghost' : 'primary');
 
-      {!loading && startIcon && (
-        <Icon className={iconSizeStyles[size]}>{startIcon}</Icon>
-      )}
+    return (
+      <Element
+        ref={ref}
+        className={cn(
+          baseStyles,
+          variantStyles[variant],
+          sizeMap[size],
+          block && 'w-full',
+          rounded ? 'rounded-pill' : 'rounded-control',
+          className,
+        )}
+        type={Element === 'button' && type == null ? 'button' : type}
+        {...props}
+      >
+        {loading && <Loader className={iconSizeStyles[size]} />}
 
-      {!loading && <span className={cn(labelStyles)}>{children}</span>}
+        {!loading && startIcon && (
+          <Icon className={iconSizeStyles[size]}>{startIcon}</Icon>
+        )}
 
-      {!loading && endIcon && (
-        <Icon className={iconSizeStyles[size]}>{endIcon}</Icon>
-      )}
-    </Element>
-  ),
+        {!loading && <span className={cn(labelStyles)}>{children}</span>}
+
+        {!loading && endIcon && (
+          <Icon className={iconSizeStyles[size]}>{endIcon}</Icon>
+        )}
+      </Element>
+    );
+  },
 );
 
 Button.displayName = 'Button';

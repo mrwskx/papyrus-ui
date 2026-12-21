@@ -16,6 +16,7 @@ import {
   offset,
 } from '@floating-ui/react';
 import { useDebounceCallback } from '@react-hook/debounce';
+import cn from 'classnames';
 import {
   forwardRef,
   isValidElement,
@@ -48,7 +49,7 @@ import { InputBox } from '@/components/input-box';
 import type { InputBoxSize } from '@/components/input-box';
 import { InputClear } from '@/components/input-clear';
 import { InputGroup } from '@/components/input-group';
-import { Listbox } from '@/components/listbox';
+import { Surface } from '@/components/surface';
 import { Option } from '@/components/option';
 import type { OptionProps } from '@/components/option';
 import { Tag } from '@/components/tag';
@@ -664,12 +665,17 @@ export const Autocomplete = forwardRef(
               // the input already.
               returnFocus={false}
             >
-              <Listbox
+              <Surface
                 // eslint-disable-next-line @typescript-eslint/unbound-method -- @floating-ui declares setReference/setFloating in method shorthand; they are standalone callbacks and use no `this`
                 ref={refs.setFloating}
+                as="ul"
+                className={cn(
+                  'flex flex-col gap-1 p-1.5 overflow-x-hidden overflow-y-auto hide-scrollbar text-default opacity-0 transition focus:outline-none',
+                  status === 'entered' && 'opacity-100',
+                )}
                 id={slug(inputId, LISTBOX_ID)}
                 style={floatingStyles}
-                visible={status === 'entered'}
+                variant="overlay"
                 {...getFloatingProps({
                   // Keeps focus, and with it the input's outline, on the
                   // input while the listbox is pressed.
@@ -718,7 +724,7 @@ export const Autocomplete = forwardRef(
                       </OptionComponent>
                     );
                   })}
-              </Listbox>
+              </Surface>
             </FloatingFocusManager>
           )}
         </Transition>

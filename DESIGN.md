@@ -371,7 +371,7 @@ Recessed 1rem wells (4px corners or a full circle) that fill solid cobalt when c
 
 ### Listboxes and Popovers
 
-`bg-overlay` fill, 12px radius, default border, `shadow-popover`, 0.375rem padding, with options spaced 0.25rem apart.
+`bg-overlay` fill, 12px radius, default border, `shadow-popover`: the `overlay` variant of `Surface`. A list of options or menu items adds 0.375rem padding and spaces its rows 0.25rem apart. An arrow on the panel takes `fill-overlay`, the same fill.
 
 ### Dialogs
 
@@ -395,7 +395,7 @@ Fill-less. Cobalt text that steps darker on press and underlines on hover in lig
 - **Do** keep cobalt as the only in-kit accent, and leave room for an app to add its own secondary accent.
 - **Do** let press apply instantly (`active:duration-0`) and ease the release.
 - **Do** size icons and avatars with `size-*`. An inline icon stays at `1em` and follows its text role.
-- **Do** rest ghost controls on `bg-emphasis`, the fill every on-emphasis token is tested on, and floating layers on `bg-overlay`.
+- **Do** rest ghost controls on `bg-emphasis`, the fill every on-emphasis token is tested on, and floating layers on `bg-overlay`. A `Surface` of the role pairs its fill with its shadow, border and radius, and inside `Surface variant="emphasis"` controls default to ghost.
 
 ### Don't:
 

@@ -50,8 +50,8 @@ import {
   getNextItem,
   getPrevItem,
 } from '@/utils';
-import { Listbox } from '@/components/listbox';
 import { MenuButton } from '@/components/menu-button';
+import { Surface } from '@/components/surface';
 import { MenuBarContext } from '../menu-bar.context';
 import type { MenuBarContextType } from '../menu-bar.context';
 
@@ -375,20 +375,23 @@ export function MenuBarSubmenu({
                   initialFocus={-1}
                   modal={false}
                 >
-                  <Listbox
+                  <Surface
                     // eslint-disable-next-line @typescript-eslint/unbound-method -- @floating-ui declares setReference/setFloating in method shorthand; they are standalone callbacks and use no `this`
                     ref={refs.setFloating}
+                    as="ul"
                     className={cn(
+                      'flex flex-col gap-1 p-1.5 overflow-x-hidden overflow-y-auto hide-scrollbar text-default opacity-0 transition focus:outline-none',
+                      status === 'entered' && 'opacity-100',
                       themeScope,
                       'max-h-80 max-w-xs z-10',
                       contentClassName,
                     )}
                     style={{ ...floatingStyles, ...contentStyle }}
-                    visible={status === 'entered'}
+                    variant="overlay"
                     {...getFloatingProps()}
                   >
                     {children}
-                  </Listbox>
+                  </Surface>
                 </FloatingFocusManager>
               </FloatingPortal>
             )}
