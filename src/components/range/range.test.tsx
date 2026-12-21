@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@/utils/test-utils';
+import { axe, render, screen, fireEvent } from '@/utils/test-utils';
 
 import { Range } from './range';
 
@@ -88,6 +88,41 @@ describe('Range', () => {
         expect(screen.getByRole('slider')).toHaveValue('80');
         rerender(<Range readOnly value={100} />);
         expect(screen.getByRole('slider')).toHaveValue('100');
+      });
+    });
+  });
+
+  describe('Given the range component with a `label` and no `id` prop', () => {
+    describe('When it is rendered', () => {
+      it('Then the label should name the input', () => {
+        render(<Range label="Volume" />);
+
+        expect(screen.getByLabelText('Volume')).toBe(
+          screen.getByRole('slider'),
+        );
+      });
+    });
+  });
+
+  describe('Given the range component with a `label` and an `id` prop', () => {
+    describe('When it is rendered', () => {
+      it('Then the label should name the input', () => {
+        render(<Range id="volume" label="Volume" />);
+
+        const input = screen.getByLabelText('Volume');
+        expect(input).toBe(screen.getByRole('slider'));
+        expect(input).toHaveAttribute('id', 'volume');
+      });
+    });
+  });
+
+  describe('Given a labelled range component', () => {
+    describe('When it is checked for accessibility violations', () => {
+      it('Then it should have no violations', async () => {
+        const { container } = render(<Range label="Volume" />);
+
+        const results = await axe(container);
+        expect(results).toHaveNoViolations();
       });
     });
   });

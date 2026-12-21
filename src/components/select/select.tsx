@@ -170,6 +170,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
                 multiple ? 'pr-4' : 'pr-7',
               )}
               disabled={disabled}
+              id={inputId}
               multiple={multiple}
               size={htmlSize}
               onChange={handleChange}

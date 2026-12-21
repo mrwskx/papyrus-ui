@@ -92,6 +92,7 @@ export const Range = forwardRef<HTMLInputElement, RangeProps>(
           className="range-input"
           type="range"
           {...props}
+          id={inputId}
           onChange={handleChange}
         />
       </InputGroup>

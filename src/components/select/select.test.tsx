@@ -1,4 +1,4 @@
-import { render, screen, userEvent } from '@/utils/test-utils';
+import { axe, render, screen, userEvent } from '@/utils/test-utils';
 
 import { Select } from './select';
 
@@ -174,6 +174,56 @@ describe('Select', () => {
         await userEvent.selectOptions(screen.getByRole('listbox'), ['1', '2']);
 
         expect(onChange.mock.calls[1][0]).toEqual(['1', '2']);
+      });
+    });
+  });
+
+  describe('Given a select component with a `label` and no `id` prop', () => {
+    describe("When it's rendered", () => {
+      it('Then the label should name the select', () => {
+        render(
+          <Select label="Favorite number">
+            <option value="1">Option 1</option>
+            <option value="2">Option 2</option>
+          </Select>,
+        );
+
+        expect(screen.getByLabelText('Favorite number')).toBe(
+          screen.getByRole('combobox'),
+        );
+      });
+    });
+  });
+
+  describe('Given a select component with a `label` and an `id` prop', () => {
+    describe("When it's rendered", () => {
+      it('Then the label should name the select', () => {
+        render(
+          <Select id="favorite-number" label="Favorite number">
+            <option value="1">Option 1</option>
+            <option value="2">Option 2</option>
+          </Select>,
+        );
+
+        const select = screen.getByLabelText('Favorite number');
+        expect(select).toBe(screen.getByRole('combobox'));
+        expect(select).toHaveAttribute('id', 'favorite-number');
+      });
+    });
+  });
+
+  describe('Given a labelled select component', () => {
+    describe('When it is checked for accessibility violations', () => {
+      it('Then it should have no violations', async () => {
+        const { container } = render(
+          <Select label="Favorite number">
+            <option value="1">Option 1</option>
+            <option value="2">Option 2</option>
+          </Select>,
+        );
+
+        const results = await axe(container);
+        expect(results).toHaveNoViolations();
       });
     });
   });
