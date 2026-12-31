@@ -1,10 +1,11 @@
 import cn from 'classnames';
 import copy from 'copy-to-clipboard';
-import { forwardRef } from 'react';
+import { forwardRef, useLayoutEffect, useRef, useState } from 'react';
 import type { AllHTMLAttributes } from 'react';
 import { BiCopy } from 'react-icons/bi';
 
 import { IconButton } from '@/components/icon-button';
+import { useMergeRefs } from '@/hooks';
 
 export type CodeBlockSize = 'sm' | 'md';
 
@@ -57,9 +58,24 @@ export interface CodeBlockProps extends Omit<
   onCopy?: () => void;
 }
 
+function codeLabel(language?: string) {
+  switch (language?.toLowerCase()) {
+    case 'js':
+    case 'javascript':
+      return 'JavaScript code';
+    case 'ts':
+    case 'typescript':
+      return 'TypeScript code';
+    default:
+      return language ? `${language} code` : 'Code';
+  }
+}
+
 export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(
   (
     {
+      'aria-label': label,
+      'aria-labelledby': labelledBy,
       copyLabel = 'Copy to clipboard',
       className,
       children,
@@ -72,6 +88,27 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(
     },
     ref,
   ) => {
+    const preRef = useRef<HTMLPreElement>(null);
+    const mergedRef = useMergeRefs(ref, preRef);
+    const [scrollable, setScrollable] = useState(false);
+
+    useLayoutEffect(() => {
+      const pre = preRef.current;
+      if (!pre) return undefined;
+
+      const measure = () => {
+        setScrollable(!wrap && pre.scrollWidth > pre.clientWidth);
+      };
+      measure();
+      if (wrap || typeof ResizeObserver === 'undefined') return undefined;
+
+      const observer = new ResizeObserver(measure);
+      observer.observe(pre);
+      return () => {
+        observer.disconnect();
+      };
+    }, [children, wrap, size, showLineNumbers]);
+
     const lines = children ? children.split('\n') : [];
     const lineNumbers = lines.map((_, index) => index + 1);
     const hasContent = children && children.trim().length > 0;
@@ -79,14 +116,23 @@ export const CodeBlock = forwardRef<HTMLPreElement, CodeBlockProps>(
     return (
       <div className={cn('relative', className)}>
         <pre
-          ref={ref}
+          ref={mergedRef}
+          aria-label={
+            scrollable && !labelledBy
+              ? (label ?? codeLabel(language))
+              : undefined
+          }
+          aria-labelledby={scrollable ? labelledBy : undefined}
           className={cn(
             'rounded-block border border-default bg-sunken font-mono text-default ps-4 pe-8 py-4',
+            'focus:outline-hidden focus-visible:ring focus-visible:ring-focus',
             size === 'sm' && 'text-code-sm',
             size === 'md' && 'text-code-md',
             wrap && 'overflow-x-hidden whitespace-pre-wrap break-words',
             !wrap && 'overflow-x-auto scrollbar',
           )}
+          role={scrollable ? 'region' : undefined}
+          tabIndex={scrollable ? 0 : undefined}
           {...(language && { 'data-language': language })}
           {...props}
         >
